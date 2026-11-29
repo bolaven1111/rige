@@ -345,7 +345,7 @@ var OBJ = [
 ["公开课","公开课"],["课题报告","课题报告"],["报告","报告"],["课题","课题"],["升旗仪式","升旗"],["监考","监考"],
 ["培训","培训"],["会议","会议"],["教研活动","教研"],["研训活动","研训"],["教研","教研"],["数学课","数学课"],["听课","听课"],["监考","监考"],["统计表","统计表"],["记录","记录"],["复查","复查"],["体检","体检"],["买菜","买菜"],["保养车","保养车"],["房产证","房产证"],["运动会带队","运动会带队"],["家长会回执","回执"],
 ["家访记录表","家访记录表"],["记录表","记录表"],["亲子阅读照片","照片"],["阅读照片","照片"],["照片","照片"],["人数","人数"],["截图","截图"],["健康码","健康码"],["体测","体测"],["教学反思","反思"],["感想","感想"],["看班","看班"],
-["出生证明","出生证明"],["护照","护照"],["行车记录仪","行车记录仪"],["内存卡","内存卡"]
+["出生证明","出生证明"],["护照","护照"],["行车记录仪","行车记录仪"],["内存卡","内存卡"],["黑板报照片","照片"],["黑板报","黑板报"]
 ];
 var VERB = [
 ["提交","交"],["上交","交"],["报送","交"],["上报","交"],["交","交"],
@@ -353,7 +353,7 @@ var VERB = [
 ["收齐","收"],["收集","收"],["收","收"],["批改","改"],["统计","统计"],
 ["参加","参加"],["出席","出席"],["前往","去"],["抵达","到"],["到","到"],["去","去"],["开会","开"],["打印","打印"],["复印","复印"],
 ["上传","传"],["审核","审"],["填报","填"],["检查","查"],["安排","排"],
-["讲","讲"],["试讲","试讲"],["写","写"],["撰写","写"],["填写","填"],["读","读"],["朗读","朗读"],["阅读","阅读"],["念","念"],["说课","说课"],["汇报","汇报"],["展示","展示"],["执教","执教"],["分享","分享"],["发言","发言"],["开","开"],["听","听"],["观摩","观摩"],["办","办"],["领","领"],["取","取"],["拿","拿"],["复查","复查"],["体检","体检"],["买菜","买菜"],["保养","保养"],["带队","带队"]
+["讲","讲"],["试讲","试讲"],["写","写"],["撰写","写"],["填写","填"],["读","读"],["朗读","朗读"],["阅读","阅读"],["念","念"],["说课","说课"],["汇报","汇报"],["展示","展示"],["执教","执教"],["分享","分享"],["发言","发言"],["开","开"],["听","听"],["观摩","观摩"],["办","办"],["做","做"],["拍","拍"],["领","领"],["取","取"],["拿","拿"],["复查","复查"],["体检","体检"],["买菜","买菜"],["保养","保养"],["带队","带队"]
 ];
 var WD_MAP = {"一":1,"二":2,"三":3,"四":4,"五":5,"六":6,"日":0,"天":0};
 var WD_CN = ["周日","周一","周二","周三","周四","周五","周六"];
@@ -817,7 +817,7 @@ function isTaskish(s, base){
      但日期 + 可发生事件仍是明确任务；纯聊天不经过此通道。 */
   if((d.date || lifeTm) && /(疫苗|儿保|体检|讲座|回访|面试|随访|保洁|安检|保养|年检|限号|停水|聚餐|农家乐|直播|入住|游泳课|会员日|车友会|洗车|理发|保险经纪|上门|来家里)/.test(s)) return true;
   var obj=findObj(s);
-  var action=/(交|提交|上交|报送|上报|收齐|收集|收|准备|备好|迎检|整理|批改|统计|填报|上传|审核|打印|复印|制作|做|写|完成|参加|出席|开会|开家长会|开班会|开课|开展|听课|观摩|教研|培训|监考|值日|家访|发言|汇报|试讲|说课|朗读|阅读|读|念|讲|展示|执教|分享|领|领取|取|拿|接|送|办|体检|复查|买菜|保养|集合|集中|报到|沟通|处理|组织|聚餐|发|发送|发给|发到|报名|缴费|征订|注册|签到|入场|通知|提醒|研究课)/;
+  var action=/(交|提交|上交|报送|上报|收齐|收集|收|准备|备好|迎检|整理|批改|统计|填报|上传|审核|打印|复印|制作|做|拍|写|完成|参加|出席|开会|开家长会|开班会|开课|开展|听课|观摩|教研|培训|监考|值日|家访|发言|汇报|试讲|说课|朗读|阅读|读|念|讲|展示|执教|分享|领|领取|取|拿|接|送|办|体检|复查|买菜|保养|集合|集中|报到|沟通|处理|组织|聚餐|发|发送|发给|发到|报名|缴费|征订|注册|签到|入场|通知|提醒|研究课)/;
   if(/(平时|即可|月检)/.test(s)) return false;
   // “12月25号之前发给施胜婷”这类任务不一定有“材料/报告”等对象词，
   // 但“发给/交给/送到 + 接收人/部门”本身就是可执行动作。
@@ -988,15 +988,18 @@ function isStandaloneLifeEvent(s){
 }
 /* 并列枚举里的简短动作：“明天买菜，充电，交电费”。
    只识别紧凑动作句；工具、背景、准备、交付与完成标记不算独立任务。 */
-function isCompactIndependentAction(s){
+function isCompactIndependentAction(s,base){
   var x=cleanSegment(s);
   if(!x || x.length>18 || /[，,]/.test(x)) return false;
   if(/^(?:开|打|做|吃|买)完(?:以后|后)?$/.test(x)) return false;
-  if(/(可以|已经|先|提前|记得(?:看|说|开|带)|带上|也带|别|用|剪刀|报告|没了|坏了|该|一下|那天|同天|之前|以前|前把|出门前|说|约好|开始|结束|出来|看着|安排|如果|若|另行通知)/.test(x)) return false;
+  if(/(可以|已经|先|提前|记得(?:看|说|开|带)|带上|也带|别|用|剪刀|报告|没了|坏了|该|一下|那天|同天|之前|以前|前把|出门前|说|约好|开始|结束|出来|看着|安排|如果|若|另行通知|完成后|后把)/.test(x)) return false;
   if(/把.*(?:充满|装好|加满)/.test(x)) return false;
-  return LIFE_ACTION.test(x) && !isPrevTaskCompanion(x) && !isDeliveryClause(x) && !isPreambleClause(x);
+  /* 学校任务只接纳“日期前缀 + 明确动作 + 对象”的短句；
+     不能仅凭 isTaskish 放行，否则“监考老师／值日老师”等说明也会被拆开。 */
+  var schoolCompact=/^(?:(?:上上|下下|上|下|本|这)?(?:周|星期|礼拜)[一二三四五六日天]|今天|明天|后天|大后天|\d{1,2}月\d{1,2}[日号]?)?\s*(?:做|制作|拍)\S{1,14}$/.test(x) && isTaskish(x,base);
+  return (LIFE_ACTION.test(x) || schoolCompact) && !isPrevTaskCompanion(x) && !isDeliveryClause(x) && !isPreambleClause(x);
 }
-function shouldMergeTasks(prev,x){
+function shouldMergeTasks(prev,x,base){
   if(!prev || !x) return false;
   var s=String(x.raw||"").replace(/\s/g,"");
   var datesCompatible=!prev.date || !x.date || prev.date===x.date;
@@ -1006,12 +1009,12 @@ function shouldMergeTasks(prev,x){
   if(normCat(prev.category)==="个人" && /买/.test(x.raw) && /去/.test(prev.raw) && datesCompatible && !/(今晚|明天|后天)/.test(x.raw) && !parseTime(x.raw)) return true;
   var independentLife=normCat(prev.category)==="个人" && normCat(x.category)==="个人" && /(宝宝|我妈|社区医院|儿保|疫苗|保养|充电)/.test(prev.raw+" "+x.raw) && isStandaloneLifeEvent(prev.raw) && isStandaloneLifeEvent(x.raw);
   /* 两个紧凑动作句属于并列枚举，不能仅因同日同类再次合并。 */
-  var compactIndependent=isCompactIndependentAction(prev.raw) && isCompactIndependentAction(x.raw);
+  var compactIndependent=isCompactIndependentAction(prev.raw,base) && isCompactIndependentAction(x.raw,base);
   if(prev.date && x.date && prev.date===x.date && prev.category===x.category && !independentLife && !compactIndependent &&
      (!prev.time || !x.time || prev.time===x.time)) return true;
   return false;
 }
-function mergeTaskFragments(res){
+function mergeTaskFragments(res,base){
   // 先处理“为做好……”“现需收集……”这类没有独立日期的引子，并到后面的主任务。
   var arr=[];
   for(var i=0;i<res.length;i++){
@@ -1025,7 +1028,7 @@ function mergeTaskFragments(res){
   var out=[];
   for(var j=0;j<arr.length;j++){
     var x=arr[j];
-    if(out.length && shouldMergeTasks(out[out.length-1],x)){
+    if(out.length && shouldMergeTasks(out[out.length-1],x,base)){
       out[out.length-1]=absorbTask(out[out.length-1],x);
     } else out.push(x);
   }
@@ -1164,7 +1167,7 @@ function parseMulti(t, base, settings, ctx){
     if(parts.length<=1){ out.push(s); return; }
     /* 完整任务后的连续简短动作是并列枚举，直接保留各分句。
        其他逗号句仍走原有判断，避免把说明与准备工作拆碎。 */
-    var compactEnum=isTaskish(parts[0],base) && parts.slice(1).every(isCompactIndependentAction);
+    var compactEnum=isTaskish(parts[0],base) && parts.slice(1).every(function(p){ return isCompactIndependentAction(p,base); });
     if(compactEnum){ parts.forEach(function(p,i){ if(i>0 && !isTaskish(p,base)) p="你"+p; out.push(p); }); return; }
     var cur="", curHasWhen=false;
     parts.forEach(function(p){
@@ -1184,7 +1187,8 @@ function parseMulti(t, base, settings, ctx){
         curHasWhen=true;
         return;
       }
-      var newTaskish=(hasDate || isTaskish(p,base)) && !aux && !arrival;
+      var completionCont=/^(?:完成后|再把|并把|后把)/.test(p);
+      var newTaskish=(hasDate || isTaskish(p,base)) && !aux && !arrival && !completionCont;
       if(newTaskish && (curHasWhen || hasDate || (cur && isTaskish(cur,base)))){
         if(cur && isTaskish(cur,base)) out.push(cur);
         else if(cur) p=cur+"，"+p;
@@ -1259,7 +1263,7 @@ function parseMulti(t, base, settings, ctx){
       batchId:"", createdAt:now, updatedAt:now
     });
   });
-  res=mergeTaskFragments(res);
+  res=mergeTaskFragments(res,base);
   res=mergeClauseTasks(res);
   res=addPrepCompanions(res);
   /* “周六去……，门票今晚先预约”按执行先后呈现，今晚的准备卡在前。 */
@@ -1329,7 +1333,7 @@ var ARGUS_RULES=[
   {id:"R041",stage:"S4",fn:"shouldMergeTasks/absorbTask",what:"相邻碎片合并判定",cases:"cases_multi.json",since:"1.0"},
   {id:"R042",stage:"S4",fn:"mergeTaskFragments",what:"“以及”退出拆任务等碎片整合",cases:"cases_multi.json",since:"1.5"},
   {id:"R043",stage:"S4",fn:"isLeadToNextTask",what:"背景状态+后续动作合一：电费该交了/今晚交",cases:"life_*.json",since:"2.0"},
-  {id:"R044",stage:"S4",fn:"isStandaloneLifeEvent/shouldMergeTasks",what:"区分独立同日任务与随行准备；紧凑并列动作不被同日同类合并",cases:"life_*.json; cases_multitask_regression.json",since:"2.0.1"},
+  {id:"R044",stage:"S4",fn:"isStandaloneLifeEvent/shouldMergeTasks",what:"区分独立同日任务与随行准备；生活及学校紧凑并列动作不被同日同类合并",cases:"life_*.json; cases_multitask_regression.json",since:"2.0.1"},
   {id:"R045",stage:"S4",fn:"absorbTask",what:"合并时保留主事件标题；接人/期限准备采用主动作",cases:"life_*.json",since:"2.0"},
   {id:"R050",stage:"S5",fn:"isDeliveryClause",what:"交付从句识别(发给我/提交给)",cases:"cases_argus15.json",since:"1.5"},
   {id:"R051",stage:"S5",fn:"mergeClauseTasks①",what:"交付从句回收：期限并回主任务",cases:"cases_argus15.json",since:"1.5"},
@@ -1338,7 +1342,7 @@ var ARGUS_RULES=[
   {id:"R060",stage:"S6",fn:"parseMulti",what:"多任务切分编排",cases:"cases_multi.json",since:"1.0"},
   {id:"R061",stage:"S6",fn:"parseAll",what:"对外唯一入口",cases:"全部",since:"1.0"},
   {id:"R062",stage:"S6",fn:"parseMulti",what:"口语自我纠正、并列事项共享日期展开",cases:"life_mx.json",since:"2.0"},
-  {id:"R063",stage:"S6",fn:"parseMulti/isCompactIndependentAction",what:"无标点长句补边界；连续省略日期的紧凑动作枚举拆分为多任务",cases:"life_*.json; cases_multitask_regression.json",since:"2.0.1"},
+  {id:"R063",stage:"S6",fn:"parseMulti/isCompactIndependentAction",what:"无标点长句补边界；连续省略日期的生活及学校紧凑动作枚举拆分为多任务",cases:"life_*.json; cases_multitask_regression.json",since:"2.0.1"},
   {id:"R064",stage:"S6",fn:"parseMulti",what:"期限续句并回主任务；准备卡按执行先后排序",cases:"life_*.json",since:"2.0"}
 ];
 /* ================= PARSER END ================= */
@@ -1458,8 +1462,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V2.0.1";
-var ARGUS_VERSION = "2.0.1";
+var APP_VERSION = "V2.0.2";
+var ARGUS_VERSION = "2.0.2";
 var state = {
   view:"home",
   quickMenu:false,
@@ -1767,6 +1771,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["学校并列动作 · 各做各的卡","“下下周一做黑板报，拍集体学习照片”现在会生成两张同日期卡，不再只剩“照片”。学校短句也进入并列动作识别，同时守住说明句与交付从句：完成后把照片发给我，仍然只是一件事。新增学校并列与交付对照语料，六套回归全部通过。"],
     ["多任务修复 · 说几件就是几张卡","修复从 1.5 就存在的省略日期合并问题：“明天买菜，充电，交电费”现在会拆成 3 张卡，不再吞成一张。同日、不同时段的生活安排也各自保留；交付期限、工具说明和同一事件准备仍会正确合并。新增 11 条多任务专项，与学校、生活、挑战基线共同全量通过。"],
     ["V2.0 · 日格走进生活","这是日格的一小步，也是阿耳戈斯的一大步。从学校群通知到带娃、电车、出游与家庭琐事，日格不再只懂工作，也开始懂你真实的一天。180 条生活语料验收全部通过，生活场景识别率从 24.4% 跃升至 100%。"],
     ["听懂人话，而不只是通知","夫妻间的口头交代、没有标点的语音长句、临时改口的“明天，不对，后天”，都能被重新整理成清楚的八日格。背景与动作合一，独立事项分开，学校与生活混在一段话里也能各归其位。"],
