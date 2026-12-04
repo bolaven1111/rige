@@ -4,7 +4,9 @@
 
 ## 文件清单
 
-- `index.html`：日格应用主体（原 `rige.html`）
+- `index.html`：自动生成的单文件应用主体，也是唯一需要发布的应用代码
+- `src/`：模块化开发源码，包含 Argus、界面、日历、交互和存储
+- `build.js`：零依赖构建脚本，把 `src/` 合成 `index.html`
 - `manifest.webmanifest`：PWA 名称、图标、启动方式
 - `sw.js`：离线缓存和版本更新
 - `icons/`：180 / 192 / 512 图标和 favicon
@@ -61,10 +63,11 @@
 
 不需要重新下载或重新安装。
 
-1. 改 `index.html`。
-2. 打开 `sw.js`，把 `CACHE_NAME` 从 `rige-pwa-v1-3-0` 改成新版本，例如 `rige-pwa-v1-3-1`。
-3. 重新部署同一网址。
-4. iPhone 上彻底关闭日格（从多任务里划掉），再打开；必要时打开两次，让新 Service Worker 接管。
+1. 修改 `src/` 中对应模块，不直接维护生成后的 `index.html`。
+2. 在 `日格PWA` 目录运行 `node build.js`，重新生成单文件；运行 `node build.js --check` 可检查产物是否与源码一致。
+3. 使用既有发版脚本时会自动构建、检查语法、同步 `CACHE_NAME` 并生成不覆盖旧版的备份。
+4. 重新部署同一网址。
+5. iPhone 上彻底关闭日格（从多任务里划掉），再打开；必要时打开两次，让新 Service Worker 接管。
 
 如果页面仍是旧版：
 
