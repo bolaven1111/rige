@@ -419,6 +419,15 @@ function parseDate(str, base){
     if(bareWeek && target.getTime()<base.getTime()) target=dayAdd(target,7);
     return {date:target,text:m[0]};
   }
+  /* 具体星期优先于较泛的周末，避免“周五充电，周末要用”被后一个背景日期抢走。 */
+  m = str.match(/(上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)\s*末/);
+  if(m){
+    var weekendPre=m[1].replace(/个/g,"");
+    var weekendOff=weekendPre.indexOf("上上")===0?-2:weekendPre.indexOf("上")===0?-1:weekendPre.indexOf("下下")===0?2:weekendPre.indexOf("下")===0?1:0;
+    var weekendTarget=dayAdd(mondayOf(base),weekendOff*7+5);
+    if(weekendOff===0 && base.getDay()===0) weekendTarget=dayAdd(weekendTarget,1);
+    return {date:weekendTarget,text:m[0]};
+  }
   m = str.match(/(下下个?月|上上个?月|下个?月|上个?月|本个?月|这个?月)\s*(月底|月末|月尾|底|末|尾|月初|月头|初|头)/);
   if(m){
     var moff = m[1].indexOf("下下")===0 ? 2 : (m[1].indexOf("上上")===0 ? -2 : (m[1].indexOf("下")===0 ? 1 : (m[1].indexOf("上")===0 ? -1 : 0)));
@@ -646,14 +655,14 @@ function cleanTitleFallback(s,maxLen){
     .replace(/^请/,"")
     .replace(/(\d{4}年)?\d{1,2}\s*月\s*\d{1,2}\s*[日号]/g,"")
     .replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g,"")
-    .replace(/(上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)[一二三四五六日天]/g,"")
+    .replace(/(上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)\s*(?:[一二三四五六日天]|末)/g,"")
     .replace(/(今天|明天|后天|大后天|昨天|前天|今晚|明早|明晚)/g,"")
     .replace(/(上午|下午|午后|中午|晚上|傍晚|夜里|夜间)?\s*\d{1,2}\s*:\s*\d{2}/g,"")
     .replace(/(上午|下午|午后|中午|晚上|傍晚|夜里|夜间|晚)?\s*(\d{1,2}|[一二两三四五六七八九十]{1,2})\s*点\s*(半|[一二两三四五六七八九十]{1,2}|\d{1,2}\s*分?)?/g,"")
     .replace(/(上午|下午|午后|中午|晚上|傍晚|夜里|夜间|晚)/g,"")
     .replace(/(之前|以前|截止|务必|准时|按时|完成|做好)/g,"")
     .replace(/(左右|然后|再去|然后再|一下)/g,"")
-    .replace(/充满电/g,"充电").replace(/把电充(?:上|了|满)?/g,"充电").replace(/^电充上$/,"充电").replace(/理个发/g,"理发")
+    .replace(/充满电/g,"充电").replace(/把电充(?:上|了|满)?/g,"充电").replace(/^电充上$/,"充电").replace(/把车洗(?:了|干净)?/g,"洗车").replace(/理个发/g,"理发")
     .replace(/^(?:把|你|我们|先|再)+/,"")
     .replace(/^(在|前|后|到|去|前往)/,"")
     .replace(/[，,。；;：:、\s“”"'（）()《》【】]/g,"");
@@ -1313,7 +1322,7 @@ function taskClauseCount(text, base){
 var ARGUS_RULES=[
   {id:"R001",stage:"S0",fn:"normalizeText",what:"全半角、零宽字符、空白归一",cases:"cases.json",since:"1.0"},
   {id:"R002",stage:"S0",fn:"stripListNo/isListLine",what:"列表序号(1. 一、（二）)剥离与识别",cases:"cases_multi.json",since:"1.0"},
-  {id:"R010",stage:"S1",fn:"parseDate",what:"中文日期：明天/后天/周X/星期X/X月X日/单双周",cases:"cases.json",since:"1.0"},
+  {id:"R010",stage:"S1",fn:"parseDate",what:"中文日期：明天/后天/周X/星期X/周末/X月X日/单双周；具体星期优先于背景周末",cases:"cases.json; life_*.json; cases_multitask_regression.json",since:"1.0"},
   {id:"R011",stage:"S1",fn:"parseTime",what:"时间点与上下午语境继承",cases:"cases.json",since:"1.0"},
   {id:"R012",stage:"S1",fn:"parseTimeRange",what:"时间段(14:00-15:30)与endTime",cases:"cases.json",since:"1.0"},
   {id:"R013",stage:"S1",fn:"parsePlace/cleanPlace",what:"地点抽取与lookahead补字",cases:"cases.json",since:"1.5"},
@@ -1322,7 +1331,7 @@ var ARGUS_RULES=[
   {id:"R016",stage:"S1",fn:"parsePlace/cleanPlace",what:"口语省略在/去的地点边界；4S店等字母数字场所保护",cases:"life_*.json",since:"2.0"},
   {id:"R020",stage:"S2",fn:"findObj/objAllowed",what:"OBJ对象词典匹配与语境校验",cases:"cases.json",since:"1.0"},
   {id:"R021",stage:"S2",fn:"isVerbTailOfLonger",what:"动词尾字防护：防止截断更长动词",cases:"cases_argus15.json",since:"1.5"},
-  {id:"R022",stage:"S2",fn:"titleOf/cleanTitleFallback",what:"标题提炼与兜底清理",cases:"cases.json",since:"1.0"},
+  {id:"R022",stage:"S2",fn:"titleOf/cleanTitleFallback",what:"标题提炼与兜底清理；剥离周末日期并整理把车洗了等口语标题",cases:"cases.json; cases_multitask_regression.json",since:"1.0"},
   {id:"R023",stage:"S2",fn:"spokenTitleSource",what:"口语标题保留背景对象与主动作，避免只留最后动词",cases:"life_*.json",since:"2.0"},
   {id:"R030",stage:"S3",fn:"isTaskish",what:"子句是否构成任务",cases:"cases_multi.json",since:"1.0"},
   {id:"R031",stage:"S3",fn:"parseNotice/isNotice",what:"单条通知解析与通知性判定",cases:"cases.json",since:"1.0"},
@@ -1462,8 +1471,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V2.0.2";
-var ARGUS_VERSION = "2.0.2";
+var APP_VERSION = "V2.0.3";
+var ARGUS_VERSION = "2.0.3";
 var state = {
   view:"home",
   quickMenu:false,
@@ -1771,6 +1780,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
     ["学校并列动作 · 各做各的卡","“下下周一做黑板报，拍集体学习照片”现在会生成两张同日期卡，不再只剩“照片”。学校短句也进入并列动作识别，同时守住说明句与交付从句：完成后把照片发给我，仍然只是一件事。新增学校并列与交付对照语料，六套回归全部通过。"],
     ["多任务修复 · 说几件就是几张卡","修复从 1.5 就存在的省略日期合并问题：“明天买菜，充电，交电费”现在会拆成 3 张卡，不再吞成一张。同日、不同时段的生活安排也各自保留；交付期限、工具说明和同一事件准备仍会正确合并。新增 11 条多任务专项，与学校、生活、挑战基线共同全量通过。"],
     ["V2.0 · 日格走进生活","这是日格的一小步，也是阿耳戈斯的一大步。从学校群通知到带娃、电车、出游与家庭琐事，日格不再只懂工作，也开始懂你真实的一天。180 条生活语料验收全部通过，生活场景识别率从 24.4% 跃升至 100%。"],
@@ -1781,7 +1791,7 @@ function sheetVersion(){
     ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
   ];
   return sheetHead(APP_VERSION+" 更新详情")
-    +'<div class="version-hero"><div class="version-big">'+APP_VERSION+'</div><div class="version-sub">多任务修复 · 一个都不漏</div></div>'
+    +'<div class="version-hero"><div class="version-big">'+APP_VERSION+'</div><div class="version-sub">周末口语 · 说到就能记下</div></div>'
     +logs.map(function(x){ return '<div class="version-log">'+icon("check",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
     +'<div class="version-foot">从八日格出发，把时间还给生活。<br>仍然无云同步。删除主屏图标或清除浏览器网站数据前，请先分享备份。</div>';
 }
