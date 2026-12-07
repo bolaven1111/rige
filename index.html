@@ -825,6 +825,8 @@ function isTaskish(s, base){
   /* 口语里“周六保洁上门”“下周二限号”没有显性动作动词，
      但日期 + 可发生事件仍是明确任务；纯聊天不经过此通道。 */
   if((d.date || lifeTm) && /(疫苗|儿保|体检|讲座|回访|面试|随访|保洁|安检|保养|年检|限号|停水|聚餐|农家乐|直播|入住|游泳课|会员日|车友会|洗车|理发|保险经纪|上门|来家里)/.test(s)) return true;
+  /* 打印/复印本身已是明确动作；有执行时间和具体对象时，不再要求对象命中封闭词典。 */
+  if((d.date || lifeTm) && /(?:打印|复印)\s*(?!(?:安排|时间|地点|要求|通知)(?:如下|另行通知|$))[^，,。；;\s]{1,30}/.test(s)) return true;
   var obj=findObj(s);
   var action=/(交|提交|上交|报送|上报|收齐|收集|收|准备|备好|迎检|整理|批改|统计|填报|上传|审核|打印|复印|制作|做|拍|写|完成|参加|出席|开会|开家长会|开班会|开课|开展|听课|观摩|教研|培训|监考|值日|家访|发言|汇报|试讲|说课|朗读|阅读|读|念|讲|展示|执教|分享|领|领取|取|拿|接|送|办|体检|复查|买菜|保养|集合|集中|报到|沟通|处理|组织|聚餐|发|发送|发给|发到|报名|缴费|征订|注册|签到|入场|通知|提醒|研究课)/;
   if(/(平时|即可|月检)/.test(s)) return false;
@@ -1333,7 +1335,7 @@ var ARGUS_RULES=[
   {id:"R021",stage:"S2",fn:"isVerbTailOfLonger",what:"动词尾字防护：防止截断更长动词",cases:"cases_argus15.json",since:"1.5"},
   {id:"R022",stage:"S2",fn:"titleOf/cleanTitleFallback",what:"标题提炼与兜底清理；剥离周末日期并整理把车洗了等口语标题",cases:"cases.json; cases_multitask_regression.json",since:"1.0"},
   {id:"R023",stage:"S2",fn:"spokenTitleSource",what:"口语标题保留背景对象与主动作，避免只留最后动词",cases:"life_*.json",since:"2.0"},
-  {id:"R030",stage:"S3",fn:"isTaskish",what:"子句是否构成任务",cases:"cases_multi.json",since:"1.0"},
+  {id:"R030",stage:"S3",fn:"isTaskish",what:"子句是否构成任务；明确日期的打印/复印动作不再依赖封闭对象词典",cases:"cases_multi.json; cases_multitask_regression.json",since:"1.0"},
   {id:"R031",stage:"S3",fn:"parseNotice/isNotice",what:"单条通知解析与通知性判定",cases:"cases.json",since:"1.0"},
   {id:"R032",stage:"S3",fn:"stripSignature",what:"落款签名剥离",cases:"cases.json",since:"1.0"},
   {id:"R033",stage:"S3",fn:"LIFE_ACTION/hasLifeIntent",what:"通用生活动作+口语意图双信号；学校正式语境护栏",cases:"life_*.json",since:"2.0"},
@@ -1471,8 +1473,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V2.0.3";
-var ARGUS_VERSION = "2.0.3";
+var APP_VERSION = "V2.0.4";
+var ARGUS_VERSION = "2.0.4";
 var state = {
   view:"home",
   quickMenu:false,
@@ -1780,6 +1782,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
     ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
     ["学校并列动作 · 各做各的卡","“下下周一做黑板报，拍集体学习照片”现在会生成两张同日期卡，不再只剩“照片”。学校短句也进入并列动作识别，同时守住说明句与交付从句：完成后把照片发给我，仍然只是一件事。新增学校并列与交付对照语料，六套回归全部通过。"],
     ["多任务修复 · 说几件就是几张卡","修复从 1.5 就存在的省略日期合并问题：“明天买菜，充电，交电费”现在会拆成 3 张卡，不再吞成一张。同日、不同时段的生活安排也各自保留；交付期限、工具说明和同一事件准备仍会正确合并。新增 11 条多任务专项，与学校、生活、挑战基线共同全量通过。"],
@@ -1791,7 +1794,7 @@ function sheetVersion(){
     ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
   ];
   return sheetHead(APP_VERSION+" 更新详情")
-    +'<div class="version-hero"><div class="version-big">'+APP_VERSION+'</div><div class="version-sub">周末口语 · 说到就能记下</div></div>'
+    +'<div class="version-hero"><div class="version-big">'+APP_VERSION+'</div><div class="version-sub">明确动作 · 说到就能记下</div></div>'
     +logs.map(function(x){ return '<div class="version-log">'+icon("check",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
     +'<div class="version-foot">从八日格出发，把时间还给生活。<br>仍然无云同步。删除主屏图标或清除浏览器网站数据前，请先分享备份。</div>';
 }
