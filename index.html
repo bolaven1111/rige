@@ -1473,7 +1473,7 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V2.0.4";
+var APP_VERSION = "V2.0.5";
 var ARGUS_VERSION = "2.0.4";
 var state = {
   view:"home",
@@ -1782,6 +1782,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["部分添加 · 格子立刻有新任务","修复解析出多项、只选一项添加后，任务已经保存却不在格子里显示的问题。现在主页与解析结果会一起刷新：已加入的任务立即入格，未加入的卡仍保留，之后可以继续添加。全部添加与存储中途失败的刷新也一并核对。"],
     ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
     ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
     ["学校并列动作 · 各做各的卡","“下下周一做黑板报，拍集体学习照片”现在会生成两张同日期卡，不再只剩“照片”。学校短句也进入并列动作识别，同时守住说明句与交付从句：完成后把照片发给我，仍然只是一件事。新增学校并列与交付对照语料，六套回归全部通过。"],
@@ -1794,7 +1795,7 @@ function sheetVersion(){
     ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
   ];
   return sheetHead(APP_VERSION+" 更新详情")
-    +'<div class="version-hero"><div class="version-big">'+APP_VERSION+'</div><div class="version-sub">明确动作 · 说到就能记下</div></div>'
+    +'<div class="version-hero"><div class="version-big">'+APP_VERSION+'</div><div class="version-sub">部分添加 · 入格即刻可见</div></div>'
     +logs.map(function(x){ return '<div class="version-log">'+icon("check",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
     +'<div class="version-foot">从八日格出发，把时间还给生活。<br>仍然无云同步。删除主屏图标或清除浏览器网站数据前，请先分享备份。</div>';
 }
@@ -2077,7 +2078,8 @@ async function addDrafts(){
       if(!await putTask(t)){
         var afterFailure=list.filter(function(_,k){ return added.indexOf(k)<0; });
         state.drafts=afterFailure; state.draftSel=afterFailure.map(function(){ return false; });
-        renderSheet(); return;
+        if(added.length) render(); else renderSheet();
+        return;
       }
       added.push(picked[j]); state.tasks.push(t);
     }
@@ -2087,7 +2089,7 @@ async function addDrafts(){
       state.drafts=remain;
       state.draftSel=remain.map(function(){ return false; });
       toast("已加入 "+n+" 条，还有 "+remain.length+" 条未加入");
-      renderSheet();
+      render();
     }else{
       state.drafts=null; state.draftSel=[]; state.sheet=null;
       toast("已加入 "+n+" 条");
