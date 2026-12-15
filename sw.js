@@ -2,10 +2,11 @@
  * 部署新版本时：改 CACHE_NAME 里的版本号（例如 v13-1），再发布。
  * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
  */
-const CACHE_NAME = "rige-pwa-v2-0-5";
+const CACHE_NAME = "rige-pwa-v2-2-0";
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",
+  "./argus-model.js",
   "./icons/icon-180.png",
   "./icons/icon-180-pink.png",
   "./icons/icon-192.png",

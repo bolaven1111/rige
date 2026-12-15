@@ -312,6 +312,17 @@ button:focus-visible,[data-act]:focus-visible{outline:2px solid rgba(49,87,213,.
   .quick-menu{right:max(16px,calc(50% - 360px))}
   .calcell{min-height:64px}
 }
+/* ===== Argus 2.1：候选分层 / 未识别片段 / 学习记录 / 撤销提示 ===== */
+.toast.has-undo{display:flex;align-items:center;gap:10px;pointer-events:auto;white-space:normal;max-width:88vw}
+.toast-undo{background:none;border:none;color:#8FB4FF;font-size:13px;font-weight:600;padding:2px 4px;font-family:inherit;cursor:pointer}
+.unknown-box{margin:12px 0 4px;padding:10px 12px;border-radius:14px;background:#F7F7FA;border:1px dashed #D8D8DE}
+.unknown-h{font-size:12px;color:#6E6E73;margin-bottom:6px}
+.pwhy{font-size:11px;color:#8E8E93;margin-top:4px}
+.learn-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid #EFEFF3}
+.learn-main{min-width:0;flex:1}
+.learn-title{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.learn-sub{font-size:11px;color:#8E8E93;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.learn-del{border:none;background:none;color:#E5484D;font-size:12px;padding:6px 8px;font-family:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -428,6 +439,12 @@ function parseDate(str, base){
     if(weekendOff===0 && base.getDay()===0) weekendTarget=dayAdd(weekendTarget,1);
     return {date:weekendTarget,text:m[0]};
   }
+  /* 2.1：“下周把绘本还了”“这周交材料”这类只写周次不写星期的说法，落到该周周一。 */
+  m = str.match(/(上上|下下|上|下)(?:个)?(?:周|星期|礼拜)(?![一二三四五六日天末])/);
+  if(m){
+    var bwoff=m[1]==="上上"?-2:m[1]==="上"?-1:m[1]==="下下"?2:1;
+    return {date:dayAdd(mondayOf(base),bwoff*7),text:m[0]};
+  }
   m = str.match(/(下下个?月|上上个?月|下个?月|上个?月|本个?月|这个?月)\s*(月底|月末|月尾|底|末|尾|月初|月头|初|头)/);
   if(m){
     var moff = m[1].indexOf("下下")===0 ? 2 : (m[1].indexOf("上上")===0 ? -2 : (m[1].indexOf("下")===0 ? 1 : (m[1].indexOf("上")===0 ? -1 : 0)));
@@ -537,14 +554,16 @@ function cleanPlace(v){
   s=s.split(/(?:参加对象|参会人员|参加人员|主题|内容|议程|备注|费用)\s*:/)[0].trim();
   var par=s.match(/[（(]([^）)]*(?:楼|室|厅|馆|场|校区|学校)[^）)]*)[）)]/);
   if(par && par[1]) s=par[1].trim();
-  s=s.split(/(?:参加|出席|签到|开会|集中|领取|领书|上交|提交|报名|缴费|办理|请|扫|二维)/)[0].trim();
+  s=s.split(/(?:参加|出席|签到|开会|集中|领取|领书|上交|提交|报名|缴费|办理|请|扫|二维|买|卖|取|拿|送|吃|看|听)/)[0].trim();
   s=s.replace(/^[，,。；;、\s]+/,"").replace(/[，,。；;、\s]+$/,"").trim();
   s=s.split(/(?:时间|备注|对象|内容)\s*:/)[0].trim();
   s=s.replace(/^(?:在|到|去|前往|抵达|赶到|达)/,"").trim();
   s=s.replace(/^(?:一下|一趟|一次|先|再)\s*/,"").trim();
   if(/^(?:登记表|材料|回执|报名表|表格|名单|记录|作业|教案|试卷|课件|证明|接龙|指定邮箱|系统|平台|问卷|班主任|老师)$/.test(s)) return "";
+  if(/登记表|指定邮箱|接龙|群里|问卷|@|\.com|\.cn|邮箱/.test(s)) return "";
   if(/^\d{1,2}月\d{1,2}[日号]|^\d{4}年|^\d{1,2}:\d{2}/.test(s)) return "";
-  s=s.replace(/[\u4e00-\u9fa5]{1,4}老师处$/,"").trim();
+  s=s.replace(/((?:办公室|教务处|教导处|德育处|总务处|处|室|楼|科|组|\d))[\u4e00-\u9fa5]{1,4}老师处$/,"$1").trim();
+  s=s.replace(/^[\u4e00-\u9fa5]{1,4}老师处$/,"").trim();
   var cm=s.match(/(.{2,}?)(?:参加|出席|观摩|监考|开会|开教研会|开教研|开家长会|开班会|开年级家长会|开学|开展|组织|值日|上课|教研(?!中心|室|组|所|院|部)|培训(?!中心|学校|学院|基地|部|处)|活动(?!中心|室|厅|馆|场|基地|广场|营)|试讲|说课|朗读|阅读|读|念|讲|汇报|展示|执教|分享|发言|过一遍|过一下|过|交|提交|上交|做|写|复查|体检(?![中心医院])|洗牙|看牙|补牙|取药|买菜|吃饭|接孩子|取快递|保养|办房产证|办停车位|陪|送教|报到|集合|集中|出发|运动会|带队|听课|听[^，,。；;]{0,12}课|和朋友|和家人|玩|拿|打(?=疫苗|十三价|五联|流感)|洗澡|晒太阳|游泳|野餐|拍照|拍全家福|洗车|理发|办护照|推婴儿车)/);
   if(cm) s=cm[1].trim();
   s=s.split(/(?:早上|上午|中午|下午|晚上|傍晚|凌晨|今天|明天|后天|昨天|前天|周[一二三四五六日天]|星期[一二三四五六日天]|礼拜[一二三四五六日天]|\d{1,2}[:：]\d{2}|\d{1,2}\s*点|[一二两三四五六七八九十]{1,2}\s*点|之前|以前)/)[0].trim();
@@ -567,7 +586,7 @@ function parsePlace(str){
   if(m){ var ps=cleanPlace(m[1]); if(ps) return ps; }
   m=str.match(/在([^，,。；;\n]{2,30}?)(?=开会|召开|举行|开教研会|开教研|开家长会|开班会|开年级家长会|开学|开展|组织|值日|参加|出席|集合|集中|进行|报到|上课|教研|培训|活动|升旗|体检|复查|试讲|说课|朗读|阅读|读|念|听|讲|汇报|展示|执教|分享|发言|过一遍|过一下|过|交|提交|做|写|取药|拿|听课|玩)/);
   if(m){ var p2=cleanPlace(m[1]); if(p2) return p2; }
-  m=str.match(/([^，,。；;\n]{2,20}?)(?:召开|举行|开展)(?=[^，,。；;\n]{0,8}(?:家长会|会议|活动|培训|教研))$/);
+  m=str.match(/([^，,。；;\n]{2,20}?)(?:召开|举行|开展)(?=[^，,。；;\n]{0,8}(?:家长会|会议|活动|培训|教研)(?:[，,。；;\n]|$))/);
   if(m){ var pEvent=cleanPlace(m[1]); if(pEvent) return pEvent; }
   m=str.match(/(?:到|去|前往|抵达|赶到)([^，,。；;\n]{2,30})/);
   if(m){ var p3=cleanPlace(m[1]); if(p3) return p3; }
@@ -581,14 +600,16 @@ function parsePlace(str){
   /* “还是在妇幼保健院”“在郊野公园”这类独立地点补述。 */
   m=str.match(/(?:还是(?:上次那个)?|还是在(?:上次那个)?|还在|在)\s*([^，,。；;\n]{2,20}?(?:医院|保健院|公园|中心|酒店|工作室|饭店|餐厅|校区|学校|车站|码头|地库))(?=\s*$|[，,。；;])/);
   if(m){ var pin=cleanPlace(m[1]); if(pin) return pin; }
+  /* 2.1 个人地点词：用户教过一次的“教务处/社团活动室”等未知场所。 */
+  var pper=Personal.findPlace(str); if(pper) return pper;
   return "";
 }
 function decideAnchor(str, meta){
   str=normalizeText(str);
   meta = meta||{};
   var attendStr=str.replace(/(?:发到|交到|送到|发送给|报给|发给|还给|上传给)/g,"");
-  var attend=/开会|参加|出席|听课|教研|培训|监考|值日|例会|升旗|家访|上课|参会|观摩|研讨|试讲|说课|朗读|阅读|读|念|讲|汇报|展示|执教|分享|发言|到|去|前往|抵达|集合|集中|报到|处理|沟通|组织|聚餐|家长会|运动会|比赛|研学|体测|看班|看操/.test(attendStr);
-  var deliver=/交|提交|上交|报送|上报|完成|填报|上传|审核|准备|整理|收齐|收集|统计|批改|打印|复印|领取|取|发|发送|发给|发到/.test(str);
+  var attend=/开会|参加|出席|听课|教研|培训|监考|值日|例会|升旗|家访|上课|参会|观摩|研讨|试讲|说课|朗读|阅读|读|念|讲|汇报|展示|执教|分享|发言|到|去|前往|抵达|集合|集中|报到|处理|沟通|组织|聚餐|家长会|运动会|比赛|研学|体测|看班|看操|考试|活动|测试/.test(attendStr);
+  var deliver=/交|提交|上交|报送|上报|完成|填报|上传|审核|准备|整理|收齐|收集|统计|批改|打印|复印|领取|取|发|发送|发给|发到|转出|转入|转接/.test(str);
   var duePre=/(之前|以前|截止|请于|务必在|放学前|下班前|课前|会前|前完成|前交|前上交|前提交|前上报|前报送|前收齐|前报到|前签到|前集合|前到达)/.test(str) ||
       /(?:\d{1,2}[:：]\d{2}|\d{1,2}\s*点|\d{1,2}月\d{1,2}[日号]?|今天|明天|后天|本周[一二三四五六日天]|下周[一二三四五六日天]|周[一二三四五六日天])\s*前/.test(str);
   var arrivalDeadline=/(前报到|前签到|前集合|前到达)/.test(str);
@@ -623,8 +644,8 @@ function prioClass(t){
 }
 function categoryOf(s){
   s=String(s||"");
-  var cls=/(班主任|班级|班务|班会|各班|作业|家长|家访|家校|家长会|学生|报名表|报名|回执|接种|医保|餐费|校服|保险|升旗|值日|卫生|纪律|运动会|黑板报|班级文化|座位|评优|入队|少先队|成长手册|成绩单|学生证|助学贷款|团组织|团员|心理|测评|教辅|教材费|缴费|报到|注册|新生|开学|课本|书籍|领书|座谈会|毕业确认)/;
-  var doc=/(PPT|ppt|课件|Word|word|WPS|wps|Excel|excel|文档|方案|总结|报告(?![厅会])|材料|表格|名单|教案|试卷|命题|命制|作业设计|单元设计|教学设计|案例|论文|心得|反思|计划|简报|台账|微课|视频|海报|展板|美篇|发言稿|主持稿|记录|统计表|情况表|记录表|清单|录课|听课记录|监考资料|成绩单|登记表|学籍卡|二课|学分)/;
+  var cls=/(班主任|班级|班务|班会|各班|作业|家长|家访|家校|家长会|学生|报名表|报名|回执|接种|医保|餐费|校服|保险|升旗|值日|卫生|纪律|运动会|黑板报|班级文化|座位|评优|入队|少先队|成长手册|成绩单|学生证|助学贷款|团组织|团员|心理|测评|教辅|教材费|缴费|报到|注册|新生|开学|课本|书籍|领书|座谈会|毕业确认|接龙)/;
+  var doc=/(PPT|ppt|课件|Word|word|WPS|wps|Excel|excel|文档|方案|总结|报告(?![厅会])|材料|表格|名单|教案|试卷|命题|命制|作业设计|单元设计|教学设计|案例|论文|心得|反思|计划|简报|台账|微课|视频|海报|展板|美篇|发言稿|主持稿|记录|统计表|情况表|记录表|清单|录课|听课记录|监考资料|成绩单|登记表|学籍卡|二课|学分|证明)/;
   var study=/(教研|研训|研修|培训|进修|听课|听[^，,。；;]{0,10}课|观摩|公开课|课题|磨课|评课|集体备课|研讨|论坛|讲座|外出学习|业务学习|政治学习|参观|访学|送教|支教|监考|研究课)/;
   var offsite=/(外校|其他学校|兄弟学校|教育学院|教师发展中心|教师进修学校|区教育局|教育局|教研室|教研中心|会场|礼堂|报告厅|少年宫)/;
   var goSchool=/(到|去|前往|抵达|赶到)[^，,。；;]{0,12}(小学|中学|幼儿园|学院|校区)/;
@@ -634,8 +655,8 @@ function categoryOf(s){
   if(/(教材|教辅).*(征订|订购)/.test(s)) return "材料";
   if(/(?:发送到[^，,。；;]{0,30}邮箱|报送至)/.test(s) && /(报名表|材料|表格|登记表|名单)/.test(s)) return "材料";
   if(personalStrong.test(s) && !/(家长会|班级|学生|学校|班主任|教研|培训|研学)/.test(s)) return "个人";
-  if(doc.test(s) && !(simpleForm.test(s) && !/(PPT|课件|Word|文档|方案|总结|报告|材料|教案|试卷)/.test(s))) return "材料";
-  var classStrong=/(家长会|班会|升旗|值日|运动会|报名表|报名|回执|医保|校服|班主任|班级|班务|各班|作业|缴费|教辅|报到|注册|新生|开学|课本|书籍|领书|座谈会|助学贷款|团组织|团员|心理测评|研学)/;
+  if(doc.test(s) && !(simpleForm.test(s) && !/(PPT|ppt|课件|Word|word|Excel|excel|文档|方案|总结|报告|材料|教案|试卷|表格)/.test(s))) return "材料";
+  var classStrong=/(家长会|班会|升旗|值日|运动会|报名表|报名|回执|医保|校服|班主任|班级|班务|各班|作业|缴费|教辅|报到|注册|新生|开学|课本|书籍|领书|座谈会|助学贷款|团组织|团员|心理测评|研学|接龙)/;
   var studyStrong=/(教研|研训|培训|进修|听课|观摩|公开课|课题|磨课|评课|研讨|论坛|讲座|送教|支教|监考|研究课|政治学习)/;
   if(classStrong.test(s) && !studyStrong.test(s)) return "班务";
   if(study.test(s) || offsite.test(s) || goSchool.test(s)) return "进修";
@@ -648,6 +669,7 @@ function cleanTitleFallback(s,maxLen){
   var t=cleanSegment(s).replace(/@所有人|@全体成员/g,"")
     .replace(/^(?:对了[，,]?\s*)?(?:老婆|老公)(?:提醒我|说)?\s*[:：,，]?\s*/,"")
     .replace(/^(?:对了|那个那个|那个|嗯|啊)[，,：:]?\s*/,"")
+    .replace(/^(?:他|她|同事|朋友|邻居|老板|师傅)(?:说|讲|通知|交代)[，,]?\s*/,"")
     .replace(/^(?:你|我|我们)?(?:记得|别忘了?|麻烦你|辛苦你)\s*/,"")
     .replace(/[，,]\s*(?:你)?(?:请半天假|请好假|看着安排|注意安全|安全第一|别迟到|别拖|别等天亮|别又忘了|别忘了|别忘)[^，,。；;]*$/,"")
     .replace(/^(?:宝妈|家长|业主|物业|班级)?群通知\s*[:：]?\s*/,"")
@@ -657,14 +679,18 @@ function cleanTitleFallback(s,maxLen){
     .replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g,"")
     .replace(/(上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)\s*(?:[一二三四五六日天]|末)/g,"")
     .replace(/(今天|明天|后天|大后天|昨天|前天|今晚|明早|明晚)/g,"")
-    .replace(/(上午|下午|午后|中午|晚上|傍晚|夜里|夜间)?\s*\d{1,2}\s*:\s*\d{2}/g,"")
-    .replace(/(上午|下午|午后|中午|晚上|傍晚|夜里|夜间|晚)?\s*(\d{1,2}|[一二两三四五六七八九十]{1,2})\s*点\s*(半|[一二两三四五六七八九十]{1,2}|\d{1,2}\s*分?)?/g,"")
-    .replace(/(上午|下午|午后|中午|晚上|傍晚|夜里|夜间|晚)/g,"")
+    .replace(/(上午|早上|早晨|凌晨|下午|午后|中午|晚上|傍晚|夜里|夜间|白天)?\s*\d{1,2}\s*:\s*\d{2}/g,"")
+    .replace(/(上午|早上|早晨|凌晨|下午|午后|中午|晚上|傍晚|夜里|夜间|白天|晚)?\s*(\d{1,2}|[一二两三四五六七八九十]{1,2})\s*点\s*(半|[一二两三四五六七八九十]{1,2}|\d{1,2}\s*分?)?/g,"")
+    .replace(/(?:上上|下下|上|下|本|这)?个?月\s*(?:底|末|初|头)\s*前?/g,"")
+    .replace(/(?:出门|上班|下班|放学|出发|睡觉|起床)前/g,"")
+    .replace(/(上午|早上|早晨|凌晨|下午|午后|中午|晚上|傍晚|夜里|夜间|白天|晚)/g,"")
     .replace(/(之前|以前|截止|务必|准时|按时|完成|做好)/g,"")
     .replace(/(左右|然后|再去|然后再|一下)/g,"")
     .replace(/充满电/g,"充电").replace(/把电充(?:上|了|满)?/g,"充电").replace(/^电充上$/,"充电").replace(/把车洗(?:了|干净)?/g,"洗车").replace(/理个发/g,"理发")
-    .replace(/^(?:把|你|我们|先|再)+/,"")
+    .replace(/^(?:把|你|我们|先|再|要|得|该|需要|应该)+/,"")
+    .replace(/^(?:是|就是)/,"")
     .replace(/^(在|前|后|到|去|前往)/,"")
+    .replace(/^[^，,]{1,6}(?:物业|银行|超市|社区|驿站|医院|学校|店|站|馆|中心)(?=(?:交|买|取|拿|办|送|接|寄|修|换|洗|做|看|问))/,"")
     .replace(/[，,。；;：:、\s“”"'（）()《》【】]/g,"");
   if(t.length>(maxLen||12)) t=t.slice(0,maxLen||12);
   return t;
@@ -724,10 +750,17 @@ function titleOf(s, opts){
     return t||"通知";
   }
   var titleSrc=spokenTitleSource(s);
+  /* 2.1 个人记忆：几乎同一句时直接沿用上次确认过的标题。 */
+  var pm=Personal.l1Match(s);
+  if(pm && pm.sim>=0.9 && pm.entry && pm.entry.title) return pm.entry.title;
   var objSrc=titleSrc;
   var titleParts=titleSrc.split(/[，,]/);
   if(titleParts.length>1 && /(你|我们|老婆|老公|宝宝|我妈|妈说|老板娘|家里)/.test(titleSrc) && (LIFE_ACTION.test(titleParts[0]) || /(疫苗|儿保|体检|护照|聚餐|讲座)/.test(titleParts[0]))) objSrc=titleParts[0];
-  var best=findObj(stripPreamblePrefix(objSrc));
+  var psrc=stripPreamblePrefix(objSrc);
+  var best=findObj(psrc), bestPersonal=false;
+  var pbest=Personal.findObj(psrc);
+  if(pbest && (!best || pbest[0].length>=best[0].length)){ best=pbest; bestPersonal=true; }
+  if(best && best[1]==="研修" && objSrc.indexOf("教研")>=0) best=["教研","教研"];
   if(best){
     var idx=objSrc.indexOf(best[0]);
     var verb=null, vpos=-1, vlen=0;
@@ -738,6 +771,12 @@ function titleOf(s, opts){
       // “收获与感想”里的“收”是名词修饰语不是动作，跳过这类复合词首字。
       if(term.length===1 && /[获到集成拾]/.test(objSrc.charAt(p+1))) continue;
       if(p>vpos || (p===vpos && term.length>vlen)){ vpos=p; vlen=term.length; verb=VERB[j][1]; }
+    }
+    if(!verb && bestPersonal){
+      for(var oj=0;oj<OPEN_VERBS.length;oj++){
+        var ot=OPEN_VERBS[oj], op=objSrc.lastIndexOf(ot,idx);
+        if(op>=0 && (op>vpos || (op===vpos && ot.length>vlen))){ vpos=op; vlen=ot.length; verb=ot; }
+      }
     }
     var tt=(verb && best[1].indexOf(verb)!==0 ? verb : "")+best[1];
     if(tt.length>12) tt=tt.slice(0,12);
@@ -754,12 +793,14 @@ function cleanSegment(s){
   s=stripListNo(s);
   s=s.replace(/@所有人|@全体成员/g," ");
   s=s.replace(/^(?:提醒一下|通知一下|通知|提醒)\s*[:：,，]\s*/,"");
-  s=s.replace(/^(?:各位|全体|各班|各年级|所有)[^，,。；;:：]{0,18}(?:老师|教师|班主任|组长|家长|同学|成员|组员)[，,：:]\s*/,"");
+  s=s.replace(/^(?:各位|全体|各班|各年级|所有)[^，,。；;:：]{0,18}(?:老师|教师|班主任|组长|家长|同学|成员|组员|自己)[，,：:]\s*/,"");
   s=s.replace(/^(?:接|接到|刚接到)(?:学校|上级|教育局|区教育局)?通知[，,：:]\s*/,"");
   s=s.replace(/^(?:本周|这周|今天)?有(?:几项|项)事情?(?:请留意|要注意)[：:]\s*/,"");
   s=s.replace(/^(?:还有|另外|同时|顺便|此外|然后|接着|随后|之后再)[，,：:]?\s*/,"");
-  s=s.replace(/[，,]\s*(?:全体|各位|相关|各班|各年级|所有)?[^，,。；;]{0,12}(?:别忘了|别忘记)[^。；;]*$/,"");
-  s=s.replace(/(?:别忘了|别忘记)[^。；;]*$/,"");
+  /* 2.1：只裁掉句尾“XX别忘了”这种提醒尾巴（“数学老师别忘了”），
+     不裁掉“别忘了给娃买奶粉”这种后面还有内容的独立任务。 */
+  s=s.replace(/[，,]\s*(?:全体|各位|相关|各班|各年级|所有|自己)?[^，,。；;]{0,12}(?:别忘了|别忘记)\s*$/,"");
+  s=s.replace(/^(?:全体|各位|相关|各班|各年级|所有|自己)?[^，,。；;]{1,12}(?:别忘了|别忘记)\s*$/,"");
   s=s.replace(/[，,]\s*(?:收到请回复|请回复|收到回复|谢谢配合|谢谢大家|谢谢)[。；;]?.*$/,"");
   s=s.replace(/[。；;]\s*(?:收到请回复|请回复|收到回复|谢谢配合|谢谢大家|谢谢)[。；;]?.*$/,"");
   s=s.replace(/^[，,。；;、\s]+/,"").replace(/[，,。；;、\s]+$/,"").trim();
@@ -801,9 +842,21 @@ function parseActionDate(s,base){
   }
   return parseDate(s,base);
 }
-function isTaskish(s, base){
+function isTaskishLegacy(s, base){
   s=cleanSegment(s);
   if(!s) return false;
+  /* 2.1：过去完成叙述与症状陈述不是任务（“周三家长会已经开过了”“孩子发烧了”）。 */
+  if(/(?:已经|已(?!经))[^，,。；;]{0,12}(?:了|过|完)\s*$/.test(s) &&
+     !/(?:已经|已)(?:经)?(?:约|订|定|安排|报|买|交|办)好/.test(s)){
+    var cutPast=s.replace(/[，,]\s*[^，,。；;]{0,18}(?:已经|已(?!经)|早就)[^，,。；;]{0,12}(?:了|过|完)\s*$/,"");
+    if(cutPast===s || (!parseDate(cutPast,base).date && !isTaskishLegacy(cutPast,base))) return false;
+  }
+  if(/(?:看情况|到时候再说|再说吧?|回头再说)\s*$/.test(s)) return false;
+  if(/^(?:千万别忘|不要忘了|别忘了|别忘记|别忘记了?|记得)\s*$/.test(s)) return false;
+  if(/^(?:要不要|是不是|该不该|会不会|有没有)/.test(s)) return false;
+  if(/(?:需|需要|须|要)?由[^，,。；;]{1,12}(?:审核|审批|签字|签名|盖章|批准|同意)[^，,。；;]{0,6}后?$/.test(s)) return false;
+  if(/(?:课|班|活动|培训|服务|营业).{0,3}停(?:一次|了|掉)/.test(s)) return false;
+  if(/(?:发烧|发热|咳嗽|流鼻涕|拉肚子|不舒服|生病|感冒)了?$/.test(s) && !/(?:药|医院|挂号|吃药|看医生|退烧贴|体温|量体温)/.test(s)) return false;
   if(/(不用|无需|不必|不到校|已经结束|已结束|取消|停课|放假|调休|保暖|添衣|感冒|不再集中|不再举行|不再召开|去尝尝|别错过|接在后面)/.test(s)) return false;
   if(/食堂[^，,。；]*(?:换了新菜|有包子)/.test(s)) return false;
   // “另行通知/等通知”只在整句没有可执行内容时才是否定；
@@ -847,6 +900,501 @@ function isTaskish(s, base){
   if(/(开会|集中|报到|值日|监考|体检|复查|买菜|接孩子|取快递|保养车|办房产证|看班|看操)/.test(s)) return true;
   return false;
 }
+
+/* ===== S3.5 开放候选生成 + 个人学习（Argus 2.1）=====
+   2.0 的 isTaskish 本质是“闭集白名单门禁”：词表里没有的动词、对象、句式直接丢弃，
+   且丢弃是静默的。2.1 不推翻旧规则，而是在其后补三层：
+   ① 闭集排除：过去叙述 / 疑问商量 / 假设条件 / 否定无需 / 天气闲聊；
+   ② 结构框架：义务指令、把字句、时间锚点事件、交付对象、动作+对象、待办状态；
+   ③ 个人学习：手动补一条 / 改一次标题，下次相似说法直接进候选。
+   候选分 high / mid / low 三档，旧规则命中恒为 high，保证既有行为不退化。 */
+
+/* ---- 个人学习存储（纯本地；Node 测试环境无 localStorage 时自动退化为内存） ---- */
+var PERSONAL_KEY="rige_personal_v1";
+var Personal={
+  data:null,_mcache:{},
+  _blank:function(){ return {version:1,trained:0,exemplars:[],lexicon:[],w:{},updatedAt:0}; },
+  load:function(){
+    if(this.data) return this.data;
+    var d=null;
+    try{ if(typeof localStorage!=="undefined"){ var raw=localStorage.getItem(PERSONAL_KEY); if(raw) d=JSON.parse(raw); } }catch(e){ d=null; }
+    if(!d || typeof d!=="object") d=this._blank();
+    if(!Array.isArray(d.exemplars)) d.exemplars=[];
+    if(!Array.isArray(d.lexicon)) d.lexicon=[];
+    if(!d.w || typeof d.w!=="object") d.w={};
+    if(typeof d.trained!=="number") d.trained=0;
+    this.data=d;
+    return d;
+  },
+  save:function(){
+    try{ if(typeof localStorage!=="undefined") localStorage.setItem(PERSONAL_KEY,JSON.stringify(this.data)); }catch(e){}
+  },
+  reset:function(){ this.data=this._blank(); this._mcache={}; this.save(); },
+  snapshot:function(){ try{ return JSON.stringify(this.load()); }catch(e){ return ""; } },
+  restore:function(snap){
+    try{ this.data=snap?JSON.parse(snap):this._blank(); this._mcache={}; this.save(); return true; }catch(e){ return false; }
+  },
+  exportData:function(){ return JSON.parse(JSON.stringify(this.load())); },
+  importData:function(d){
+    if(!d || typeof d!=="object") return false;
+    var base=this._blank();
+    if(Array.isArray(d.exemplars)) base.exemplars=d.exemplars.slice(-200);
+    if(Array.isArray(d.lexicon)) base.lexicon=d.lexicon.slice(-300);
+    if(d.w && typeof d.w==="object") base.w=d.w;
+    if(typeof d.trained==="number") base.trained=d.trained;
+    base.updatedAt=Number(d.updatedAt)||0;
+    this.data=base; this._mcache={}; this.save(); return true;
+  },
+  summary:function(){
+    var d=this.load();
+    return d.exemplars.length||d.lexicon.length?("已学会 "+d.lexicon.length+" 个词 · "+d.exemplars.length+" 条说法"):"还没有学习记录：手动建卡或改标题后会自动记住";
+  },
+  _norm:function(s){ return normalizeText(s).replace(/[，,。；;、！!？?："“”'‘’（）()\[\]【】\s]/g,""); },
+  _bigrams:function(s){
+    var t=this._norm(s), m={}, c=0, i;
+    for(i=0;i<t.length-1;i++){ var g=t.substr(i,2); if(!m[g]){ m[g]=1; c++; } }
+    if(c===0 && t){ m[t]=1; c=1; }
+    return {m:m,c:c};
+  },
+  _hash:function(str,mod){
+    var h=2166136261>>>0;
+    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
+    return (h>>>0)%mod;
+  },
+  _featIdx:function(s){
+    var t=this._norm(s), arr=[], seen={}, i, idx;
+    for(i=0;i<t.length-1;i++){ idx=this._hash("2:"+t.substr(i,2),2048); if(!seen[idx]){ seen[idx]=1; arr.push(idx); } }
+    for(i=0;i<t.length-2;i++){ idx=this._hash("3:"+t.substr(i,3),2048); if(!seen[idx]){ seen[idx]=1; arr.push(idx); } }
+    if(!arr.length && t){ idx=this._hash("1:"+t,2048); arr.push(idx); }
+    return arr;
+  },
+  predict:function(clause){
+    var d=this.load();
+    if(!d.trained || !d.w) return 0.5;
+    var idx=this._featIdx(clause), z=0;
+    for(var i=0;i<idx.length;i++){ z+=Number(d.w[idx[i]]||0); }
+    if(z>20) z=20; if(z<-20) z=-20;
+    return 1/(1+Math.exp(-z));
+  },
+  _update:function(clause,y,lr){
+    var d=this.load();
+    var idx=this._featIdx(clause), z=0, i;
+    for(i=0;i<idx.length;i++) z+=Number(d.w[idx[i]]||0);
+    if(z>20) z=20; if(z<-20) z=-20;
+    var p=1/(1+Math.exp(-z)), err=y-p;
+    for(i=0;i<idx.length;i++){
+      var k=idx[i], nw=Number(d.w[k]||0)+lr*err;
+      if(nw>3) nw=3; if(nw<-3) nw=-3;
+      if(Math.abs(nw)<0.0005) delete d.w[k]; else d.w[k]=Math.round(nw*10000)/10000;
+    }
+    d.trained=(d.trained||0)+1;
+    d.updatedAt=Date.now();
+  },
+  l1Match:function(clause){
+    var d=this.load();
+    var key=this._norm(clause);
+    if(!key) return null;
+    if(this._mcache[key]!==undefined) return this._mcache[key];
+    var best=null, bgA=null, i;
+    for(i=0;i<d.exemplars.length;i++){
+      var ex=d.exemplars[i];
+      if(!ex || !ex.clause) continue;
+      var sim=0;
+      if(this._norm(ex.clause)===key){ sim=1; }
+      else{
+        if(!bgA) bgA=this._bigrams(clause);
+        var bgB=this._bigrams(ex.clause), common=0, g;
+        for(g in bgA.m){ if(bgB.m[g]) common++; }
+        sim=bgA.c+bgB.c ? (2*common)/(bgA.c+bgB.c) : 0;
+      }
+      if(!best || sim>best.sim) best={entry:ex,sim:sim};
+    }
+    this._mcache[key]=best;
+    return best;
+  },
+  findObj:function(s){
+    var d=this.load(), best=null, bestLen=0;
+    for(var i=0;i<d.lexicon.length;i++){
+      var x=d.lexicon[i];
+      if(!x || !x.text || x.type!=="OBJ") continue;
+      if(s.indexOf(x.text)>=0 && x.text.length>bestLen){ best=[x.text, x.canon||x.text]; bestLen=x.text.length; }
+    }
+    return best;
+  },
+  findPlace:function(s){
+    var d=this.load(), best="";
+    for(var i=0;i<d.lexicon.length;i++){
+      var x=d.lexicon[i];
+      if(!x || !x.text || x.type!=="PLACE") continue;
+      if(s.indexOf(x.text)>=0 && x.text.length>best.length) best=x.text;
+    }
+    return best;
+  },
+  addLex:function(text,type,canon){
+    var d=this.load();
+    text=String(text||"").trim();
+    if(text.length<2 || text.length>12) return;
+    for(var i=0;i<d.lexicon.length;i++){
+      var x=d.lexicon[i];
+      if(x.text===text && x.type===type){ x.canon=canon||x.canon||text; x.hits=(x.hits||0)+1; return; }
+    }
+    d.lexicon.push({text:text,type:type,canon:canon||text,hits:1,ts:Date.now()});
+    if(d.lexicon.length>300) d.lexicon=d.lexicon.slice(-300);
+  },
+  _lexFromTitle:function(title,place){
+    var t=String(title||"").replace(/[，,。；;：:\s]/g,"");
+    if(t.length<2) return;
+    var matched="";
+    for(var i=0;i<OPEN_VERBS.length;i++){ if(t.indexOf(OPEN_VERBS[i])===0){ matched=OPEN_VERBS[i]; break; } }
+    var rest=matched?t.slice(matched.length):t;
+    if(rest.length>=2 && rest.length<=8) this.addLex(rest,"OBJ",rest);
+    else if(!matched && t.length<=8) this.addLex(t,"OBJ",t);
+    if(place && String(place).length>=2 && String(place).length<=12) this.addLex(String(place),"PLACE",String(place));
+  },
+  learn:function(info){
+    var d=this.load(), snap=this.snapshot();
+    if(!info || !info.clause) return snap;
+    var clause=cleanSegment(info.clause);
+    if(!clause) return snap;
+    var title=String(info.title||"").trim();
+    if(title){
+      var norm=this._norm(clause), found=null;
+      for(var i=0;i<d.exemplars.length;i++){ if(this._norm(d.exemplars[i].clause)===norm){ found=d.exemplars[i]; break; } }
+      var rec={clause:clause,title:title,date:info.date||null,time:info.time||null,place:info.place||"",anchor:info.anchor||"due",source:info.source||"manual",ts:Date.now()};
+      if(found) Object.assign(found,rec);
+      else d.exemplars.push(rec);
+      if(d.exemplars.length>200) d.exemplars=d.exemplars.slice(-200);
+      this._lexFromTitle(title,info.place);
+      this._update(clause,1,0.25);
+      this.save();
+      this._mcache={};
+    }
+    return snap;
+  },
+  learnTitle:function(clause,title,meta){
+    var d=this.load();
+    clause=cleanSegment(clause||"");
+    title=String(title||"").trim();
+    if(!title) return "";
+    var snap=this.snapshot();
+    if(clause){
+      var norm=this._norm(clause), found=null;
+      for(var i=0;i<d.exemplars.length;i++){ if(this._norm(d.exemplars[i].clause)===norm){ found=d.exemplars[i]; break; } }
+      if(found){ found.title=title; found.ts=Date.now(); }
+      else{
+        d.exemplars.push({clause:clause,title:title,date:(meta&&meta.date)||null,time:(meta&&meta.time)||null,place:(meta&&meta.place)||"",anchor:(meta&&meta.anchor)||"due",source:"edit",ts:Date.now()});
+        if(d.exemplars.length>200) d.exemplars=d.exemplars.slice(-200);
+      }
+    }
+    this._lexFromTitle(title,meta&&meta.place);
+    d.updatedAt=Date.now();
+    this.save();
+    this._mcache={};
+    return snap;
+  },
+  learnNegative:function(clause){
+    if(!clause) return;
+    this._update(clause,0,0.08);
+    this.save();
+    this._mcache={};
+  },
+  forgetLex:function(i){ var d=this.load(); if(d.lexicon[i]){ d.lexicon.splice(i,1); this.save(); this._mcache={}; } },
+  forgetEx:function(i){ var d=this.load(); if(d.exemplars[i]){ d.exemplars.splice(i,1); this.save(); this._mcache={}; } }
+};
+
+/* ---- 开放词表与闭类框架 ---- */
+var OPEN_VERBS=("预约 报名 缴费 交费 续费 打印 复印 扫描 上传 下载 提交 上交 报送 上报 充电 加油 整理 收拾 清理 消毒 准备 安排 组织 参加 出席 报到 签到 拍照 录像 备份 安装 设置 联系 回复 确认 提醒 报销 转账 付款 申请 登记 注册 预订 续签 年检 保养 复查 体检 理发 遛娃 喂 剪 擦 扫 拖 煮 蒸 烤 洗 晒 晾 叠 铺 搬 修 装 卸 租 退 还 借 换 买 卖 取 送 接 带 拿 领 寄 签收 充 停 挪 交 缴 填 写 改 发 办 做 约 订 抢 查 看 问 说 打 开 关 挂 放 收 备 迎 值 学 练 背 读 听 讲 找 叫 让 请 要 去 回 到 上 下 吃 喝 睡 起 穿 戴 洗头 洗澡 刷牙 量 测 拍 录 存 扔 倒 换洗 遛 排 约 改签 取号 叫号 挂号 问诊 吃药 打针 输液 买药 答复 分类").split(/\s+/);
+OPEN_VERBS.sort(function(a,b){ return b.length-a.length; });
+var OPEN_VERB_RE=new RegExp(OPEN_VERBS.join("|"));
+var OPEN_PREFIX=["千万别忘","不要忘了","别忘了","别忘记","别忘","记得","麻烦","辛苦","帮忙","帮我","抽空","有空","回头","改天","下次","顺便","顺手","抓紧","尽快","按时","准时","提前","务必","一定要","需要","应该","可不可以","能不能","能否","请","要","得","该","先","你","您"];
+OPEN_PREFIX.sort(function(a,b){ return b.length-a.length; });
+var OPEN_STRONG=["千万别忘","不要忘了","别忘了","别忘记","别忘","记得","务必","一定要","请","麻烦","辛苦"];
+var OPEN_DUTY=["千万别忘","不要忘了","别忘了","别忘记","别忘","记得","麻烦","辛苦","帮忙","帮我","抽空","有空","回头","改天","下次","顺便","顺手","抓紧","尽快","按时","准时","提前","务必","一定要","需要","应该","可不可以","能不能","能否","请","要","得","该","先"];
+var OPEN_CHAT=/^(?:好的?|好嘞|行吧?|可以|收到|知道了|明白|了解|谢谢|辛苦了|晚安|早安|早上好|哈哈+|嗯+|哦+|OK|ok|没问题|没事|不客气|加油|恭喜|生日快乐|新年快乐|周末愉快|节日快乐|明天见|回头聊|再说吧?|[嗯哦啊唉哎]+)[。！!~～,.，?？\s]*$/;
+var OPEN_QUESTION=/(?:吗|呢|么|？|\?)\s*$/;
+var OPEN_DELIB=/^(?:要不要|是不是|能不能|可不可以|该不该|会不会|有没有|能否|是否|要么)/;
+var OPEN_POLITE_REQ=/^(?:能不能|可不可以|能否)(?:帮我|帮忙|顺便|顺路|麻烦)/;
+var OPEN_COND=/(?:如果|要是|万一|假如|倘若|若是|的话)/;
+var OPEN_PAST=/(?:已经|已(?!经)|早就|刚才|刚刚|曾经|昨天|昨晚|前天|上周|上上|上个月|去年)/;
+var OPEN_WEATHER=/(?:会|要|可能|应该|估计)?(?:下雨|下雪|下冰雹|刮风|台风|降温|升温|变冷|变热|回暖)|(?:有雨|有雪|天气|气温|空气质量|雾霾)/;
+var OPEN_NEG=/(?:不用|无需|不必|没必要|不要|别去|别做|别买|别带|别交|别吃|取消|停课|放假|调休|休息|不营业|关门)/;
+var OPEN_POS_NEG=/(?:别忘了|别忘记|别忘|不要忘了|千万别忘)/;
+var LEAD_TIME_RE=new RegExp("^(?:(?:大后天|后天|明天|今天|今晚|明早|明晚|昨晚|今早|"+
+  "(?:上上|下下|上|下|本|这)?(?:个)?(?:周|星期|礼拜)[一二三四五六日天末]?|"+
+  "(?:上上|下下|上|下|本|这)?个?月(?:底|末|初|头|\\s*\\d{1,2}\\s*[日号])|"+
+  "\\d{4}年\\d{1,2}月\\d{1,2}[日号]?|\\d{1,2}月\\d{1,2}[日号]?|\\d{1,2}[日号]|月底|月初)"+
+  "(?:上午|下午|中午|晚上|早上|早晨|傍晚|凌晨)?(?:之前|以前|前)?[，,\\s]*|"+
+  "(?:上午|下午|中午|晚上|早上|早晨|傍晚|凌晨|夜里)[，,\\s]*)");
+
+function stripSpeakerPrefix(t){
+  var sp=t.match(/^(?:老婆|老公|我妈|妈|爸)(?:说|提醒我|交代)[，,:：]?\s*/);
+  if(!sp) sp=t.match(/^(?:[^，,。；;]{1,10}?(?:老师|主任|校长|阿姨|师傅))(?:(?:说|通知|交代|发的)[，,:：]?\s*)/);
+  if(!sp) sp=t.match(/^(?:家长群|班级群|工作群|群里)(?:里)?(?:说|通知|发的?)[，,:：]?\s*/);
+  if(!sp) sp=t.match(/^(?:他|她|同事|朋友|邻居|老板|师傅)(?:说|讲|通知|交代)[，,:：]?\s*/);
+  if(sp && sp[0].length<t.length) return t.slice(sp[0].length);
+  return null;
+}
+function openShape(s){
+  var t=String(s||""), duty=false, strong=false, moved=true, n=0;
+  while(moved && n<6){
+    moved=false; n++;
+    var sp=stripSpeakerPrefix(t);
+    if(sp!==null){ t=sp; moved=true; continue; }
+    var ttail=t.match(/(?:，|,)?(?:别忘了|别忘记|别忘)$/);
+    if(ttail && ttail.index>0){ t=t.slice(0,ttail.index).replace(/[，,\s]+$/,""); duty=true; strong=true; moved=true; continue; }
+    var m=t.match(LEAD_TIME_RE);
+    if(m && m[0]){ t=t.slice(m[0].length); moved=true; }
+    for(var i=0;i<OPEN_PREFIX.length;i++){
+      var w=OPEN_PREFIX[i];
+      if(t.indexOf(w)===0){
+        if(OPEN_STRONG.indexOf(w)>=0){ strong=true; duty=true; }
+        if(OPEN_DUTY.indexOf(w)>=0) duty=true;
+        t=t.slice(w.length).replace(/^[，,：:\s]+/,"");
+        moved=true; break;
+      }
+    }
+  }
+  return {rest:t, imperative:duty, strong:strong};
+}
+function stripTimeText(s){
+  var t=normalizeText(s);
+  t=t.replace(/(?:这个月|这月|本月|下个月|下月|上个月|上月)/g,"");
+  t=t.replace(/(?:上上|下下|上|下|本|这)?个?月\s*(?:底|末|初|头|\d{1,2}\s*[日号])/g,"")
+    .replace(/(\d{4}年)?\d{1,2}\s*月\s*\d{1,2}\s*[日号]?/g,"")
+    .replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g,"")
+    .replace(/(?:上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)\s*(?:[一二三四五六日天]|末)?/g,"")
+    .replace(/(?:大后天|后天|明天|今天|今晚|明早|明晚|昨晚|今早)/g,"")
+    .replace(/(?:上午|下午|午后|中午|晚上|傍晚|凌晨|夜里|夜间|早上|早晨|晚)?\s*\d{1,2}\s*[:：]\s*\d{2}/g,"")
+    .replace(/(?:上午|下午|午后|中午|晚上|傍晚|凌晨|夜里|夜间|早上|早晨|晚)?\s*(?:\d{1,2}|[一二两三四五六七八九十]{1,2})\s*点\s*(?:半|[一二两三四五六七八九十]{1,2}|\d{1,2}\s*分?|钟)?/g,"")
+    .replace(/(?:上午|下午|午后|中午|晚上|傍晚|凌晨|早上|早晨|放学前|下班前|睡前|午饭后|晚饭后)/g,"");
+  t=t.replace(/^(?:之前|以前|前|截止)[，,\s]*/,"").replace(/[，,\s]*(?:之前|以前|截止)\s*$/,"").replace(/\s*前\s*$/,"");
+  return t.trim();
+}
+function openCore(s){
+  var t=stripTimeText(s);
+  t=t.replace(/^[，,。；;：:、\s]+/,"").replace(/[，,。；;：:、\s]+$/,"");
+  t=t.replace(/^(?:了|的|吧|啊|呀|哦|呢|嘛)+/,"").replace(/(?:吧|啊|呀|哦|呢|嘛|哈)+$/,"");
+  return t.replace(/\s+/g,"");
+}
+function isTimeOnlyClause(s, base){
+  if(!(parseDate(s,base).date || parseTime(s))) return false;
+  var shape=openShape(s);
+  var core=openCore(shape.rest);
+  if(/^(?:下班|上班|放学|出门|回家)(?:后|以后|的时候)?$/.test(core)) return true;
+  return core.length<2 && !/[把将]/.test(shape.rest);
+}
+var OPEN_BOILER=/(?:^|，)?(?:接|接到|刚接到)[^，,。；;]{0,6}通知\s*$|^(?:请)?(?:相关|各位|全体|大家|所有|各班|各年级)?[^，,。；;]{0,10}(?:相互|互相)?转告\s*$|按要求(?:完成|做好|执行|落实)?\s*$|提前安排好时间|安排好时间|不要遗漏|收到请回复|收到回复|谢谢配合|谢谢大家|如有冲突|请及时(?:和|与|向)?[^，,。；;]{0,10}(?:沟通|联系|反馈)|另行通知|安排如下|详见|特此通知|请知悉|(?:准时|按时)参加\s*$|(?:准时|按时)到会\s*$|(?:准时|按时)到场\s*$|提前做好准备|做好准备|上课携带|备查|(?:各位|全体|相关|各班|各年级|所有)[^，,。；;]{0,18}(?:老师|教师|班主任|组长|家长|同学|成员|组员)\s*$|接龙|接在后面|继续接|直接接|请问|几点(?:放学|开始|结束)|什么时候|(?:吃|干|买|做|看|去|说)啥(?:呢|呀)?$|(?:即可|就行|就好|便可)$|可以去(?:试试|尝尝)|去尝尝|味道不错|挺好吃|真好吃|食堂[^，,。；;]{0,8}(?:换了新菜|加了|有包子|红烧肉)|^电子版|每周|(?:周[一二三四五六日天]){2,}|别忘记了?$|时间调整|时间不变|推迟一小时|提前一小时|调整为|不到校|暂停|学生餐|家长会当天学生|作息|放学时间|(?:课|班|活动|培训|服务|营业).{0,3}停(?:一次|了|掉)|^(?:收到|好的|谢谢|辛苦了|知悉|明白|了解)(?:请回复|回复)?(?:谢谢)?$/;
+function openLayerExclude(s, restCore, original){
+  if(OPEN_CHAT.test(s)) return "闲聊";
+  if(OPEN_BOILER.test(s)) return "套话";
+  if(OPEN_PAST.test(s)) return "过去";
+  if(OPEN_QUESTION.test(s) && !OPEN_POLITE_REQ.test(s)) return "疑问";
+  if(OPEN_DELIB.test(s) && !OPEN_POLITE_REQ.test(s)) return "商量";
+  if(OPEN_COND.test(s)) return "假设";
+  if(/(?:说|问|讲|答|回复|表示|提到|交代|提醒说)$/.test(restCore)) return "转述";
+  if(OPEN_NEG.test(s) && !OPEN_POS_NEG.test(s)) return "否定/无需";
+  if(OPEN_WEATHER.test(s) && !/(?:带伞|收衣服|关窗|检查|准备|记得|别忘|把)/.test(s)) return "天气";
+  if(/(?:了|过|啦)\s*$/.test(s) && !/[把将]/.test(s) && !/(?:记得|别忘|要|得|该|请|务必)/.test(s) &&
+     !/(?:快|要|已经)?(?:没了|用完了|喝完了|吃完了|空了|坏了|到期了)$/.test(s)) return "过去";
+  if(/^(?:我|他|她|它|我们|他们|你)/.test(s) && /(?:了|过)\s*$/.test(s) && !/[把将]/.test(s) && !/(?:记得|别忘|要|得|该|请|务必)/.test(s)) return "过去";
+  if(OPEN_META_HEAD.test(s)) return "主观";
+  if(/(?:可能|估计|大概|也许|或许|好像|听说|据说)/.test(s)) return "推测";
+  if(/(?:有点|挺|太|很|好|真)(?:忙|累|困|饿|冷|热|烦|难|开心|高兴|舒服|不舒服|无聊)/.test(s)) return "状态";
+  if(/^(?:应该|可能|大概|估计|也许|或许|好像|可能)/.test(original||"")) return "推测";
+  if(!restCore || restCore.length<2) return "无内容";
+  if(/^(?:是|不是|好像|像|挺|太|很|真|真的)/.test(restCore) && !/(?:纪念日|生日|节日|婚礼|假期|考试|比赛|活动|会议|家长会)$/.test(restCore)) return "描述";
+  if(/(?:看情况|到时候|再说|不一定|看时间|再看看|看着办)$/.test(restCore)) return "闲聊";
+  if(/^再(?:聊|说|看|议|定|讲)/.test(restCore)) return "闲聊";
+  if(/^(?:周末|工作日|星期|礼拜|今天|明天|后天|早上|上午|中午|下午|晚上|白天|夜里|节假日|假期|一周|几天)$/.test(restCore)) return "时间";
+  if(restCore.length>24) return "过长"; // 交由模型/手动，不强行成卡
+  return "";
+}
+function openExcludeReason(s, base){
+  s=cleanSegment(s);
+  if(!s) return "空";
+  var shape=openShape(s), rest=shape.rest;
+  if(/^的/.test(rest.trim())) return "修饰";
+  return openLayerExclude(s, openCore(rest), s);
+}
+var OPEN_META_HEAD=/^(?:我|你)?(?:觉得|认为|感觉|听说|据说|好像|可能|估计|大概|也许)/;
+var OPEN_TIMEPART_ONLY=/^(?:上午|下午|中午|晚上|早上|早晨|傍晚|凌晨|夜里|白天|今天|明天|后天|大后天|今晚|明早|明晚)$/;
+var SMART_TRAIL=/^(?:帮我|帮忙|请|麻烦|回头|顺便|顺手|记得|别忘了?|别忘记|把|将)/;
+function isSymptomClause(c){
+  return /(?:发烧|发热|咳嗽|流鼻涕|拉肚子|不舒服|生病|感冒)了?$/.test(c) && !/(?:药|医院|挂号|吃药|看医生|退烧贴|体温|量体温)/.test(c);
+}
+/* 把字句：“把 + 对象 + 动词 + 补语/交付对象” → 动词 + 对象（洗车、交物业费、取快递）。
+   用开放动词表定位动词，避免“绘本/物业费”被切错。 */
+function parseBaParts(t){
+  t=String(t||"").replace(/^(?:把|将)/,"");
+  var best=null;
+  for(var i=0;i<OPEN_VERBS.length;i++){
+    var v=OPEN_VERBS[i];
+    if(!v) continue;
+    var idx=t.indexOf(v,1);
+    while(idx>0){
+      var obj=t.slice(0,idx).replace(/^(?:我的|你的|娃的|孩子的|家里的)/,"").trim();
+      var after=t.slice(idx+v.length);
+      var stripped=after.replace(/^(?:一下|一下子了?|了|啦|下|好|掉|走|起来|回去|出来|上)/,"");
+      var ok=(stripped==="" || /^(?:到|给|往|去|回|在|至)/.test(stripped) ||
+        (/^(?:交|送|发|还|给|报|带|拿|放|寄)/.test(v) && /^[\u4e00-\u9fa5]{1,4}$/.test(stripped)) ||
+        /^(?:桌上|包里|车里|家里|门口|楼下|群里|书上|冰箱里|柜子里|抽屉里|阳台上|床上|厨房|卫生间)/.test(stripped));
+      if(!ok && /^(?:好|完)/.test(after)){
+        var tail=after.replace(/^(?:好了|完了|好|完)(?:再|去|然后)?/,"");
+        if(tail==="" || new RegExp("^(?:"+OPEN_VERBS.join("|")+")").test(tail)) ok=true;
+      }
+      if(ok && obj.length>=1 && !/[把将]/.test(obj)){
+        if(!best || idx<best.idx || (idx===best.idx && v.length>best.v.length)) best={idx:idx,v:v,obj:obj};
+        break;
+      }
+      idx=t.indexOf(v,idx+1);
+    }
+  }
+  return best;
+}
+
+function analyzeOpenClause(s, base){
+  s=cleanSegment(s);
+  if(!s || s.length<2) return null;
+  var shape=openShape(s);
+  var rest=shape.rest;
+  if(/^的/.test(rest.trim())) return null;
+  var restCore=openCore(rest);
+  var ex=openLayerExclude(s, restCore, s);
+  if(ex) return null;
+  var d=parseDate(s,base), tm=parseTime(s), pl=parsePlace(s);
+  var hasWhen=!!(d.date||tm);
+  var dueM=/(?:之前|以前|前|截止)/.test(s);
+  var why=[], score=0, personalTitle=null;
+  var pm=Personal.l1Match(s);
+  if(pm && pm.sim>=0.86){
+    score+=3; why.push("个人记忆");
+    if(pm.sim>=0.9 && pm.entry && pm.entry.title) personalTitle=pm.entry.title;
+  } else if(pm && pm.sim>=0.72 && restCore.length>=2){
+    score+=1; why.push("相似说法");
+  } else {
+    var pp=Personal.predict(s);
+    if(pp>=0.80){ score+=2; why.push("个人习惯"); }
+    else if(pp>=0.68){ score+=1; why.push("个人习惯"); }
+  }
+  /* F1 义务 / 指令框架（可无日期） */
+  if(shape.imperative && restCore.length>=2 && !OPEN_TIMEPART_ONLY.test(restCore) &&
+     (OPEN_VERB_RE.test(rest) || /[把将]/.test(rest) || /(?:发给|发送给|交给|送到|发到|上传到|发我|发你)/.test(rest) || (pm&&pm.sim>=0.72))){
+    score+=2; why.push("义务/指令");
+    if(shape.strong) score+=1;
+  }
+  /* F1b 给/帮/替/为 + 对象 + 动作（口语高频：“给娃买奶粉”） */
+  if(/^(?:给|帮|替|为)[^，,]{1,8}/.test(rest) && OPEN_VERB_RE.test(rest)){ score+=1; why.push("帮/给对象"); }
+  /* F2 把字句 / 处置句（开放动词与对象） */
+  var ba=/^(?:把|将)/.test(rest) || /(?:^|[，,])?(?:把|将)[^，,。；;]{2,}/.test(rest);
+  if(/[把将]/.test(rest) && rest.length<=28 && /(?:把|将)[^，,。；;]{2,}/.test(rest) && restCore.length>=3){
+    score+=2; why.push("把字句");
+  }
+  /* F3 时间锚点事件句（无动词名词短语，如“明天下午社团活动”） */
+  if(hasWhen && restCore.length>=2 && !OPEN_TIMEPART_ONLY.test(restCore)){
+    if(/(?:社团|活动|课|会|仪式|比赛|演出|考试|检查|面试|讲座|培训|教研|值班|值日|升旗|体检|疫苗|儿保|生日|聚会|聚餐|出游|旅行|音乐会|家长会|班会|运动会|开放日|手工作业|作业|测评|拍摄|参观|开放|开会|集合|报到|入校|入园|打针|复查|随访|年检|保养|纪念日|婚礼)/.test(restCore)){
+      score+=2; why.push("时间锚点");
+    }
+  }
+  /* F4 交付 / 接收框架（可无日期） */
+  if(/(?:发给|发送给|转发给|报给|交给|送到|发到|上传到|发给我|发给你|发我|发你|发至|转给|给到|归还给|还给)(?:[\u4e00-\u9fa5A-Za-z0-9]{0,12})/.test(rest) &&
+     (shape.imperative || ba || hasWhen || restCore.length>=4)){
+    score+=2; why.push("交付对象");
+  }
+  /* F5 开放动作 + 对象 / 上下文 */
+  var vm=null; for(var vi=0;vi<1;vi++){ vm=rest.match(OPEN_VERB_RE); }
+  if(vm){
+    var after=rest.slice(vm.index+vm[0].length).replace(/[了的下吧啊呀哦呢嘛\s，,。；;]/g,"");
+    var atStart=vm.index===0;
+    var verbCtx=hasWhen || shape.imperative || (/^(?:给|帮|替|为)/.test(rest) && after.length>=1) ||
+      /^去[^，,]{1,12}?(?:取|拿|买|办|交|送|接|领|寄|修|换|洗|做|看|问)/.test(rest) ||
+      /^[\u4e00-\u9fa5]{2,8}(?:店|站|馆|中心|处|物业|银行|超市|驿站)(?:取|拿|买|办|交|送|接|领|寄|修|换|洗)/.test(rest);
+    if(verbCtx){
+      if(why.length && why[why.length-1]==="义务/指令") score+=1;
+      else{
+        var bare=atStart && after.length>=1 && restCore.length<=10;
+        score+=bare?2:1; why.push("动作+对象");
+        if(bare && restCore.length<=8) score+=1;
+      }
+    }
+  }
+  /* F6 待办状态：“电费该交了”“奶粉快没了” */
+  var f6=rest.match(/^([\u4e00-\u9fa5A-Za-z0-9]{2,12}?)(?:该|得|需要|还没|没有|未)([^了啦]{1,3}?)(?:了|啦)?$/);
+  if(f6){ score+=2; why.push("待办状态"); }
+  if(/(?:快|要|已经)?(?:没了|用完了|吃完了|喝完了|空了|坏了|到期了|快到期了)$/.test(restCore)){
+    score+=1; why.push("待办状态");
+  }
+  if(score<1 || !why.length) return null;
+  if(hasWhen) score+=1;
+  if(dueM && hasWhen) score+=1;
+  var tier=score>=3?"high":score===2?"mid":"low";
+  var title=smartTitleOf(s,{personal:personalTitle});
+  if(!title) return null;
+  return {hit:true, score:score, why:why, tier:tier, title:title, shape:shape};
+}
+
+function isTaskish(s, base){
+  s=cleanSegment(s);
+  if(!s) return false;
+  if(isTaskishLegacy(s, base)) return true;
+  return !!analyzeOpenClause(s, base);
+}
+function smartTitleOf(s, opts){
+  opts=opts||{};
+  if(opts.personal) return String(opts.personal).slice(0,12);
+  var t=cleanSegment(s);
+  t=t.replace(/^(?:那个那个|那个|嗯|啊)[，,：:]?\s*/,"");
+  var spk=stripSpeakerPrefix(t);
+  if(spk!==null) t=spk;
+  var sh=openShape(t);
+  t=sh.rest;
+  t=stripTimeText(t);
+  t=t.replace(/(?:出门|上班|下班|放学|出发|睡觉|起床)前/g,"");
+  t=t.replace(/^(?:是|就是)[，,：:]?\s*/,"");
+  t=t.replace(/^(?:之前|以前|前|截止|务必|按时|准时|请|麻烦|辛苦)[，,：:]?\s*/,"");
+  t=t.replace(/(?:约|定|约定|安排|放)?在(?:今天|明天|后天|大后天|周[一二三四五六日天]|星期[一二三四五六日天])?$/,"");
+  t=t.replace(/[，,。；;]+$/,"").trim();
+  var m6=t.match(/^([\u4e00-\u9fa5A-Za-z0-9]{1,12}?)(?:该|得|需要|还没|没有|未)([^了啦]{1,3}?)(?:了|啦)?$/);
+  if(m6 && !/^(?:今天|明天|后天|下周)/.test(m6[1])) return (m6[2]+m6[1]).slice(0,12);
+  t=t.replace(/^(?:去|去一趟|到|再去)(?=(?:把|将))/,"");
+  t=t.replace(/^去[^，,]{1,10}?(?=(?:取|拿|买|办|交|送|接|领|寄|修|换|洗|做|看|问))/,"");
+  t=t.replace(/^[^，,]{2,8}(?:店|站|馆|中心|处|物业|银行|超市|驿站|社区|医院|学校)(?=(?:取|拿|买|办|交|送|接|领|寄|修|换|洗|做|看|问))/,"");
+  t=t.replace(/(取|拿)个(件|快递|东西)$/,"$1$2");
+  if(/^(?:把|将)/.test(t) && t.length<=28){
+    var bp=parseBaParts(t);
+    if(bp) return (bp.v+bp.obj).slice(0,12);
+  }
+  t=t.replace(/(?:到|给|至|往)(?:教务处|德育处|办公室|学校|班级群|工作群|群里|邮箱|老师|班主任|我|你|[^，,]{1,6}老师)$/,"");
+  t=t.replace(/(?:发给我|发我|发你|交给|送到|上报给|报给|还给)$/,"");
+  t=t.replace(/的(?=(?:餐厅|饭店|酒店|包间|房间|票|车|快递|柜子|桌子)$)/,"");
+  t=t.replace(/(?:一下吧|一下|吧|啊|呀|哦|呢|哈)$/,"");
+  t=t.replace(/[，,。；;：:、\s“”"'（）()《》【】]/g,"");
+  if(t.length>12) t=t.slice(0,12);
+  if(t.length>=2) return t;
+  var fb=cleanTitleFallback(s,12);
+  return fb && fb.length>=2?fb:s.slice(0,8);
+}
+function recordLeftover(s){
+  var c=cleanSegment(s);
+  if(!c || c.length<3 || c.length>120) return;
+  if(OPEN_CHAT.test(c)) return;
+  if(/^(?:各位|全体|亲爱的|尊敬的|老师好|大家好)/.test(c)) return;
+  if(/^(?:别忘了|别忘记|别忘|记得|注意|谢谢|辛苦了|麻烦了)[。！!~～]*$/.test(c)) return;
+  if(isPreambleClause(c)) return;
+  if(isDeliveryClause(c)) return;
+  if(/^(?:地点|地址|会议地点|活动地点)\s*:/.test(c)) return;
+  if(/^(?:另|附件|详情|具体|如下|收到请回复|谢谢)/.test(c)) return;
+  if(/(?:另行通知|等通知|待定)\s*$/.test(c) && c.length<20) return;
+  if(OPEN_COND.test(c)) return;
+  if(/[？?]\s*$/.test(c) || OPEN_DELIB.test(c)) return;
+  if(/(?:已经|已)[^，,]{0,12}(?:了|过)\s*$/.test(c)) return;
+  if(isSymptomClause(c)) return;
+  if(OPEN_WEATHER.test(c)) return;
+  if(OPEN_NEG.test(c) && !OPEN_POS_NEG.test(c)) return;
+  var norm=c.replace(/\s/g,"");
+  for(var i=0;i<_argusLeftovers.length;i++){ if(_argusLeftovers[i].replace(/\s/g,"")===norm) return; }
+  _argusLeftovers.push(c);
+}
+var _argusLeftovers=[];
 function isNotice(t){
   t=normalizeText(t);
   var labels=["会议时间","活动时间","时间","地点","对象","内容","议程","备注","参会人员","参加人员","主题","主持人","会议地点"];
@@ -904,6 +1452,9 @@ function parseNotice(t, base, settings){
   }
   var cat=categoryOf(rawTitle+" "+content+" "+t);
   var title=titleOf("",{noticeTitle:rawTitle});
+  if(/(?:周|星期|礼拜)[一二三四五六日天末]|今天|明天|后天|上午|下午|晚上/.test(title) && content){
+    var ct=cleanTitleFallback(content,12); if(ct) title=ct;
+  }
   var anchor=decideAnchor((rawTitle||"")+" "+(content||"")+" "+(timeLine||""),{place:place,time:tm});
   var noteParts=[];
   if(contentLines.length) noteParts.push("内容：\n"+contentLines.join("\n"));
@@ -1014,6 +1565,10 @@ function shouldMergeTasks(prev,x,base){
   if(!prev || !x) return false;
   var s=String(x.raw||"").replace(/\s/g,"");
   var datesCompatible=!prev.date || !x.date || prev.date===x.date;
+  /* 2.1：带明确指令词的独立子句（“别忘了买奶粉”）不因同日同类被并进上一张卡。 */
+  if(/^(?:别忘了?|别忘记|记得|顺便|顺手|回头|改天|下次)/.test(s) && !isPrevTaskCompanion(s)) return false;
+  /* 2.1：低置信开放候选是独立子句，不因同日同类被并进上一张卡。 */
+  if(x._argus && x._argus.tier!=="high" && !isPrevTaskCompanion(s)) return false;
   if((/聚餐/.test(prev.raw)&&/订.*包间/.test(x.raw)) || (/停车场预约/.test(prev.raw)&&/操作/.test(x.raw)) || (/放票/.test(prev.raw)&&/抢/.test(x.raw))) return true;
   if(/^(?:地点|地址|会议地点|活动地点)\s*:/.test(s)) return datesCompatible;
   if(isPrevTaskCompanion(s) && datesCompatible) return true;
@@ -1030,7 +1585,11 @@ function mergeTaskFragments(res,base){
   var arr=[];
   for(var i=0;i<res.length;i++){
     if(isLeadToNextTask(res[i].raw) && i+1<res.length){
+      var leadAnchor=res[i+1].anchor, leadDate=res[i+1].date, leadTime=res[i+1].time;
       res[i+1]=absorbTask(res[i],res[i+1]);
+      if(res[i+1].anchor==="occur" && leadAnchor==="due") res[i+1].anchor="due";
+      if(!res[i+1].date && leadDate) res[i+1].date=leadDate;
+      if(!res[i+1].time && leadTime) res[i+1].time=leadTime;
       continue;
     }
     arr.push(res[i]);
@@ -1108,6 +1667,9 @@ function mergeClauseTasks(res){
     if(t.date && buf.length){
       var pre=buf.map(function(b){return b.raw;}).join("；");
       t.note=t.note?pre+"；"+t.note:pre;
+      /* 主任务本身没有对象（如“于第2周周五前交到教务办”），沿用铺垫里的任务标题与类别。 */
+      if(!findObj(t.raw) && buf[0].title){ t.title=buf[0].title; }
+      if(t.category==="个人") t.category=categoryOf(pre+" "+t.raw);
       buf=[];
     }
     out2.push(t);
@@ -1124,7 +1686,7 @@ function parseMulti(t, base, settings, ctx){
   text=text.replace(/(?:那个)+[^，,。；]{0,12}[，,]\s*不对[，,]\s*/,"");
   text=text.replace(/[^，,。；]{1,24}[，,]\s*不对[，,]\s*([^，,。；]+)/g,"$1");
   /* 两个并列预约事项共享日期：“疫苗和保养都约在后天”。 */
-  text=text.replace(/([^，,。；]{1,12}(?:疫苗|儿保|保养|体检))和([^，,。；]{1,12}(?:疫苗|儿保|保养|体检))都?约在?(今天|明天|后天|大后天|(?:本|这|下)?周[一二三四五六日天])/g,"$1约在$3；$2约在$3");
+  text=text.replace(/([^，,。；]{0,12}(?:疫苗|儿保|保养|体检))和([^，,。；]{0,12}(?:疫苗|儿保|保养|体检))都?约在?(今天|明天|后天|大后天|(?:本|这|下)?周[一二三四五六日天])/g,"$1约在$3；$2约在$3");
   /* 无标点语音长句：完成的动作与下一时段之间补边界。 */
   if(!/[，,。；;\n]/.test(text) && text.length>30){
     text=text.replace(/((?:打完|开完|做完|吃完|买完)(?:以后|后))/g,"$1；");
@@ -1141,8 +1703,8 @@ function parseMulti(t, base, settings, ctx){
   rawSegs.forEach(function(seg){
     seg=seg.trim(); if(!seg) return;
     var hasWhen=!!(parseDate(seg,base).date || parseTime(seg));
-    var whenOnly=hasWhen && !isTaskish(seg,base);
-    var placeOnly=/^(?:会议地点|活动地点|地点|地址)\s*:/.test(seg) && !isTaskish(seg,base);
+    var whenOnly=hasWhen && !isTaskishLegacy(seg,base) && !analyzeOpenClause(seg,base);
+    var placeOnly=/^(?:会议地点|活动地点|地点|地址)\s*:/.test(seg) && !isTaskishLegacy(seg,base) && !analyzeOpenClause(seg,base);
     if(whenOnly || (pending && placeOnly)){
       pending = pending ? pending+"，"+seg : seg;
       return;
@@ -1165,7 +1727,7 @@ function parseMulti(t, base, settings, ctx){
     s.split(/；|;/).forEach(function(part){
       part.split(/(?:另外|还有|顺便|同时|此外|然后|接着|随后|之后再)/).forEach(function(x){
         var v=x.replace(/^[，,、\s]+/,"").trim();
-        if(v && (parseDate(v,base).date || parseTime(v)) && !isTaskish(v,base) && !LIFE_ACTION.test(v)){ conjPending=v; return; }
+        if(v && isTimeOnlyClause(v,base) && !isTaskishLegacy(v,base) && !analyzeOpenClause(v,base) && !LIFE_ACTION.test(v) && !/[，,]/.test(v)){ conjPending=v; return; }
         if(v && conjPending){ v=conjPending+"，"+v; conjPending=""; }
         if(v && v!==part && v.length<=20 && /^(?:买|订|预约|取|拿|带|交|提交|准备|整理|充电)/.test(v) && LIFE_ACTION.test(v) && !hasLifeIntent(v)) v="你"+v;
         if(v) segs2.push(v);
@@ -1178,10 +1740,16 @@ function parseMulti(t, base, settings, ctx){
     if(parts.length<=1){ out.push(s); return; }
     /* 完整任务后的连续简短动作是并列枚举，直接保留各分句。
        其他逗号句仍走原有判断，避免把说明与准备工作拆碎。 */
-    var compactEnum=isTaskish(parts[0],base) && parts.slice(1).every(function(p){ return isCompactIndependentAction(p,base); });
-    if(compactEnum){ parts.forEach(function(p,i){ if(i>0 && !isTaskish(p,base)) p="你"+p; out.push(p); }); return; }
-    var cur="", curHasWhen=false;
+    var compactEnum=isTaskishForSplit(parts[0],base) && parts.slice(1).every(function(p){ return isCompactIndependentAction(p,base); });
+    if(compactEnum){ parts.forEach(function(p,i){ if(i>0 && !isTaskishForSplit(p,base)) p="你"+p; out.push(p); }); return; }
+    var cur="", curHasWhen=false, curPeriod="";
     parts.forEach(function(p){
+      var pim=p.match(/(上午|早上|早晨|凌晨|中午|下午|午后|晚上|傍晚|夜里|夜间)/);
+      if(pim) curPeriod=pim[1];
+      /* “下周六的露营，明天之前答复”：时间+的+名词是背景，不是任务，也不并进后句。 */
+      if(parseDate(p,base).date && /的[^，,。；;]{1,8}$/.test(p) && !isTaskishForSplit(p,base) && !OPEN_VERB_RE.test(openCore(openShape(p).rest))) return;
+      /* “周五充电，周末要用车”：后半句是目的/背景，不并进主任务也不单独成卡。 */
+      if(cur && /^(?:周末|明天|后天|下周)?要(?:用|开|去|穿|吃|带)/.test(p)) return;
       var hasDate=!!parseDate(p,base).date;
       var hasTime=!!parseTime(p);
       // “请家长安排时间参加”“参会教师9点前报到”是主事件的附属说明，
@@ -1192,20 +1760,33 @@ function parseMulti(t, base, settings, ctx){
          不是第二张卡；以期限开头的短从句并回当前任务。 */
       var deadlineCont=hasDate && !!cur && /^(?:你)?(?:把)?(?:大后天|后天|明天|今天|今晚|(?:本|这|下)?周[一二三四五六日天]|\d{1,2}月\d{1,2}[日号]?|\d{1,2}[日号])\s*(?:之前|以前|前)\s*(?:下单|搞定|给我|给你|寄出去|取回来|办好|操作)/.test(p);
       if(deadlineCont){ cur=cur+"，"+p; curHasWhen=true; return; }
-      var onlyWhen=hasDate && !isTaskish(p,base);
-      if(onlyWhen && cur && isTaskish(cur,base)){
+      /* 前句已是任务，后句是“奶粉快没了”式待办状态候选时，拆成独立待确认卡。 */
+      if(cur && (isTaskishForSplit(cur,base) || !!analyzeOpenClause(cur,base)) && /待办状态/.test((analyzeOpenClause(p,base)||{why:[]}).why.join(""))){
+        out.push(cur); cur=p; curHasWhen=hasDate||hasTime; return;
+      }
+      var onlyWhen=hasDate && !isTaskishForSplit(p,base);
+      if(onlyWhen && cur && isTaskishForSplit(cur,base)){
         cur=cur+"，"+p;
         curHasWhen=true;
         return;
       }
       var completionCont=/^(?:完成后|再把|并把|后把)/.test(p);
-      var newTaskish=(hasDate || isTaskish(p,base)) && !aux && !arrival && !completionCont;
-      if(newTaskish && (curHasWhen || hasDate || (cur && isTaskish(cur,base)))){
-        if(cur && isTaskish(cur,base)) out.push(cur);
-        else if(cur) p=cur+"，"+p;
+      var newTaskish=(hasDate || isTaskishForSplit(p,base)) && !aux && !arrival && !completionCont;
+      if(newTaskish && (curHasWhen || hasDate || (cur && isTaskishForSplit(cur,base)))){
+        if(cur && isTaskishForSplit(cur,base)) out.push(cur);
+        else if(cur && !isTaskishForSplit(p,base) && !curHasWhen && analyzeOpenClause(p,base)) recordLeftover(cur);
+        else if(cur && !isSymptomClause(cleanSegment(cur)) && !/(?:放假|休息|停课|调休|取消|不用|无需|生病|发烧|咳嗽)/.test(cur)) p=cur+"，"+p;
+        else if(cur && curPeriod && /(?:\d{1,2}|[一二两三四五六七八九十]{1,2})\s*点/.test(p) && !/(上午|下午|中午|晚上|早上|早晨|傍晚|凌晨)/.test(p)) p=curPeriod+p;
         cur=p;
       } else {
-        cur = cur ? cur+"，"+p : p;
+        var xr=cur?openExcludeReason(p,base):"";
+        if(cur && isSymptomClause(cleanSegment(cur))){
+          cur = p;
+        } else if(cur && /过去/.test(xr) && (isTaskishForSplit(cleanSegment(cur),base) || !!analyzeOpenClause(cleanSegment(cur),base))){
+          recordLeftover(p);
+        } else {
+          cur = cur ? cur+"，"+p : p;
+        }
       }
       if(hasDate || hasTime) curHasWhen=true;
     });
@@ -1227,7 +1808,9 @@ function parseMulti(t, base, settings, ctx){
         return;
       }
     }
-    if(!isTaskish(s,base)){
+    var legacy=isTaskishLegacy(s,base);
+    var open=legacy?null:analyzeOpenClause(s,base);
+    if(!legacy && !open){
       // 截止日期单独成句时，粘回上一张卡，而不是生成一张只有日期的空卡。
       var dl=parseDate(s,base), dlt=parseTime(s);
       if((dl.date || dlt) && /(截止|之前|以前|前)/.test(s) && res.length){
@@ -1238,6 +1821,8 @@ function parseMulti(t, base, settings, ctx){
         if(prevDl.raw.indexOf(s)<0) prevDl.raw=prevDl.raw+"，"+s;
         return;
       }
+      /* 2.1 永不静默丢弃：没成卡的片段留给结果页，可一点手动建卡。 */
+      recordLeftover(s);
       return;
     }
     var key=s.replace(/\s/g,"");
@@ -1264,7 +1849,10 @@ function parseMulti(t, base, settings, ctx){
     var place=parsePlace(s);
     var anchor=decideAnchor(s,{place:place,time:tm});
     var cat=categoryOf(s);
+    if(cat==="班务" && /(培训|教研|进修|研修)/.test(text) && /报名/.test(s) && !/(家长|学生|班级|班主任)/.test(s)) cat="进修";
     var title=titleOf(s);
+    if(open){ title=open.title || title; }
+    else if(/[把将]/.test(s) || /^[^，,。；;]{1,12}(?:该|得|需要|还没|没有)[^了啦]{1,3}(?:了|啦)?$/.test(s)){ var st=smartTitleOf(s); if(st && st.length>=2 && st.length<=title.length+1 && !/[把将]/.test(st)) title=st; }
     var now=Date.now();
     res.push({
       id:uid(), title:title, raw:s, note:"", agenda:[],
@@ -1273,6 +1861,10 @@ function parseMulti(t, base, settings, ctx){
       leadDays:null, repeat:null, source:"parsed", relevant:true, reference:false,
       batchId:"", createdAt:now, updatedAt:now
     });
+    var pushed=res[res.length-1];
+    if(legacy) pushed._argus={tier:"high",why:["规则命中"],score:3};
+    else pushed._argus={tier:open.tier,why:open.why,score:open.score};
+    if(!legacy) pushed._argusNew=1;
   });
   res=mergeTaskFragments(res,base);
   res=mergeClauseTasks(res);
@@ -1283,7 +1875,13 @@ function parseMulti(t, base, settings, ctx){
   res.forEach(function(x){ x.batchId=batch; });
   return res;
 }
+function isTaskishForSplit(s, base){
+  /* 切分阶段沿用 2.0 的 legacy 判定，保证历史切分/合并行为不变；
+     开放候选只在整段输出阶段补位，避免把背景说明拆成新卡。 */
+  return isTaskishLegacy(s, base);
+}
 function parseAll(text, base, settings){
+  _argusLeftovers=[];
   var t=normalizeText(text);
   if(!t) return [];
   var contentLabel=/(?:内容|议程)\s*:/.test(t);
@@ -1291,6 +1889,13 @@ function parseAll(text, base, settings){
   var numberedContent=contentLabel && listCount>=2;
   if(isNotice(t) || numberedContent) return parseNotice(t, base, settings);
   return parseMulti(t, base, settings);
+}
+/* 2.1 对外扩展入口：parseAll 保持原签名与返回结构，UI 通过它拿到“没认出来的片段”。 */
+function parseAllDetail(text, base, settings){
+  var tasks=parseAll(text, base, settings);
+  /* 2.2 影子模式：模型只旁路观察并记录分歧，绝不改动 tasks / leftovers。 */
+  try{ if(typeof ArgusModel!=="undefined" && ArgusModel.isReady()) argusShadowRecord(text, base); }catch(e){}
+  return {tasks:tasks, leftovers:_argusLeftovers.slice(0,8)};
 }
 function taskClauseCount(text, base){
   var t=normalizeText(text);
@@ -1354,8 +1959,359 @@ var ARGUS_RULES=[
   {id:"R061",stage:"S6",fn:"parseAll",what:"对外唯一入口",cases:"全部",since:"1.0"},
   {id:"R062",stage:"S6",fn:"parseMulti",what:"口语自我纠正、并列事项共享日期展开",cases:"life_mx.json",since:"2.0"},
   {id:"R063",stage:"S6",fn:"parseMulti/isCompactIndependentAction",what:"无标点长句补边界；连续省略日期的生活及学校紧凑动作枚举拆分为多任务",cases:"life_*.json; cases_multitask_regression.json",since:"2.0.1"},
-  {id:"R064",stage:"S6",fn:"parseMulti",what:"期限续句并回主任务；准备卡按执行先后排序",cases:"life_*.json",since:"2.0"}
+  {id:"R064",stage:"S6",fn:"parseMulti",what:"期限续句并回主任务；准备卡按执行先后排序",cases:"life_*.json",since:"2.0"},
+  {id:"R070",stage:"S3.5",fn:"openShape/openLayerExclude",what:"开放候选的闭类排除：过去/疑问/假设/否定/天气/闲聊/描述",cases:"cases_open_v21.json",since:"2.1"},
+  {id:"R071",stage:"S3.5",fn:"analyzeOpenClause",what:"结构框架：义务指令/把字句/时间锚点事件/交付对象/动作+对象/待办状态；候选分 high/mid/low",cases:"cases_open_v21.json",since:"2.1"},
+  {id:"R072",stage:"S3.5",fn:"smartTitleOf",what:"开放标题：去态度词与时间、把字句 V+O、停办状态倒装、去交付地点",cases:"cases_open_v21.json",since:"2.1"},
+  {id:"R073",stage:"S3.5",fn:"recordLeftover/parseAllDetail",what:"未成卡片段回收，结果页可一键手动建卡",cases:"cases_open_v21.json",since:"2.1"},
+  {id:"R074",stage:"S2",fn:"Personal",what:"本地个性化学习：L1 精确记忆 + L2 个人词典/地点 + L3 字符 n-gram 在线打分",cases:"tests/personal_test.js",since:"2.1"},
+  {id:"R075",stage:"S3",fn:"isTaskishLegacy",what:"过去完成叙述与症状陈述排除；无标点句首“别忘了”不再被当尾巴裁掉",cases:"cases_open_v21.json",since:"2.1"},
+  {id:"R076",stage:"S1",fn:"parseDate",what:"只写周次（上周/下周/上上周/下下周）落到该周周一",cases:"cases_open_v21.json",since:"2.1"},
+  {id:"R077",stage:"S1/S2/S3",fn:"cleanTitleFallback/cleanPlace/decideAnchor/categoryOf",what:"2.1.1 语料修复：标题去时间/转述词、老师处地点裁剪、转出与回执锚点、材料/班务/进修类别边界",cases:"七套语料（corpus7）",since:"2.1.1"},
+  {id:"R078",stage:"S3.5",fn:"openLayerExclude/OPEN_BOILER",what:"开放层套话/日程调整/停课/接龙/咨询排除；被动审核从句与待办状态边界",cases:"七套语料（corpus7）+ 种子集",since:"2.1.1"},
+  {id:"R079",stage:"S7",fn:"ArgusModel",what:"端侧小模型 argus-mini-0.1 纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
+  {id:"R080",stage:"S7",fn:"argusShadowRecord/argusShadowStats",what:"影子模式：只比较规则与模型的分歧并本机记录，不改变任何解析结果与界面候选",cases:"tests/run_model_tests.js + E2E",since:"2.2"}
 ];
+/* ================= Argus Mini · 端侧小模型推理（影子模式） =================
+   权重由 argus-model.js 异步/延后加载，缺失时全部能力自动关闭，规则解析不受影响。
+   M1：分句意图 8 类（tensor 走哈希字符嵌入，无词表文件）；M2：逐字 BIO 槽位。 */
+var ARGUS_LABELS=["task","chat","past","question","discuss","hypothesis","negation","info"];
+var ARGUS_LABEL_ZH={task:"任务",chat:"闲聊",past:"过去",question:"疑问",discuss:"商量",hypothesis:"假设",negation:"否定",info:"说明"};
+var ARGUS_TAGS=["O","B-DATE","I-DATE","B-TIME","I-TIME","B-PLACE","I-PLACE","B-CORE","I-CORE"];
+var ArgusModel=(function(){
+  var ready=false, err="", meta=null, m1=null, m2=null;
+  var B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  var B64INV={};
+  for(var bi=0;bi<B64.length;bi++) B64INV[B64.charAt(bi)]=bi;
+  function b64bytes(str){
+    str=String(str||"").replace(/[^A-Za-z0-9+/=]/g,"");
+    var pad=0; if(/==$/.test(str)) pad=2; else if(/=$/.test(str)) pad=1;
+    var n=(str.length/4)*3-pad;
+    var out=new Uint8Array(n), p=0;
+    for(var i=0;i<str.length;i+=4){
+      var c0=B64INV[str.charAt(i)]||0, c1=B64INV[str.charAt(i+1)]||0;
+      var c2=str.charAt(i+2)==="="?0:(B64INV[str.charAt(i+2)]||0);
+      var c3=str.charAt(i+3)==="="?0:(B64INV[str.charAt(i+3)]||0);
+      var v=(c0<<18)|(c1<<12)|(c2<<6)|c3;
+      if(p<n) out[p++]=(v>>16)&255;
+      if(p<n) out[p++]=(v>>8)&255;
+      if(p<n) out[p++]=v&255;
+    }
+    return out;
+  }
+  function hashIds(text, mod){
+    var a=[];
+    for(var i=0;i<text.length;i++){
+      var h=2166136261;
+      h=(h^text.charCodeAt(i))>>>0;
+      h=Math.imul(h,16777619)>>>0;
+      a.push(h%mod);
+    }
+    return a;
+  }
+  function deq(t){
+    if(!t||!t.shape||!t.s||!t.q) throw new Error("权重张量缺少字段");
+    var rows=t.shape[0], rowLen=1;
+    for(var i=1;i<t.shape.length;i++) rowLen*=t.shape[i];
+    var bytes=b64bytes(t.q);
+    if(bytes.length!==rows*rowLen) throw new Error("权重长度不匹配");
+    var data=new Float32Array(rows*rowLen);
+    for(var r=0;r<rows;r++){
+      var sc=+t.s[r]||0, base=r*rowLen;
+      for(var k=0;k<rowLen;k++){
+        var v=bytes[base+k]; if(v>127) v-=256;
+        data[base+k]=v*sc;
+      }
+    }
+    return {shape:t.shape,rows:rows,rowLen:rowLen,data:data};
+  }
+  function prepare(M){
+    if(!M||!M.m1||!M.m2) throw new Error("模型结构不完整");
+    if(M.v!=="argus-mini-0.1") throw new Error("不支持的模型版本："+M.v);
+    var o1={
+      emb:deq(M.m1.emb),
+      convs:M.m1.convs.map(function(c){ return {k:c.k,in:c.in,out:c.out,w:deq(c.w),b:c.b.map(Number)}; }),
+      fc1:{in:M.m1.fc1.in,out:M.m1.fc1.out,w:deq(M.m1.fc1.w),b:M.m1.fc1.b.map(Number)},
+      fc2:{in:M.m1.fc2.in,out:M.m1.fc2.out,w:deq(M.m1.fc2.w),b:M.m1.fc2.b.map(Number)}
+    };
+    var o2={
+      emb:deq(M.m2.emb),
+      c1:{k:M.m2.c1.k,dil:M.m2.c1.dil,in:M.m2.c1.in,out:M.m2.c1.out,w:deq(M.m2.c1.w),b:M.m2.c1.b.map(Number)},
+      c2:{k:M.m2.c2.k,dil:M.m2.c2.dil,in:M.m2.c2.in,out:M.m2.c2.out,w:deq(M.m2.c2.w),b:M.m2.c2.b.map(Number)},
+      fc:{in:M.m2.fc.in,out:M.m2.fc.out,w:deq(M.m2.fc.w),b:M.m2.fc.b.map(Number)}
+    };
+    return {m1:o1,m2:o2};
+  }
+  function load(M){
+    try{
+      var p=prepare(M);
+      m1=p.m1; m2=p.m2; ready=true; err="";
+      meta={version:M.v,built:M.built||"",params:M.params||0,qbytes:M.qbytes||0,
+            labels:M.labels||ARGUS_LABELS.slice(),tags:M.tags||ARGUS_TAGS.slice()};
+      return true;
+    }catch(e){ ready=false; err=e.message||String(e); return false; }
+  }
+  function embedX(emb, text){
+    var D=emb.shape[1], mod=emb.shape[0];
+    var ids=hashIds(text, mod), T=ids.length;
+    var x=new Float32Array(D*T), E=emb.data;
+    for(var t=0;t<T;t++){
+      var row=ids[t]*D;
+      for(var d=0;d<D;d++) x[d*T+t]=E[row+d];
+    }
+    return {x:x,T:T,ids:ids};
+  }
+  /* 1D 卷积（same padding），x 布局 [in][T]，返回 [out][T]，relu 可选 */
+  function conv(x, inC, T, cv, relu){
+    var k=cv.k||3, dil=cv.dil||1, outC=cv.out, pad=Math.floor(k/2)*dil;
+    var W=cv.w.data, B=cv.b;
+    var y=new Float32Array(outC*T);
+    for(var o=0;o<outC;o++){
+      var wo=o*inC*k, bo=B[o]||0;
+      for(var t=0;t<T;t++){
+        var sum=bo;
+        for(var i=0;i<inC;i++){
+          var xi=i*T, wi=wo+i*k;
+          for(var j=0;j<k;j++){
+            var idx=t+j*dil-pad;
+            if(idx>=0&&idx<T) sum+=x[xi+idx]*W[wi+j];
+          }
+        }
+        y[o*T+t]=relu&&sum<0?0:sum;
+      }
+    }
+    return y;
+  }
+  function dense(x, inN, fc, relu){
+    var W=fc.w.data, B=fc.b, outN=fc.out, y=new Float32Array(outN);
+    for(var o=0;o<outN;o++){
+      var sum=B[o]||0, base=o*inN;
+      for(var i=0;i<inN;i++) sum+=W[base+i]*x[i];
+      y[o]=relu&&sum<0?0:sum;
+    }
+    return y;
+  }
+  function softmax(a){
+    var mx=-1e30,i; for(i=0;i<a.length;i++) if(a[i]>mx) mx=a[i];
+    var s=0,out=new Float32Array(a.length);
+    for(i=0;i<a.length;i++){ out[i]=Math.exp(a[i]-mx); s+=out[i]; }
+    for(i=0;i<out.length;i++) out[i]/=s;
+    return out;
+  }
+  function predictM1(text){
+    if(!ready) return null;
+    var e=embedX(m1.emb,text), T=e.T, x=e.x;
+    if(!T) return {label:"info",pTask:0,probs:{},probsArr:[]};
+    var feat=[];
+    for(var c=0;c<m1.convs.length;c++){
+      var cv=m1.convs[c], y=conv(x,cv.in,T,cv,true), best=new Float32Array(cv.out);
+      for(var o=0;o<cv.out;o++){
+        var mx=-1e30, base=o*T;
+        for(var t=0;t<T;t++){ var v=y[base+t]; if(v>mx) mx=v; }
+        best[o]=mx; feat.push(mx);
+      }
+    }
+    var z=dense(feat,m1.fc1.in,m1.fc1,true);
+    var logits=dense(z,m1.fc2.in,m1.fc2,false);
+    var probs=softmax(logits), bi=0;
+    for(var i=1;i<probs.length;i++) if(probs[i]>probs[bi]) bi=i;
+    var arr=[],obj={};
+    for(var j=0;j<ARGUS_LABELS.length;j++){ arr.push(probs[j]); obj[ARGUS_LABELS[j]]=probs[j]; }
+    return {label:ARGUS_LABELS[bi],zh:ARGUS_LABEL_ZH[ARGUS_LABELS[bi]],pTask:probs[0],p:probs[bi],probs:obj,probsArr:arr};
+  }
+  function allowedTag(prev,cur){
+    if(cur===0) return true;
+    var tc=ARGUS_TAGS[cur];
+    if(tc.indexOf("B-")===0) return true;
+    if(tc.indexOf("I-")===0){
+      var x=tc.slice(2), tp=ARGUS_TAGS[prev];
+      return tp==="B-"+x||tp==="I-"+x;
+    }
+    return true;
+  }
+  function viterbi(logp,T,C){
+    var NEG=-1e30, dp=new Float32Array(T*C), bk=new Int8Array(T*C);
+    for(var c=0;c<C;c++) dp[c]=logp[c];
+    for(var t=1;t<T;t++){
+      for(var cc=0;cc<C;cc++){
+        var best=NEG, arg=0;
+        for(var p=0;p<C;p++){
+          if(!allowedTag(p,cc)) continue;
+          var v=dp[(t-1)*C+p];
+          if(v>best){ best=v; arg=p; }
+        }
+        dp[t*C+cc]=best+logp[t*C+cc]; bk[t*C+cc]=arg;
+      }
+    }
+    var cur=0, bestF=NEG;
+    for(var c2=0;c2<C;c2++){ var v2=dp[(T-1)*C+c2]; if(v2>bestF){ bestF=v2; cur=c2; } }
+    var out=new Array(T); out[T-1]=cur;
+    for(var t2=T-1;t2>0;t2--){ cur=bk[t2*C+cur]; out[t2-1]=cur; }
+    return out;
+  }
+  function predictM2(text){
+    if(!ready) return null;
+    var e=embedX(m2.emb,text), T=e.T;
+    if(!T) return {tags:[],spans:{DATE:[],TIME:[],PLACE:[],CORE:[]},probs:[]};
+    var h1=conv(e.x,m2.c1.in,T,m2.c1,true);
+    var h2=conv(h1,m2.c2.in,T,m2.c2,true);
+    var C=ARGUS_TAGS.length, logits=new Float32Array(T*C), probs=[];
+    for(var t=0;t<T;t++){
+      var col=new Float32Array(m2.fc.in);
+      for(var i=0;i<m2.fc.in;i++) col[i]=h2[i*T+t];
+      var lg=dense(col,m2.fc.in,m2.fc,false);
+      var mx=-1e30; for(var c=0;c<C;c++) if(lg[c]>mx) mx=lg[c];
+      var s=0; for(var c2=0;c2<C;c2++){ var v=Math.exp(lg[c2]-mx); logits[t*C+c2]=lg[c2]-mx; s+=v; }
+      var pr=[]; for(var c3=0;c3<C;c3++) pr.push(Math.exp(logits[t*C+c3])/s);
+      probs.push(pr);
+    }
+    var ids=viterbi(logits,T,C), tags=[];
+    for(var k=0;k<T;k++) tags.push(ARGUS_TAGS[ids[k]]);
+    var spans={DATE:[],TIME:[],PLACE:[],CORE:[]};
+    var cur=null;
+    for(var q=0;q<=T;q++){
+      var tg=q<T?tags[q]:"O";
+      if(tg.indexOf("B-")===0){
+        if(cur) spans[cur[0]].push(text.slice(cur[1],cur[2]));
+        cur=[tg.slice(2),q,q+1];
+      }else if(tg.indexOf("I-")===0 && cur && cur[1]!==undefined && cur[0]===tg.slice(2) && cur[2]===q){
+        cur[2]=q+1;
+      }else{
+        if(cur){ spans[cur[0]].push(text.slice(cur[1],cur[2])); cur=null; }
+      }
+    }
+    return {tags:tags,spans:spans,probs:probs};
+  }
+  function isReady(){ return ready; }
+  function info(){
+    return {ready:ready,err:err,version:meta?meta.version:"",built:meta?meta.built:"",
+            params:meta?meta.params:0,qbytes:meta?meta.qbytes:0,
+            labels:meta?meta.labels:ARGUS_LABELS.slice()};
+  }
+  return {load:load,isReady:isReady,info:info,predictM1:predictM1,predictM2:predictM2,_hashIds:hashIds};
+})();
+
+/* ---------- 影子模式：只比较、只记录，绝不改变规则解析结果 ---------- */
+var ARGUS_SHADOW_KEY="rige_model_shadow_v1";
+var _shadowMem=null;
+function shadowStoreLoad(){
+  if(_shadowMem) return _shadowMem;
+  try{
+    var raw=localStorage.getItem(ARGUS_SHADOW_KEY);
+    if(raw) _shadowMem=JSON.parse(raw);
+  }catch(e){}
+  if(!_shadowMem){
+    _shadowMem={v:1,updatedAt:0,parses:0,clauses:0,taskAgree:0,taskRuleOnly:0,taskModelOnly:0,
+                dateDiff:0,timeDiff:0,placeDiff:0,titleDiff:0,records:[]};
+  }
+  return _shadowMem;
+}
+function shadowStoreSave(d){
+  _shadowMem=d;
+  try{ localStorage.setItem(ARGUS_SHADOW_KEY, JSON.stringify(d)); }catch(e){}
+}
+function argusShadowRuleView(clause, base){
+  var legacy=isTaskishLegacy(clause,base), oa=legacy?null:analyzeOpenClause(clause,base);
+  var isTask=legacy||!!(oa&&oa.hit);
+  var tier=legacy?"high":((oa&&oa.hit)?oa.tier:"none");
+  var title="";
+  if(isTask){
+    title=titleOf(clause);
+    if(oa&&oa.hit){ title=oa.title||title; }
+    else if(/[把将]/.test(clause) || /^[^，,。；;]{1,12}(?:该|得|需要|还没|没有)[^了啦]{1,3}(?:了|啦)?$/.test(clause)){
+      var st=smartTitleOf(clause);
+      if(st && st.length>=2 && st.length<=title.length+1 && !/[把将]/.test(st)) title=st;
+    }
+  }
+  var dd=parseDate(clause, base), ddate=dd.date?fmtYMD(dd.date):null;
+  var per=clause.match(/(上午|早上|早晨|凌晨|中午|下午|午后|晚上|傍晚|今晚|今夜|明晚|夜里|夜间|晚)/);
+  var tm=parseTime(clause, per?per[1]:"")||"";
+  var pl=parsePlace(clause)||"";
+  return {isTask:isTask,tier:tier,title:title,date:ddate,time:tm,place:pl};
+}
+function _shadowTitleSimilar(ruleTitle, core){
+  function norm(x){ return String(x||"").replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,""); }
+  var a=norm(ruleTitle), b=norm(core);
+  if(!a||!b) return false;
+  var seen={}, hit=0, tot=0, i;
+  for(i=0;i<a.length;i++){ if(seen[a[i]]) continue; seen[a[i]]=1; tot++; if(b.indexOf(a[i])>=0) hit++; }
+  if(tot && hit/tot>=0.6) return true;
+  seen={}; hit=0; tot=0;
+  for(i=0;i<b.length;i++){ if(seen[b[i]]) continue; seen[b[i]]=1; tot++; if(a.indexOf(b[i])>=0) hit++; }
+  return !!(tot && hit/tot>=0.6);
+}
+function argusShadowCompareClause(clause, base){
+  var rv=argusShadowRuleView(clause, base);
+  var m1p=ArgusModel.predictM1(clause), m2p=ArgusModel.predictM2(clause);
+  var modelTask=m1p && m1p.label==="task";
+  var spans=(m2p&&m2p.spans)||{DATE:[],TIME:[],PLACE:[],CORE:[]};
+  var modelCore=spans.CORE.join("");
+  var mDates=[], mTimes=[], mPlaces=spans.PLACE.slice();
+  var per=clause.match(/(上午|早上|早晨|凌晨|中午|下午|午后|晚上|傍晚|今晚|今夜|明晚|夜里|夜间|晚)/);
+  spans.DATE.forEach(function(x){ var d=parseDate(x,base); if(d&&d.date) mDates.push(fmtYMD(d.date)); });
+  spans.TIME.forEach(function(x){ var t=parseTime(x, per?per[1]:""); if(t) mTimes.push(t); });
+  var diffTask=(!!rv.isTask)!==(!!modelTask);
+  var diffDate=false, diffTime=false, diffPlace=false, diffTitle=false;
+  if(rv.isTask || modelTask){
+    if(rv.date || mDates.length) diffDate=!(rv.date && mDates.indexOf(rv.date)>=0);
+    if(rv.time || mTimes.length) diffTime=!(rv.time && mTimes.indexOf(rv.time)>=0);
+    if(rv.place || mPlaces.length){
+      diffPlace=!(rv.place && mPlaces.some(function(x){ return x.indexOf(rv.place)>=0 || rv.place.indexOf(x)>=0; }));
+    }
+    if(rv.isTask && modelTask && modelCore) diffTitle=!_shadowTitleSimilar(rv.title, modelCore);
+  }
+  return {
+    text:clause, ruleTask:rv.isTask, ruleTier:rv.tier, ruleTitle:rv.title,
+    ruleDate:rv.date||"", ruleTime:rv.time||"", rulePlace:rv.place||"",
+    modelLabel:m1p?m1p.label:"", modelP:m1p?Math.round(m1p.pTask*100)/100:0, modelCore:modelCore,
+    modelDate:mDates.join("/"), modelTime:mTimes.join("/"), modelPlace:mPlaces.join("/"),
+    diffTask:diffTask, diffDate:diffDate, diffTime:diffTime, diffPlace:diffPlace, diffTitle:diffTitle
+  };
+}
+function argusShadowRecord(text, base){
+  if(!ArgusModel.isReady() || !text) return;
+  try{
+    var clauses=String(text).split(/[，,。；;！？!?\n]+/).map(function(x){ return x.trim(); })
+      .filter(function(x){ return x.length>=2 && x.length<=60; });
+    if(!clauses.length) return;
+    var d=shadowStoreLoad();
+    if(!d.records) d.records=[];
+    d.parses=(d.parses||0)+1;
+    clauses.forEach(function(c){
+      var item=argusShadowCompareClause(c,base);
+      d.clauses=(d.clauses||0)+1;
+      if(item.diffTask){ if(item.ruleTask) d.taskRuleOnly=(d.taskRuleOnly||0)+1; else d.taskModelOnly=(d.taskModelOnly||0)+1; }
+      else d.taskAgree=(d.taskAgree||0)+1;
+      if(item.diffDate) d.dateDiff=(d.dateDiff||0)+1;
+      if(item.diffTime) d.timeDiff=(d.timeDiff||0)+1;
+      if(item.diffPlace) d.placeDiff=(d.placeDiff||0)+1;
+      if(item.diffTitle) d.titleDiff=(d.titleDiff||0)+1;
+      if(item.diffTask||item.diffDate||item.diffTime||item.diffPlace||item.diffTitle){
+        item.ts=Date.now();
+        d.records.push(item);
+      }
+    });
+    if(d.records.length>60) d.records=d.records.slice(d.records.length-60);
+    d.updatedAt=Date.now();
+    shadowStoreSave(d);
+  }catch(e){}
+}
+function argusShadowData(){ return shadowStoreLoad(); }
+function argusShadowStats(){
+  var d=shadowStoreLoad();
+  var c=d.clauses||0;
+  return {parses:d.parses||0,clauses:c,
+    taskAgree:d.taskAgree||0,taskRuleOnly:d.taskRuleOnly||0,taskModelOnly:d.taskModelOnly||0,
+    taskAgreeRate:c?Math.round((d.taskAgree||0)/c*1000)/10:0,
+    dateDiff:d.dateDiff||0,timeDiff:d.timeDiff||0,placeDiff:d.placeDiff||0,titleDiff:d.titleDiff||0,
+    recordCount:(d.records||[]).length,updatedAt:d.updatedAt||0};
+}
+function argusShadowClear(){
+  _shadowMem={v:1,updatedAt:0,parses:0,clauses:0,taskAgree:0,taskRuleOnly:0,taskModelOnly:0,
+              dateDiff:0,timeDiff:0,placeDiff:0,titleDiff:0,records:[]};
+  try{ localStorage.removeItem(ARGUS_SHADOW_KEY); }catch(e){}
+}
+
 /* ================= PARSER END ================= */
 </script>
 <script>
@@ -1473,8 +2429,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V2.0.5";
-var ARGUS_VERSION = "2.0.4";
+var APP_VERSION = "V2.2.0";
+var ARGUS_VERSION = "2.2.0";
 var state = {
   view:"home",
   quickMenu:false,
@@ -1484,6 +2440,7 @@ var state = {
   drafts:null,
   draftSel:[],
   parseText:"",
+  parseLeftovers:[],
   editor:null,
   bb:null,
   manual:null,
@@ -1532,9 +2489,20 @@ function icon(name,size){
 function toast(msg){
   var el=document.getElementById("toast");
   if(!el) return;
+  el.classList.remove("has-undo");
   el.textContent=msg; el.classList.add("on");
+  window._toastUndo=null;
   clearTimeout(toast._t);
   toast._t=setTimeout(function(){ el.classList.remove("on"); },1800);
+}
+function toastUndo(msg, fn){
+  var el=document.getElementById("toast");
+  if(!el) return;
+  el.innerHTML=esc(msg)+'<button class="toast-undo" data-act="undoLearn">撤销</button>';
+  el.classList.add("on","has-undo");
+  window._toastUndo=fn||null;
+  clearTimeout(toast._t);
+  toast._t=setTimeout(function(){ el.classList.remove("on","has-undo"); },4200);
 }
 function fmtMD(d){ return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
 function weekInfo(d){
@@ -1715,6 +2683,12 @@ function renderSettings(){
     +'<div class="importbox"><textarea id="importText" placeholder="换机迁移：把备份码粘贴到这里，或点右侧 + 选择备份文件" aria-label="粘贴备份码"></textarea><button class="importplus" data-act="importBtn" aria-label="选择备份文件" title="选择备份文件">'+icon("plus",20)+'</button></div>'
     +'<input type="file" id="importFile" accept="application/json,.json" style="display:none">'
     +'<div class="trmeta" style="margin:12px 4px">共 '+state.tasks.length+' 条任务。上次备份：'+(s.lastExport?new Date(s.lastExport).toLocaleDateString():'还没备份过')+'</div>'
+    +'<div class="sect"><span>阿耳戈斯 · 我的学习</span></div>'
+    +'<div class="rowbtns"><button class="mini" data-act="openLearn">'+icon("sparkle",16)+'学习记录</button></div>'
+    +'<div class="trmeta" style="margin:8px 4px">'+esc(Personal.summary())+'</div>'
+    +'<div class="sect"><span>阿耳戈斯 · 小模型影子（实验）</span></div>'
+    +'<div class="rowbtns"><button class="mini" data-act="openShadow">'+icon("sparkle",16)+'分歧记录</button><button class="mini ghost" data-act="exportShadow">'+icon("upload",16)+'导出</button><button class="mini ghost" data-act="clearShadow">'+icon("trash",16)+'清空</button></div>'
+    +'<div class="trmeta" style="margin:8px 4px">'+esc(shadowStatusText())+'</div>'
     +'<div class="version-area"><button class="version-btn" data-act="versionPress" aria-label="版本 '+APP_VERSION+'，长按查看更新详情">'+APP_VERSION+'</button><button class="version-btn argus-badge" data-act="argusPress" aria-label="阿耳戈斯 '+ARGUS_VERSION+'，长按查看模型档案">'+'✦ 阿耳戈斯 '+ARGUS_VERSION+'</button>'
     +'<div class="version-hint">长按版本号看更新内容，长按徽标看模型档案</div>'
     +'<div class="trmeta">规则解析，完全本地化</div></div>'
@@ -1759,6 +2733,8 @@ function renderSheet(){
   else if(state.sheet.type==="day") html=sheetDay();
   else if(state.sheet.type==="version") html=sheetVersion();
   else if(state.sheet.type==="argus") html=sheetArgus();
+  else if(state.sheet.type==="learn") html=sheetLearn();
+  else if(state.sheet.type==="shadow") html=sheetShadow();
   var sheet=root.querySelector(".sheet");
   var scroll=sheet?sheet.scrollTop:0;
   var isEditor=state.sheet.type==="editor";
@@ -1782,6 +2758,10 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["影子小模型 · 先观察再出手","新增端侧小模型 argus-mini-0.1（约 112k 参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。当前只跑影子模式——只记录它与规则的分歧，不改变任何识别结果；设置页可查看、导出、清空，权重缺失自动退回纯规则。"],
+    ["越用越懂你 · 本地学习","手动建卡或改一次标题后，阿耳戈斯会把这句说法、里面的新词和相似句式记在本机：下次同一句直接复用，含新词的句子（社团手册、小蓝本、水费）立即受益。设置里可查看、单条删除或一键清空，全部不上传。"],
+    ["没认出来的，也不再悄悄消失","粘贴结果下方新增“没认出来的片段”，点一下即可手动建卡并顺手教会它；候选卡分高置信/待确认/可能三档，高置信默认勾选，待确认由你决定。口语里的“别忘了买奶粉”不再被当尾巴裁掉。"],
+    ["长出词表之外的耳朵","无动词的“周五前教案检查”“明天下午社团活动”、无日期的“别忘了带笔”、把字句“把物业费交一下”“把绘本还给图书馆”都能进候选；“周三家长会已经开过了”“如果下雨就不去了”等叙述与假设继续守住不误报。"],
     ["部分添加 · 格子立刻有新任务","修复解析出多项、只选一项添加后，任务已经保存却不在格子里显示的问题。现在主页与解析结果会一起刷新：已加入的任务立即入格，未加入的卡仍保留，之后可以继续添加。全部添加与存储中途失败的刷新也一并核对。"],
     ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
     ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
@@ -1795,13 +2775,16 @@ function sheetVersion(){
     ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
   ];
   return sheetHead(APP_VERSION+" 更新详情")
-    +'<div class="version-hero"><div class="version-big">'+APP_VERSION+'</div><div class="version-sub">部分添加 · 入格即刻可见</div></div>'
+    +'<div class="version-hero"><div class="version-big">'+APP_VERSION+'</div><div class="version-sub">开放候选 · 越用越懂你</div></div>'
     +logs.map(function(x){ return '<div class="version-log">'+icon("check",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
     +'<div class="version-foot">从八日格出发，把时间还给生活。<br>仍然无云同步。删除主屏图标或清除浏览器网站数据前，请先分享备份。</div>';
 }
 function sheetArgus(){
   var logs=[
-    ["今天，生活有了守望者","Argus，希腊神话中永不闭目的百眼巨人。今天，阿耳戈斯 2.0 正式睁开生活之眼：不只守望讲台与班级，也守望宝宝的下一次疫苗、电车的下一次充电，以及一家人说走就走的出发。"],
+    ["Argus 2.2 · 端侧小模型影子","在规则之外养了一双很小的眼睛：字符级小卷积网络把句子读成概率，再与规则逐分句对照——分歧只记录、不上传，也不抢规则的判断。先观察，攒够证据再谈接管。"],
+    ["Argus 2.1 · 开放候选 + 个人学习","不再只靠“见过才识别”的封闭词表：默认先给每个子句一次成为候选的机会，再用过去/疑问/假设/否定/天气等闭类线索排除；标题从开放跨度抽取，把字句还原为“动词+对象”；学会的说法只存在本机，越想越顺手。"],
+    ["三档候选 · 把选择权还给你","高置信默认勾选，待确认与可能保留在列表里但不替你决定；未识别的片段单独列出，一点即可手动建卡。旧规则命中的任务保持原样，新增的开放层只负责把漏掉的捡回来。"],
+    ["今天，生活有了守望者","Argus，希腊神话中永不闭目的百眼巨人。今天，阿耳戈斯 2.1 睁开更开放的生活之眼：不只守望讲台与班级，也守望宝宝的下一次疫苗、电车的下一次充电，以及一家人说走就走的出发。"],
     ["一双眼，看见学校与生活的全部","学校通知、宝宝儿保、电车保养、出游订票、家庭缴费——曾经散落在聊天和记忆里的小事，如今都能被看见、被理解、被放回时间应在的位置。一个引擎，两个世界，一样清醒。"],
     ["我们让它真正听懂中文","「奶粉快没了，明天下班带两罐」「明天，不对，后天去儿保」——它听得出哪句是背景，哪个才是动作；听得懂改口，也分得清出发日期与准备期限。不是机械寻找关键词，而是把人说的话，重新整理成人要做的事。"],
     ["180 次发问，180 次回答","从 1.5 的 24.4%，到 2.0 的 100%：带娃 50、电车 35、出游 40、家庭 40、混合与干扰 15，全部通过。这不是对万能的承诺，而是一次有语料、有评分器、有失败清单的真实进化。"],
@@ -1813,6 +2796,68 @@ function sheetArgus(){
     +'<div class="version-hero"><div class="version-big">Argus</div><div class="version-sub">阿耳戈斯 '+ARGUS_VERSION+' · 为中文生活而生</div></div>'
     +logs.map(function(x){ return '<div class="version-log">'+icon("sparkle",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
     +'<div class="version-foot">不看云端，也能看见生活。<br>模型版本 '+ARGUS_VERSION+'，随应用 '+APP_VERSION+' 发布。长按版本号可查看应用更新详情。</div>';
+}
+function shadowStatusText(){
+  var mi=ArgusModel.info();
+  if(!mi.ready) return "未加载模型权重"+(mi.err?("："+mi.err):"（缺少 argus-model.js 时规则解析照常工作）");
+  var st=argusShadowStats();
+  var head="已加载 "+mi.version+" · "+Math.round(mi.params/1000)+"k 参数 · int8 "+Math.round(mi.qbytes/1024)+" KB";
+  if(!st.clauses) return head+"；影子模式只观察、不改识别结果，解析一段文字后这里会出现比较结果。";
+  return head+"；已观察 "+st.clauses+" 个分句，任务判定一致 "+st.taskAgreeRate+"%，分歧记录 "+st.recordCount+" 条（只记录、不改变识别结果）。";
+}
+function shadowDiffTags(x){
+  var a=[];
+  if(x.diffTask) a.push("任务判定");
+  if(x.diffDate) a.push("日期");
+  if(x.diffTime) a.push("时间");
+  if(x.diffPlace) a.push("地点");
+  if(x.diffTitle) a.push("标题");
+  return a.length?a.join(" / "):"一致";
+}
+function sheetShadow(){
+  var d=argusShadowData(), st=argusShadowStats(), mi=ArgusModel.info();
+  var recs=(d.records||[]).slice().reverse().slice(0,30).map(function(x){
+    var rule=x.ruleTask?("任务"+(x.ruleTitle?"「"+x.ruleTitle+"」":"")):"非任务";
+    var model="模型："+ARGUS_LABEL_ZH[x.modelLabel]+" "+Math.round((x.modelP||0)*100)+"%"
+      +(x.modelCore?(" · 核心「"+x.modelCore+"」"):"");
+    var diff=shadowDiffTags(x);
+    return '<div class="learn-item"><div class="learn-main"><div class="learn-title">'+esc(x.text)+'</div>'
+      +'<div class="learn-sub">规则：'+esc(rule)+(x.ruleDate?" · "+esc(x.ruleDate):"")+(x.ruleTime?" "+esc(x.ruleTime):"")+(x.rulePlace?" · "+esc(x.rulePlace):"")+'</div>'
+      +'<div class="learn-sub">'+esc(model)+(x.modelDate?" · "+esc(x.modelDate):"")+(x.modelTime?" "+esc(x.modelTime):"")+(x.modelPlace?" · "+esc(x.modelPlace):"")+'</div>'
+      +'<div class="learn-sub">差异：'+esc(diff)+'</div></div></div>';
+  }).join("");
+  return sheetHead("小模型影子 · 分歧记录")
+    +'<div class="trmeta" style="margin:8px 2px 10px">'+esc(mi.ready?("模型 "+mi.version+" 只旁路观察：不改变解析结果、不上传；分歧只存在本机，可导出供后续迭代。"):"模型未加载：请确认 argus-model.js 与 index.html 在同一目录。")+'</div>'
+    +'<div class="trmeta" style="margin:0 2px 10px">已观察 '+st.clauses+' 个分句 · 任务判定一致 '+st.taskAgreeRate+'%（规则独判 '+st.taskRuleOnly+' / 模型独判 '+st.taskModelOnly+'）· 日期差异 '+st.dateDiff+' · 时间差异 '+st.timeDiff+' · 地点差异 '+st.placeDiff+' · 标题差异 '+st.titleDiff+'</div>'
+    +(recs?'<div class="sect"><span>最近分歧</span><span>'+Math.min(30,st.recordCount)+' / '+st.recordCount+'</span></div>'+recs:'<div class="empty">还没有分歧记录<br>解析几段文字后，这里会列出规则与模型判断不同的分句</div>')
+    +'<div class="rowbtns"><button class="mini" data-act="exportShadow">'+icon("upload",16)+'导出影子记录</button><button class="mini ghost" data-act="clearShadow">'+icon("trash",16)+'清空</button></div>';
+}
+function downloadShadowFile(){
+  var payload={app:APP_VERSION,argus:ARGUS_VERSION,model:ArgusModel.info(),exportedAt:new Date().toISOString(),
+    stats:argusShadowStats(),data:argusShadowData()};
+  var str=JSON.stringify(payload,null,2);
+  var blob=new Blob([str],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="日格模型影子记录-"+fmtYMD(new Date())+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },3000);
+}
+function sheetLearn(){
+  var d=Personal.load();
+  var lex=d.lexicon.map(function(x,i){
+    return '<div class="learn-item"><div class="learn-main"><div class="learn-title">'+esc(x.text)+'</div><div class="learn-sub">'+(x.type==="PLACE"?"地点":"对象/动作")+' · 学会 '+(x.hits||1)+' 次</div></div><button class="learn-del" data-act="delLex" data-i="'+i+'">删除</button></div>';
+  }).join("");
+  var ex=d.exemplars.slice().reverse().map(function(x){
+    var idx=d.exemplars.indexOf(x);
+    return '<div class="learn-item"><div class="learn-main"><div class="learn-title">'+esc(x.title)+'</div><div class="learn-sub">'+esc(String(x.clause||"").slice(0,42))+'</div></div><button class="learn-del" data-act="delEx" data-i="'+idx+'">删除</button></div>';
+  }).join("");
+  return sheetHead("我的学习记录")
+    +'<div class="trmeta" style="margin:8px 2px 12px">'+esc(Personal.summary())+'。全部只存本机、不上传；删掉后内置规则照常工作。</div>'
+    +(lex?'<div class="sect"><span>学会的词</span><span>'+d.lexicon.length+'</span></div>'+lex:'')
+    +(ex?'<div class="sect" style="margin-top:14px"><span>记住的说法</span><span>'+d.exemplars.length+'</span></div>'+ex:'')
+    +(!lex&&!ex?'<div class="empty">还没有学习记录<br>手动建卡或改一次标题，这里就会出现记录</div>':'')
+    +'<div class="rowbtns"><button class="mini ghost" data-act="clearLearn">'+icon("trash",16)+'清空学习记录</button></div>';
 }
 function sheetPaste(){
   var d=state.drafts;
@@ -1836,9 +2881,11 @@ function sheetPaste(){
         +(t.reference?'<span class="chip grey">可能与你无关</span>':'')
         +'</div>'
         +'<div class="praw">'+esc(t.raw.slice(0,70))+'</div>'
+        +(t._argus&&t._argus.tier!=="high"?'<div class="pwhy">'+(t._argus.tier==="mid"?"待确认":"可能")+' · 依据：'+esc((t._argus.why||[]).join("、"))+'</div>':'')
         +'<div class="actions"><button class="act icon-only" data-act="editDraft" data-i="'+i+'" aria-label="编辑任务" title="编辑任务">'+icon("edit",16)+'</button><button class="act blue" data-act="bbDraft" data-i="'+i+'">'+icon("sparkle",15)+'重拼</button></div>'
         +'</div>';
     }).join("")+'</div>'
+      +((state.parseLeftovers&&state.parseLeftovers.length)?'<div class="unknown-box"><div class="unknown-h">没认出来的片段 · 点一下手动建卡（会自动记住）</div><div class="cands">'+state.parseLeftovers.map(function(x,i){ return '<button class="cand" data-act="leftoverManual" data-i="'+i+'">'+esc(x.slice(0,26))+'</button>'; }).join("")+'</div></div>':'')
       +'<div class="phint" id="draftHint">'+(selN?(d.length>1?'已选 '+selN+' 条，点下面按钮加入':'已选中，可直接点下面按钮加入'):(d.length>1?'点卡片空白处选中任务，可只选一条，也可两条都选':'点卡片空白处选中任务，再点下面按钮加入'))+'</div>'
       +'<div class="rowbtns"><button class="mini ghost" data-act="reparse">'+icon("rotate",16)+'重贴</button><button class="mini primary" id="addDraftsBtn" data-act="addDrafts"'+(selN?'':' disabled')+'>加入选中'+(selN?' · '+selN:'')+'</button></div>';
   }
@@ -1994,14 +3041,16 @@ function openPaste(){
   state.sheet={type:"paste"}; state.drafts=null; state.draftSel=[]; state.parseText=""; renderSheet();
   setTimeout(function(){ var ta=document.getElementById("pasteInput"); if(ta) ta.focus(); },80);
 }
-function openManual(text){
+function openManual(text, keepDrafts, leftoverIdx){
   var d=parseDate(text,TODAY);
   state.manual={
     text:text||"", chunks:segment(text||""), sel:{}, title:"",
     date:d.date?fmtYMD(d.date):"", time:parseTime(text)||"",
     endTime:parseTimeRange(text)||null,
-    place:parsePlace(text)
-  };  state.drafts=null;
+    place:parsePlace(text),
+    backDrafts:!!keepDrafts, leftoverIdx:(typeof leftoverIdx==="number"?leftoverIdx:-1)
+  };
+  if(!keepDrafts) state.drafts=null;
   state.sheet={type:"manual"};
   renderSheet();
 }
@@ -2030,22 +3079,36 @@ async function saveManual(){
   state.saving=true;
   try{
     if(!await putTask(task)) return;
+    var snapLearn=Personal.learn({clause:m.text,title:title,date:date,time:tm,place:place,anchor:anchor,source:"manual"});
     state.tasks.push(task);
+    function undoLearn(){ Personal.restore(snapLearn); renderSheet(); toast("已撤销学习"); }
+    if(m.backDrafts && state.drafts){
+      if(m.leftoverIdx>=0 && state.parseLeftovers) state.parseLeftovers.splice(m.leftoverIdx,1);
+      state.manual=null; state.sheet={type:"paste"};
+      render();
+      toastUndo("已存 1 条，已记住这个说法", undoLearn);
+      return;
+    }
     state.manual=null; state.sheet=null;
-    toast("已存 1 条");
     render();
+    toastUndo("已存 1 条，已记住这个说法", undoLearn);
   }finally{ state.saving=false; }
 }
 function parseCurrent(text){
-  var arr=parseAll(text, TODAY, state.settings);
+  var res=parseAllDetail(text, TODAY, state.settings);
+  var arr=(res&&res.tasks)||[];
   for(var i=0;i<arr.length;i++) arr[i].note=text;
+  state.parseLeftovers=(res&&res.leftovers)||[];
   return arr;
 }
 function setDrafts(arr){
   state.drafts=arr;
-  state.draftSel=(arr||[]).map(function(){ return false; });
-  // 只有一条时默认选中，省掉一次多余点击；多条时让用户自己点卡片选择。
-  if(arr && arr.length===1) state.draftSel[0]=true;
+  // 2.1：高置信默认勾选，待确认/可能默认不勾（误报一点取消，漏报一起保住）。
+  state.draftSel=(arr||[]).map(function(t){
+    if(!t || !t._argus) return false;
+    return t._argus.tier==="high";
+  });
+  if(arr && arr.length===1 && !arr[0]._argus) state.draftSel[0]=true;
 }
 function parseCheck(arr,text,base){
   base=base||TODAY;
@@ -2074,6 +3137,7 @@ async function addDrafts(){
   try{
     for(var j=0;j<picked.length;j++){
       var t=Object.assign({},list[picked[j]]);
+      delete t._argus; delete t._argusWhy; delete t._argusNew;
       t.id=uid();
       if(!await putTask(t)){
         var afterFailure=list.filter(function(_,k){ return added.indexOf(k)<0; });
@@ -2084,6 +3148,9 @@ async function addDrafts(){
       added.push(picked[j]); state.tasks.push(t);
     }
     var n=added.length;
+    for(var uk=0;uk<list.length;uk++){
+      if(picked.indexOf(uk)<0 && list[uk] && list[uk]._argus && list[uk]._argus.tier==="high" && list[uk].raw) Personal.learnNegative(list[uk].raw);
+    }
     var remain=list.filter(function(_,k){ return added.indexOf(k)<0; });
     if(remain.length){
       state.drafts=remain;
@@ -2107,7 +3174,7 @@ function openEditor(kind, ref){
   }else{
     data=JSON.parse(JSON.stringify(state.drafts[ref]));
   }
-  state.editor={kind:kind,ref:ref,data:data,back:state.sheet};
+  state.editor={kind:kind,ref:ref,data:data,origTitle:data.title,back:state.sheet};
   state.sheet={type:"editor"};
   renderSheet();
 }
@@ -2133,7 +3200,12 @@ async function saveEditor(){
   };
   patch.doneAt=patch.status==="done"?(e.data.doneAt||Date.now()):null;
   if(e.kind==="draft"){
-    Object.assign(state.drafts[e.ref],patch);
+    var dr=state.drafts[e.ref], oldDrTitle=dr.title;
+    Object.assign(dr,patch);
+    if(patch.title && oldDrTitle && patch.title!==oldDrTitle){
+      var snapDr=Personal.learnTitle(dr.raw,patch.title,patch);
+      toastUndo("已记住标题改法",function(){ Personal.restore(snapDr); toast("已撤销学习"); });
+    }
     state.sheet=e.back||{type:"paste"};
     renderSheet();
     return;
@@ -2152,14 +3224,21 @@ async function saveEditor(){
     }
     var t=null;
     for(var i=0;i<state.tasks.length;i++){ if(state.tasks[i].id===e.ref){ t=state.tasks[i]; break; } }
+    var learnedSnap="";
     if(t){
+      var oldTTitle=t.title;
       var updated=Object.assign({},t,patch);
       if(!await putTask(updated)) return;
       Object.assign(t,patch);
+      if(patch.title && oldTTitle && patch.title!==oldTTitle && (t.raw||"").trim()){
+        learnedSnap=Personal.learnTitle(t.raw,patch.title,patch);
+      }
     }
     state.sheet=e.back&&e.back.type==="day"?e.back:null;
     state.editor=null;
-    render(); toast("已保存");
+    render();
+    if(learnedSnap!==undefined && learnedSnap) toastUndo("已保存，已记住标题改法",function(){ Personal.restore(learnedSnap); toast("已撤销学习"); });
+    else toast("已保存");
   }finally{
     state.saving=false;
     if(btn&&btn.isConnected) btn.disabled=false;
@@ -2558,6 +3637,27 @@ document.addEventListener("click", async function(ev){
   var el=ev.target.closest("[data-act]");
   if(!el) return;
   var act=el.dataset.act;
+  if(act==="undoLearn"){
+    if(window._toastUndo){ var ufn=window._toastUndo; window._toastUndo=null; ufn(); }
+    var utoast=document.getElementById("toast"); if(utoast) utoast.classList.remove("on","has-undo");
+    return;
+  }
+  if(act==="leftoverManual"){
+    var li=+el.dataset.i;
+    var lt=(state.parseLeftovers||[])[li];
+    if(lt) openManual(lt,true,li);
+    return;
+  }
+  if(act==="openLearn"){ state.sheet={type:"learn"}; renderSheet(); return; }
+  if(act==="openShadow"){ state.sheet={type:"shadow"}; renderSheet(); return; }
+  if(act==="exportShadow"){
+    if(!ArgusModel.isReady()){ toast("模型未加载，暂无影子记录可导出"); return; }
+    downloadShadowFile(); toast("影子记录已导出（只在本机生成文件）"); return;
+  }
+  if(act==="clearShadow"){ if(!confirm("清空本机全部影子记录？规则与学习记录不受影响。")) return; argusShadowClear(); renderSheet(); toast("已清空影子记录"); return; }
+  if(act==="delLex"){ Personal.forgetLex(+el.dataset.i); renderSheet(); return; }
+  if(act==="delEx"){ Personal.forgetEx(+el.dataset.i); renderSheet(); return; }
+  if(act==="clearLearn"){ if(!confirm("清空全部学习记录？内置规则不受影响。")) return; Personal.reset(); renderSheet(); toast("已清空学习记录"); return; }
   if(act==="versionPress"){ toast("长按版本号查看更新内容"); return; }
   if(act==="argusPress"){ toast("长按徽标查看模型档案"); return; }
   if(act==="openQuickMenu"){ state.quickMenu=!state.quickMenu; renderQuickMenu(); return; }
@@ -2591,13 +3691,14 @@ document.addEventListener("click", async function(ev){
     state.parseText=txt;
     var arr=parseCurrent(txt);
     var chk=parseCheck(arr,txt);
-    if(!chk.ok){
+    if(!chk.ok && !arr.length){
       openManual(txt);
       toast(chk.msg);
       return;
     }
     setDrafts(arr);
     renderSheet();
+    if(!chk.ok) toast(chk.msg);
     return;
   }
   if(act==="reparse"){ state.drafts=null; state.draftSel=[]; renderSheet(); return; }
@@ -2848,6 +3949,7 @@ async function importBackupData(data){
       else{ state.tasks.push(t); result.added++; }
     }
     sanitizeImportedSettings(data.settings); saveSettings();
+    if(data.personal) Personal.importData(data.personal);
     var msg=result.failed?"导入中断：已写入 "+(result.added+result.updated)+" 条，请重试":"导入完成：新增 "+result.added+" 条，更新 "+result.updated+" 条";
     var skipped=result.invalid+result.older+result.deleted;
     if(skipped) msg+="，跳过 "+skipped+" 条";
@@ -2896,7 +3998,7 @@ function sanitizeImportedSettings(raw){
   if(typeof raw.semesterName==="string") state.settings.semesterName=raw.semesterName.slice(0,40);
   if(Number.isFinite(+raw.lastExport)) state.settings.lastExport=+raw.lastExport;
 }
-function backupPayload(){ return {version:2,priorityModel:2,appVersion:APP_VERSION,exportedAt:new Date().toISOString(),settings:state.settings,tasks:state.tasks}; }
+function backupPayload(){ return {version:2,priorityModel:2,appVersion:APP_VERSION,exportedAt:new Date().toISOString(),settings:state.settings,tasks:state.tasks,personal:Personal.exportData()}; }
 function copyText(str,ok,fail){
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(str).then(ok,fail);
@@ -3003,6 +4105,18 @@ if(typeof document!=="undefined" && document.getElementById) boot();
 setInterval(refreshToday, 60000);
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
 window.addEventListener("focus", refreshToday);
+/* 2.2 端侧小模型：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯规则 */
+function argusModelBoot(){
+  try{
+    if(window.RIGE_ARGUS_MODEL && !ArgusModel.isReady()){
+      ArgusModel.load(window.RIGE_ARGUS_MODEL);
+      if(state.view==="settings") render();
+      else if(state.sheet && state.sheet.type==="shadow") renderSheet();
+    }
+  }catch(e){}
+}
+if(window.RIGE_ARGUS_MODEL) argusModelBoot();
+window.addEventListener("load", argusModelBoot);
 /* PWA：HTTPS/localhost 下注册 Service Worker；file:// 直接打开时不影响原有用法 */
 if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener("load", function(){
@@ -3011,5 +4125,6 @@ if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/
 }
 /* ================= UI END ================= */
 </script>
+<script defer src="./argus-model.js"></script>
 </body>
 </html>

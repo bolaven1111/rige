@@ -1,0 +1,147 @@
+/* 日格 Argus 2.2 端侧小模型 + 影子模式测试（无依赖）
+ * 运行：node tests/run_model_tests.js
+ * 覆盖：权重文件规格、JS 推理与训练端一致性、槽位输出、影子只记录不改结果、缺失权重降级、静态接入检查。
+ */
+var fs=require("fs"), path=require("path"), vm=require("vm");
+var ROOT=path.resolve(__dirname,"..");
+var html=fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
+var blocks=html.match(/<script>[\s\S]*?<\/script>/g)||[];
+if(blocks.length<2) throw new Error("index.html 缺少两个 <script> 块");
+var parserSrc=blocks[0].replace(/^<script>/,"").replace(/<\/script>$/,"");
+var MODEL=require(path.join(ROOT,"argus-model.js"));
+
+var passed=0, failed=0, failures=[];
+function ok(cond,name,extra){ if(cond) passed++; else { failed++; failures.push(name+(extra?" :: "+extra:"")); } }
+function makeEnv(){
+  var store={};
+  var ctx={
+    console:console, Date:Date, Math:Math, JSON:JSON, parseInt:parseInt, parseFloat:parseFloat,
+    isNaN:isNaN, Number:Number, String:String, Array:Array, Object:Object, RegExp:RegExp, Error:Error,
+    Float32Array:Float32Array, Uint8Array:Uint8Array, Int8Array:Int8Array,
+    localStorage:{getItem:function(k){return Object.prototype.hasOwnProperty.call(store,k)?store[k]:null;},
+      setItem:function(k,v){store[k]=String(v);},removeItem:function(k){delete store[k];}},
+    __store:store
+  };
+  vm.createContext(ctx);
+  vm.runInContext(parserSrc+";this.__api={ArgusModel:ArgusModel,parseAll:parseAll,parseAllDetail:parseAllDetail,argusShadowStats:argusShadowStats,argusShadowData:argusShadowData,argusShadowClear:argusShadowClear,ARGUS_RULES:ARGUS_RULES};",ctx);
+  return ctx;
+}
+var BASE=new Date(2026,11,14);
+
+/* 1. 权重文件规格与静态接入 */
+(function(){
+  var raw=fs.readFileSync(path.join(ROOT,"argus-model.js"),"utf8");
+  ok(raw.length>20000 && raw.length<400*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB）",raw.length);
+  ok(MODEL.v==="argus-mini-0.1","模型版本 argus-mini-0.1",MODEL.v);
+  ok(MODEL.m1 && MODEL.m2 && MODEL.labels.length===8 && MODEL.tags.length===9,"模型结构完整");
+  ok(MODEL.params>100000 && MODEL.params<200000,"参数量约 11 万",MODEL.params);
+  ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
+  ok(/<script defer src="\.\/argus-model\.js"><\/script>/.test(html),"index.html 以 defer 引入权重文件");
+  var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
+  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v2-2-0")>=0,"Service Worker 预缓存权重并升版本");
+  var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"; });
+  ok(rules.length===2,"ARGUS_RULES 登记 R079/R080");
+})();
+
+/* 2. 缺失权重：自动降级，规则与影子记录都不受影响 */
+(function(){
+  var env=makeEnv(), A=env.__api;
+  ok(!A.ArgusModel.isReady(),"未加载权重时 isReady=false");
+  ok(A.ArgusModel.predictM1("明天交教案")===null,"未加载时 predictM1 返回 null");
+  var res=A.parseAllDetail("明天下午三点到教务处交教案",BASE,{});
+  ok(res.tasks.length===1 && res.tasks[0].title.indexOf("教案")>=0,"未加载权重时解析照常",JSON.stringify(res.tasks.map(function(t){return t.title;})));
+  ok(!env.__store["rige_model_shadow_v1"],"未加载权重时不产生影子记录");
+})();
+
+/* 3. 加载权重与 JS/Python 一致性 */
+var env=makeEnv(), A=env.__api;
+ok(A.ArgusModel.load(MODEL)===true,"权重加载成功");
+ok(A.ArgusModel.isReady(),"加载后 isReady=true");
+ok(A.ArgusModel.info().version==="argus-mini-0.1","info 返回版本");
+(function(){
+  var fx=JSON.parse(fs.readFileSync(path.join(ROOT,"tools","model_fixtures.json"),"utf8"));
+  var labelOk=0, probMax=0, tagOk=0, tagTot=0, tagExact=0;
+  fx.forEach(function(f){
+    var r=A.ArgusModel.predictM1(f.text);
+    if(r.label===f.expLabel) labelOk++;
+    f.probs.forEach(function(p,i){ probMax=Math.max(probMax,Math.abs(p-r.probsArr[i])); });
+    var m2=A.ArgusModel.predictM2(f.text);
+    var ex=true;
+    f.expTags.forEach(function(t,i){ tagTot++; if(m2.tags[i]===t) tagOk++; else ex=false; });
+    if(ex) tagExact++;
+  });
+  ok(labelOk===fx.length,"JS 推理标签与 Python 量化模型完全一致（" + labelOk + "/" + fx.length + "）",labelOk);
+  ok(probMax<0.002,"JS 推理概率与 Python 最大误差 "+probMax.toFixed(6)+" < 0.002",probMax);
+  ok(tagOk===tagTot && tagExact===fx.length,"M2 BIO 标签逐字一致（" + tagOk + "/" + tagTot + "）",(tagOk,tagTot));
+})();
+
+/* 4. 模型泛化样例与槽位 */
+(function(){
+  var t1=A.ArgusModel.predictM1("明天下午三点到教务处交教案");
+  ok(t1.label==="task" && t1.pTask>=0.8,"M1：明确任务判为 task（"+Math.round(t1.pTask*100)+"%）",t1.label);
+  var s1=A.ArgusModel.predictM2("明天下午三点到教务处交教案");
+  ok(s1.spans.DATE.indexOf("明天")>=0 && s1.spans.TIME.indexOf("下午三点")>=0 && s1.spans.PLACE.indexOf("教务处")>=0 && s1.spans.CORE.join("").indexOf("交教案")>=0,
+     "M2：时间/地点/核心槽位正确",JSON.stringify(s1.spans));
+  var t2=A.ArgusModel.predictM1("如果下雨就不去了");
+  ok(t2.label==="hypothesis" && t2.pTask<0.2,"M1：假设句判为 hypothesis",t2.label+"/"+t2.pTask);
+  var t3=A.ArgusModel.predictM1("孩子发烧了");
+  ok(t3.label!=="task" && t3.pTask<0.5,"M1：症状陈述不判为任务",t3.label+"/"+t3.pTask);
+  var t4=A.ArgusModel.predictM1("下周三下午把名单发给王老师");
+  ok(t4.label==="task","M1：未见组合仍判为任务",t4.label);
+})();
+
+/* 5. 影子模式：只观察不改结果，落盘与统计正确 */
+(function(){
+  A.argusShadowClear();
+  var text="明天下午三点到教务处交教案，孩子发烧了，如果下雨就不去了";
+  var plain=A.parseAll(text,BASE,{});
+  var res=A.parseAllDetail(text,BASE,{});
+  ok(JSON.stringify(plain.map(function(t){return [t.title,t.date,t.time,t.place,t.anchor];}))===
+     JSON.stringify(res.tasks.map(function(t){return [t.title,t.date,t.time,t.place,t.anchor];})),
+     "影子模式不改变解析结果",JSON.stringify(res.tasks.map(function(t){return t.title;})));
+  var st=A.argusShadowStats();
+  ok(st.parses===1 && st.clauses>=3,"影子统计记录解析次数与分句数",JSON.stringify(st));
+  ok(st.taskAgree+st.taskRuleOnly+st.taskModelOnly===st.clauses,"任务判定三类计数守恒",JSON.stringify(st));
+  ok(!!env.__store["rige_model_shadow_v1"],"影子记录落盘 localStorage");
+  var d=A.argusShadowData();
+  ok(Array.isArray(d.records) && d.records.every(function(r){ return typeof r.text==="string" && typeof r.ruleTask==="boolean" && typeof r.modelLabel==="string" && typeof r.modelP==="number"; }),
+     "分歧记录字段完整",JSON.stringify((d.records||[])[0]||null));
+  A.parseAllDetail("【送教下乡活动】，监考表已经发群里了",BASE,{});
+  var raw=env.__store["rige_model_shadow_v1"];
+  ok(raw.indexOf("【送教下乡活动】")>=0 && A.argusShadowData().records.some(function(r){ return r.diffTask===true && r.text==="【送教下乡活动】"; }),
+     "影子记录保存分歧分句与任务判定差异");
+  // 连续解析：记录条数有上限，统计累积
+  for(var i=0;i<8;i++) A.parseAllDetail("要不要买点水果，我考虑一下，今天食堂的红烧肉真好吃",BASE,{});
+  var st2=A.argusShadowStats();
+  ok(st2.parses===10 && st2.clauses>=st.clauses+24,"连续解析持续累积统计",JSON.stringify(st2));
+  ok((A.argusShadowData().records||[]).length<=60,"分歧记录最多保留 60 条");
+  A.argusShadowClear();
+  var st3=A.argusShadowStats();
+  ok(st3.clauses===0 && st3.parses===0 && !env.__store["rige_model_shadow_v1"],"清空影子记录生效");
+})();
+
+/* 6. 在七套语料上跑影子对照（只统计，不改回归结果） */
+(function(){
+  A.argusShadowClear();
+  var files=["suite1.json","suite2.json","suite4.json"];
+  var n=0;
+  files.forEach(function(fn){
+    var cases=JSON.parse(fs.readFileSync(path.join(__dirname,"corpus7",fn),"utf8"));
+    cases.slice(0,45).forEach(function(c){
+      var base=new Date(2026,10,24);
+      A.parseAllDetail(c.text,base,{grades:"二年级,五年级",subject:"数学",classes:"二2班,五3班"});
+      n++;
+    });
+  });
+  var st=A.argusShadowStats();
+  ok(st.parses===n && st.clauses>100,"语料回放产生影子统计（"+st.clauses+" 分句）",JSON.stringify(st));
+  ok(st.taskAgreeRate>=50 && st.taskAgreeRate<=100,"任务一致率在合理区间（"+st.taskAgreeRate+"%）",st.taskAgreeRate);
+  console.log("    影子抽样：分句 "+st.clauses+"，任务一致 "+st.taskAgreeRate+"%（规则独判 "+st.taskRuleOnly+" / 模型独判 "+st.taskModelOnly+"），日期差异 "+st.dateDiff+"，时间差异 "+st.timeDiff+"，地点差异 "+st.placeDiff+"，标题差异 "+st.titleDiff+"，分歧记录 "+st.recordCount+" 条");
+  A.argusShadowClear();
+})();
+
+console.log("========================================");
+console.log("Argus 2.2 模型影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
+else console.log("全部通过 ✓");
+process.exit(failed?1:0);

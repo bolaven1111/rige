@@ -1,0 +1,1465 @@
+[
+ {
+  "id": "CH001",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://huedu.huzhou.gov.cn/col/col1229818454/art/2026/art_d332253ad2da408ea1206cfbb193163a.html",
+  "source_title": "湖州市小学数学教研工作会议通知",
+  "text": "关于举行2026学年第一学期湖州市小学数学教研工作会议暨中心教研组研究活动的通知：2026年9月8日一天，参会教师于当天上午9:00前报到。地点：湖州市吴兴实验小学。",
+  "base": "2026-09-07",
+  "expected": [
+   {
+    "date": "2026-09-08",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "进修",
+    "place": "湖州市吴兴实验小学",
+    "title_any": [
+     "教研",
+     "报到",
+     "会议"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH002",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://jsfzzx.ts.gov.cn/hdtz/hdtz/art/2026/art_b52d7b6ac92b4b1383260eac76ad7d93.html",
+  "source_title": "泰顺县小学数学联片研修通知",
+  "text": "关于举行2026年（下）泰顺县小学数学联片研修第二次活动的通知：活动时间2026年10月27日（星期二）上午9:00开始，活动时间一天。活动地点：泰顺县雅阳镇中心小学。参加对象：雅彭片区全体数学老师。",
+  "base": "2026-10-26",
+  "expected": [
+   {
+    "date": "2026-10-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "泰顺县雅阳镇中心小学",
+    "title_any": [
+     "研修",
+     "教研",
+     "活动"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH003",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://jsfzzx.ts.gov.cn/hdtz/hdtz/art/2026/art_50c675c5d07f4c4a9b8053172a463036.html",
+  "source_title": "泰顺县城学校小学数学联合教研通知",
+  "text": "关于举行泰顺县城学校小学数学联合教研第十三次活动的通知：活动时间：2026年10月29日（星期四）下午半天，14:00前报到。活动地点：泰顺县实验小学。参加对象：县城学校全体数学教师。",
+  "base": "2026-10-26",
+  "expected": [
+   {
+    "date": "2026-10-29",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "进修",
+    "place": "泰顺县实验小学",
+    "title_any": [
+     "教研",
+     "报到"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH004",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://jyyjy.lcedu.net.cn/art/2026/4/8/art_10799_489243.html",
+  "source_title": "鹿城区小学数学教研组长会议通知",
+  "text": "关于举行2026上半年鹿城区小学数学教研组长会议暨AI赋能研修24学时培训第二次集训的通知：活动时间2026年4月14日（星期二）下午1:30正式开始，请参会人员提前15分钟到达会场签到。活动地点：温州市少年艺术学校。",
+  "base": "2026-04-07",
+  "expected": [
+   {
+    "date": "2026-04-14",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "温州市少年艺术学校",
+    "title_any": [
+     "教研",
+     "培训",
+     "会议"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH005",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://edu.qingdao.gov.cn/qdsjykxyjy/tzgg_41421/202610/t20261010_10749491.shtml",
+  "source_title": "青岛市小学数学教学研讨活动",
+  "text": "学科：小学数学1。时间：2026年10月14日（周三）上午9:00。地点：即墨区德馨小学。主题：青岛市小学数学基于新教材的“模型意识”教学研讨暨费曼学习法研讨活动。",
+  "base": "2026-10-10",
+  "expected": [
+   {
+    "date": "2026-10-14",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "即墨区德馨小学",
+    "title_any": [
+     "教研",
+     "研讨",
+     "培训"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH006",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://jyyjy.lcedu.net.cn/art/2026/9/29/art_10799_492235.html",
+  "source_title": "鹿城区小学数学专题联片教研通知",
+  "text": "关于举行2026年鹿城区“教研共富”藤桥·城西学区小学数学专题联片教研活动的通知：活动时间2026年10月10日一天。活动地点：温州市仰义第一小学。活动安排8:30-9:10课例展示《多位数乘两位数笔算乘法》。",
+  "base": "2026-09-29",
+  "expected": [
+   {
+    "date": "2026-10-10",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "温州市仰义第一小学",
+    "title_any": [
+     "教研",
+     "课例",
+     "活动"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH007",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://www.frxx.wj.czedu.cn/html/article7169071.html",
+  "source_title": "芙蓉小学第八周工作安排",
+  "text": "芙蓉小学2026-2027学年第一学期第八周工作安排：10月19日（周一）12:35-15:30，横小教育集团数学教研活动，全体数学教师，地点：梦想教室。",
+  "base": "2026-10-19",
+  "expected": [
+   {
+    "date": "2026-10-19",
+    "time": "12:35",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "梦想教室",
+    "title_any": [
+     "教研",
+     "数学教研"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH008",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "http://www.frxx.wj.czedu.cn/html/article7169071.html",
+  "source_title": "芙蓉小学第八周工作安排",
+  "text": "10月22日（周四）全天，全省小学数学新教材教学系列专题研讨活动，参加人员：王月屹，地点：泰州实验学校。",
+  "base": "2026-10-19",
+  "expected": [
+   {
+    "date": "2026-10-22",
+    "time": null,
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "泰州实验学校",
+    "title_any": [
+     "研讨",
+     "培训",
+     "教研"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH009",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "https://www.ww.gov.cn/openness/public/6603481/41348734.html",
+  "source_title": "无为市实验小学运动会工作方案",
+  "text": "无为市实验小学第十三届阳光体育运动会：比赛时间2026年10月29—30日，比赛地点无为市体育场。各班报名表电子档于2026年10月16日前上交体育组高延平。",
+  "base": "2026-09-01",
+  "expected": [
+   {
+    "date": "2026-10-29",
+    "time": null,
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "无为市体育场",
+    "title_any": [
+     "运动会",
+     "体育节"
+    ]
+   },
+   {
+    "date": "2026-10-16",
+    "time": null,
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "报名",
+     "报名表"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH010",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "http://www.qdsn.gov.cn/ztzl_8/ggqsydwxxgk_81/jyly_213665/ptzxx/qddxlxx/tymy/typj/202607/t20260704_10651846.shtml",
+  "source_title": "青岛大学路小学运动会方案",
+  "text": "4月20日：各班完成运动员报名，班主任审核运动员健康状况与保险信息，年级组长汇总电子版报名表上报对应年级体育教师。",
+  "base": "2026-04-19",
+  "expected": [
+   {
+    "date": "2026-04-20",
+    "time": null,
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "报名",
+     "审核",
+     "报名表"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH011",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "https://www.dangshan.gov.cn/public/6622304/163988421.html",
+  "source_title": "砀山县中小学生田径运动会通知",
+  "text": "报名截止时间为4月25号，将报名表（打印）加盖公章及电子报名表、电子版照片加上姓名。运动员纸质报名表，送至砀山县教育局艺体股，电子版报名表以EXCEL的格式发送到1005865672@qq.com邮箱。",
+  "base": "2026-04-20",
+  "expected": [
+   {
+    "date": "2026-04-25",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "砀山县教育局艺体股",
+    "title_any": [
+     "报名",
+     "报名表"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH012",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "困难",
+  "source_url": "https://www.shanghang.gov.cn/bm/jyj/xxgk/ml/202607/t20260702_2300541.htm",
+  "source_title": "上杭县中小学生田径运动会通知",
+  "text": "报名表下载后，按表格要求填写，必须于赛前10日把报名Excel表格以附件形式发电子邮件到jyjtwyg@163.com。",
+  "base": "2026-09-15",
+  "expected": [
+   {
+    "date": "2026-09-17",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "报名",
+     "报名表"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH013",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://zt.czimt.edu.cn/jxx/2026/0527/c7674a184391/pagem.htm",
+  "source_title": "班主任例会工作安排",
+  "text": "各位23级班主任：现需收集各班级毕业生登记表和学籍卡，请于6月5日前交至善为楼501李明达老师处。",
+  "base": "2026-06-01",
+  "expected": [
+   {
+    "date": "2026-06-05",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "善为楼501",
+    "title_any": [
+     "登记表",
+     "学籍卡",
+     "材料"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH014",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://kharkiv.hznu.edu.cn/c/2026-05-09/3197900.shtml",
+  "source_title": "班主任工作考核材料报送通知",
+  "text": "《2025—2026学年班主任工作考核表》电子稿发送到电子邮箱mayc@hznu.edu.cn。材料报送截止时间：2026年5月29日。",
+  "base": "2026-05-09",
+  "expected": [
+   {
+    "date": "2026-05-29",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "考核表",
+     "考核",
+     "材料"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH015",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "https://ai.zcmu.edu.cn/info/1161/1731.htm",
+  "source_title": "班主任考核登记表提交通知",
+  "text": "请各位班主任结合实际工作情况，如实填写《浙江中医药大学2025-2026学年班主任工作考核登记表》。纸质材料请交至富春北校区人文楼2A501办公室周洪鑫老师处，电子版发送至453486596@qq.com，截止时间为2026年9月14日。",
+  "base": "2026-09-08",
+  "expected": [
+   {
+    "date": "2026-09-14",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "富春北校区人文楼2A501办公室",
+    "title_any": [
+     "考核登记表",
+     "考核",
+     "材料"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH016",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://xsgzc.llu.edu.cn/info/1127/10929.htm",
+  "source_title": "班主任工作量认定材料通知",
+  "text": "请各院系于6月22日前，将相关材料报送至学生工作部办公室（弘瞻楼107室），电子版发送至邮箱xsc@llu.edu.cn。",
+  "base": "2026-06-15",
+  "expected": [
+   {
+    "date": "2026-06-22",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "弘瞻楼107室",
+    "title_any": [
+     "材料",
+     "工作记录"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH017",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://cjxy.yxnu.edu.cn/info/1004/3292.htm",
+  "source_title": "学籍异动及信息变更材料通知",
+  "text": "所有材料均提交电子版。提交截止时间：2026年9月4日17:00，逾期不再受理补报。",
+  "base": "2026-08-26",
+  "expected": [
+   {
+    "date": "2026-09-04",
+    "time": "17:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "材料",
+     "提交"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH018",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://tyxy.jju.edu.cn/info/1075/4520.htm",
+  "source_title": "期末归档材料提交说明",
+  "text": "非试卷类材料：7月9日下午17点之前，完成本学期材料的提交。",
+  "base": "2026-07-07",
+  "expected": [
+   {
+    "date": "2026-07-09",
+    "time": "17:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "材料",
+     "归档"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH019",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://wuli.snnu.edu.cn/info/1081/15780.htm",
+  "source_title": "教师个人工作量及成果登记通知",
+  "text": "请各位老师填写本年度的《本科教学工作量登记表》《研究生工作量登记表》和《标志性成果登记表》，并于11月15日之前提交登记表至指定邮箱。",
+  "base": "2026-11-05",
+  "expected": [
+   {
+    "date": "2026-11-15",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "登记表",
+     "工作量"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH020",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://www.dean.gxnu.edu.cn/2026/0617/c13631a344261/pagem.htm",
+  "source_title": "秋季学期本科教材征订通知",
+  "text": "请各位老师在2026年6月20日前通过广西师范大学教务教学一体化平台的教材管理模块完成老生教材征订工作。",
+  "base": "2026-06-17",
+  "expected": [
+   {
+    "date": "2026-06-20",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "教材",
+     "征订"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH021",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "困难",
+  "source_url": "https://www.csust.edu.cn/mksxy/info/1080/12087.htm",
+  "source_title": "学院第二周主要工作",
+  "text": "请各位任课老师认真准备好教学文件（教案、讲稿、教学日历），教学日历需由教研室主任审核签名后，于第2周周五前统一交到教务办，其他教学文件上课携带备查。",
+  "base": "2026-03-08",
+  "expected": [
+   {
+    "date": "2026-03-13",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务办",
+    "title_any": [
+     "教学文件",
+     "教学日历",
+     "教案"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH022",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://www.csust.edu.cn/mksxy/info/1080/12087.htm",
+  "source_title": "学院第二周主要工作",
+  "text": "请有意申请录课的老师于12日（周四）12:00前交到教务办。",
+  "base": "2026-03-09",
+  "expected": [
+   {
+    "date": "2026-03-12",
+    "time": "12:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务办",
+    "title_any": [
+     "录课",
+     "申请"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH023",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://www.csust.edu.cn/mksxy/info/1080/12087.htm",
+  "source_title": "学院第二周主要工作",
+  "text": "提交纸质成绩单。请各位老师将上学期的纸质成绩单于13日周五前交到教务办。",
+  "base": "2026-03-09",
+  "expected": [
+   {
+    "date": "2026-03-13",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务办",
+    "title_any": [
+     "成绩单",
+     "纸质成绩单"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH024",
+  "group": "材料",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://www.csust.edu.cn/mksxy/info/1080/11903.htm",
+  "source_title": "学院第十八周主要工作",
+  "text": "请于7:40前，到三楼306教室领取监考资料。",
+  "base": "2026-01-05",
+  "expected": [
+   {
+    "date": "2026-01-05",
+    "time": "07:40",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "三楼306教室",
+    "title_any": [
+     "监考",
+     "领取"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH025",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "https://www.csust.edu.cn/mksxy/info/1080/11903.htm",
+  "source_title": "学院第十八周主要工作",
+  "text": "13日16:10-17:50线性代数公共课监考；请有监考任务的老师提前准备。",
+  "base": "2026-01-05",
+  "expected": [
+   {
+    "date": "2026-01-13",
+    "time": "16:10",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "",
+    "title_any": [
+     "监考",
+     "线性代数"
+    ],
+    "end_time": "17:50"
+   }
+  ]
+ },
+ {
+  "id": "CH026",
+  "group": "材料",
+  "style": "群消息",
+  "source_type": "public_notice",
+  "difficulty": "困难",
+  "source_url": "http://zt.czimt.edu.cn/jxx/2026/0527/c7674a184391/pagem.htm",
+  "source_title": "班主任例会工作安排",
+  "text": "请各位班主任登录二课系统，查询自己班级学生二课学分情况；不满足毕业条件的，请尽快上传相关证明。",
+  "base": "2026-05-27",
+  "expected": [
+   {
+    "date": null,
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "二课",
+     "学分",
+     "证明"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH027",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://zt.czimt.edu.cn/jxx/2026/0527/c7674a184391/pagem.htm",
+  "source_title": "班主任例会工作安排",
+  "text": "请督促学生抓紧完成学习通网络课程，截止时间为5月31日。",
+  "base": "2026-05-27",
+  "expected": [
+   {
+    "date": "2026-05-31",
+    "time": null,
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "学习通",
+     "课程",
+     "督促"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH028",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "http://zt.czimt.edu.cn/jxx/2026/0527/c7674a184391/pagem.htm",
+  "source_title": "班主任例会工作安排",
+  "text": "请班主任及时通知23级助学贷款学生毕业确认。",
+  "base": "2026-05-27",
+  "expected": [
+   {
+    "date": null,
+    "time": null,
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "助学贷款",
+     "毕业确认",
+     "通知"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH029",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "http://zt.czimt.edu.cn/jxx/2026/0527/c7674a184391/pagem.htm",
+  "source_title": "班主任例会工作安排",
+  "text": "请各班提醒团员团组织关系转出。",
+  "base": "2026-05-27",
+  "expected": [
+   {
+    "date": null,
+    "time": null,
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "团组织",
+     "转出",
+     "团员"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH030",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "进阶",
+  "source_url": "http://qsyxxgk.eweihai.gov.cn/art/2026/10/30/art_157077_6711925.html",
+  "source_title": "蒿泊小学运动会报名要求",
+  "text": "报名表10月23日离校前纸质版上交綦星光老师处，同时以级部为单位将报名表电子版（WORD形式）打包发给綦星光老师。",
+  "base": "2026-10-20",
+  "expected": [
+   {
+    "date": "2026-10-23",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "报名表",
+     "报名"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH031",
+  "group": "进修",
+  "style": "群消息",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "https://yzx.ksedu.cn/upload/file/2020/11/20201120261763167.pdf",
+  "source_title": "昆山一小第十三周工作安排",
+  "text": "11月25日周三下午4:10分组进行文明城市应知应会知识问卷及培训，本部教师集中多功能厅，请大家带好笔，准时参加。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-25",
+    "time": "16:10",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "多功能厅",
+    "title_any": [
+     "培训",
+     "问卷"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH032",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://www.eps.bnu.edu.cn/xwzx/gzap/mzap/854e6169c11f48c6b00cde8e241c906c.htm",
+  "source_title": "北师大实验小学第16周工作安排",
+  "text": "12月19日周五16:30全体教师政治学习，地点：A505报告厅。",
+  "base": "2025-12-18",
+  "expected": [
+   {
+    "date": "2025-12-19",
+    "time": "16:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "A505报告厅",
+    "title_any": [
+     "政治学习",
+     "学习"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH033",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://www.eps.bnu.edu.cn/xwzx/gzap/mzap/854e6169c11f48c6b00cde8e241c906c.htm",
+  "source_title": "北师大实验小学第16周工作安排",
+  "text": "12月15日周一9:55升旗仪式（戴红领巾），地点：大操场。",
+  "base": "2025-12-15",
+  "expected": [
+   {
+    "date": "2025-12-15",
+    "time": "09:55",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "大操场",
+    "title_any": [
+     "升旗",
+     "升旗仪式"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH034",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://www.eps.bnu.edu.cn/xwzx/gzap/mzap/854e6169c11f48c6b00cde8e241c906c.htm",
+  "source_title": "北师大实验小学第16周工作安排",
+  "text": "12月16日周二8:20-9:00何娇老师数学研究课，地点：B306三（8）班。",
+  "base": "2025-12-15",
+  "expected": [
+   {
+    "date": "2025-12-16",
+    "time": "08:20",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "B306三（8）班",
+    "title_any": [
+     "数学研究课",
+     "研究课"
+    ],
+    "end_time": "09:00"
+   }
+  ]
+ },
+ {
+  "id": "CH035",
+  "group": "进修",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "基础",
+  "source_url": "http://www.eps.bnu.edu.cn/xwzx/gzap/mzap/854e6169c11f48c6b00cde8e241c906c.htm",
+  "source_title": "北师大实验小学第16周工作安排",
+  "text": "12月17日周三13:30-15:05一至六年级数学教研，地点：图书馆。",
+  "base": "2025-12-16",
+  "expected": [
+   {
+    "date": "2025-12-17",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "图书馆",
+    "title_any": [
+     "数学教研",
+     "教研"
+    ],
+    "end_time": "15:05"
+   }
+  ]
+ },
+ {
+  "id": "CH036",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_group",
+  "difficulty": "进阶",
+  "source_url": "http://www.hkhdsyxx.com/hkhdsyxx/2026-08/26/article_2026082613062642184.html",
+  "source_title": "海口寰岛实验小学新生家长会邀请函",
+  "text": "海口寰岛实验小学2026年一年级新生家长会邀请函：会议时间2026年8月29日（周六）15:00—16:30。会议地点：海口寰岛实验小学海达路校区综合楼二楼报告厅。扫下面二维码填写参会回执。",
+  "base": "2026-08-26",
+  "expected": [
+   {
+    "date": "2026-08-29",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "海口寰岛实验小学海达路校区综合楼二楼报告厅",
+    "title_any": [
+     "家长会",
+     "新生家长会"
+    ],
+    "end_time": "16:30"
+   }
+  ]
+ },
+ {
+  "id": "CH037",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_group",
+  "difficulty": "基础",
+  "source_url": "https://m.ruiwen.com/tongzhi/6060147.html",
+  "source_title": "小学家长会通知模板",
+  "text": "我校定于9月21日（星期五）晚上7:30召开二(2)、二(4)、五(3)、五(4)四个班的家长座谈会，地点：四楼多媒体室集中开会，然后再移步到各班教室。",
+  "base": "2026-09-14",
+  "expected": [
+   {
+    "date": "2026-09-21",
+    "time": "19:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "四楼多媒体室",
+    "title_any": [
+     "家长会",
+     "座谈会"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH038",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_group",
+  "difficulty": "进阶",
+  "source_url": "https://m.ruiwen.com/tongzhi/6060147.html",
+  "source_title": "小学家长会通知模板",
+  "text": "二至六年级1月22日(周五)13:30—15:00，家长13:00—13:30入校，地点：学生所在班级教室。家长会结束后到寝室接孩子。",
+  "base": "2026-01-19",
+  "expected": [
+   {
+    "date": "2026-01-22",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "学生所在班级教室",
+    "title_any": [
+     "家长会"
+    ],
+    "end_time": "15:00"
+   }
+  ]
+ },
+ {
+  "id": "CH039",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_template",
+  "difficulty": "基础",
+  "source_url": "https://www.ihuyi.com/notice/xiaoxuejiazhanghuitongzhi.html",
+  "source_title": "小学家长会通知短信模板",
+  "text": "尊敬的各位家长：本周五(xx月xx日)15:00整。地点：小学会议室。请家长准时参加班级家长会。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "小学会议室",
+    "title_any": [
+     "家长会"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH040",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "基础",
+  "source_url": "https://news.sohu.com/a/1094369646_121870168",
+  "source_title": "期中家长会通知与接龙",
+  "text": "本周五下午3点，班级教室召开期中家长会，请各位家长安排时间参加，并在接龙里填写参会回执。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "班级教室",
+    "title_any": [
+     "家长会"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH041",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_template",
+  "difficulty": "基础",
+  "source_url": "https://m.book118.com/html/2026/0918/6121102140012223.shtm",
+  "source_title": "小学家长回执单通用模板",
+  "text": "请于本周五16:00前将回执交给班主任。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "回执",
+     "交回执"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH042",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "基础",
+  "source_url": "https://m.weibo.cn/detail/5331885271028407",
+  "source_title": "班级群流感疫苗接种统计截图",
+  "text": "各位班主任：现依上级文件精神统计一至六年级有意愿接种流感疫苗的具体数据，请各班班主任统计愿意接种人员名单，截止时间为8月15日。",
+  "base": "2026-08-14",
+  "expected": [
+   {
+    "date": "2026-08-15",
+    "time": null,
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "接种",
+     "统计",
+     "名单"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH043",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "困难",
+  "source_url": "https://m.sohu.com/a/990493492_122510324/",
+  "source_title": "研学活动班级群通知截图",
+  "text": "本次研学活动时间为10月26日（周六）9:00-16:00，地点为市科技馆，费用180元/人（含门票、交通、午餐）。请按“序号+学生姓名+参与/不参与+家长联系电话+孩子过敏史（如有）”格式接龙，不重复、不遗漏。截止时间：10月18日（周三）18:00，超时未接龙视为“不参与”。",
+  "base": "2026-10-15",
+  "expected": [
+   {
+    "date": "2026-10-26",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "市科技馆",
+    "title_any": [
+     "研学"
+    ],
+    "end_time": "16:00"
+   },
+   {
+    "date": "2026-10-18",
+    "time": "18:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "接龙",
+     "报名"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH044",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "基础",
+  "source_url": "https://m.sohu.com/a/990493492_122510324/",
+  "source_title": "研学活动班级群通知截图",
+  "text": "为做好研学活动报名，请家长在10月18日18:00前扫码填写回执，逾期视为不参加。",
+  "base": "2026-10-15",
+  "expected": [
+   {
+    "date": "2026-10-18",
+    "time": "18:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "回执",
+     "报名"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH045",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "进阶",
+  "source_url": "https://m.sohu.com/a/926045306_122471566/",
+  "source_title": "开学返校通知示例",
+  "text": "我校定于8月23日上午9点报到，进行缴费、注册；请学生带好各科暑假作业。当天发新学期的课本。",
+  "base": "2026-08-15",
+  "expected": [
+   {
+    "date": "2026-08-23",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "报到",
+     "缴费",
+     "注册"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH046",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "基础",
+  "source_url": "https://m.sohu.com/a/924868272_122475835/",
+  "source_title": "开学通知与领书示例",
+  "text": "明早8点到校领书。",
+  "base": "2026-11-24",
+  "expected": [
+   {
+    "date": "2026-11-25",
+    "time": "08:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "领书"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH047",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "基础",
+  "source_url": "https://m.sohu.com/a/924868272_122475835/",
+  "source_title": "开学通知与课后服务示例",
+  "text": "课后服务报名截止本周五。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "课后服务",
+     "报名"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH048",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "基础",
+  "source_url": "https://m.sohu.com/a/926045306_122471566/",
+  "source_title": "新学期通知示例",
+  "text": "教辅教材需要在本周三前完成网上缴费。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-25",
+    "time": null,
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "缴费",
+     "教辅"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH049",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_template",
+  "difficulty": "基础",
+  "source_url": "https://m.ruiwen.com/tongzhi/6060147.html",
+  "source_title": "线上家长会通知模板",
+  "text": "请家长明晚7点参加线上家长会。",
+  "base": "2026-11-24",
+  "expected": [
+   {
+    "date": "2026-11-25",
+    "time": "19:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "家长会"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH050",
+  "group": "班务",
+  "style": "群消息",
+  "source_type": "public_template",
+  "difficulty": "基础",
+  "source_url": "https://m.book118.com/html/2026/0918/6121102140012223.shtm",
+  "source_title": "小学家长回执单通用模板",
+  "text": "请于本周四放学前将秋游回执交班主任。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-26",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "秋游回执",
+     "回执"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH051",
+  "group": "负例",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "进阶",
+  "source_url": "https://team.jielong.com/templates?categoryId=347",
+  "source_title": "接送学生时间更改通知",
+  "text": "各位家长：由于夏令时时间调整，上午上课时间不变，下午上课时间推迟一小时。原1:20--3:10班级调整为2:20--4:10；原3:30--5:20班级调整为4:30--6:20，请各位家长合理安排时间。",
+  "base": "2026-11-24",
+  "expected": []
+ },
+ {
+  "id": "CH052",
+  "group": "负例",
+  "style": "群消息",
+  "source_type": "public_group",
+  "difficulty": "进阶",
+  "source_url": "https://team.jielong.com/templates?categoryId=347",
+  "source_title": "小学家长会通知模板",
+  "text": "家长会当天学生上午11:50放学，中午学生餐暂停，下午学生不到校。",
+  "base": "2026-11-24",
+  "expected": []
+ },
+ {
+  "id": "CH053",
+  "group": "负例",
+  "style": "正式",
+  "source_type": "public_notice",
+  "difficulty": "困难",
+  "source_url": "http://zt.czimt.edu.cn/jxx/2026/0527/c7674a184391/pagem.htm",
+  "source_title": "班主任例会工作安排",
+  "text": "请全体班主任常态化开展反诈、消防、校园安全等宣传教育，常态化排查各类学生安全隐患，杜绝安全事故发生。",
+  "base": "2026-05-27",
+  "expected": []
+ },
+ {
+  "id": "CH054",
+  "group": "班务",
+  "style": "正式",
+  "source_type": "public_group",
+  "difficulty": "困难",
+  "source_url": "https://m.ruiwen.com/tongzhi/6060147.html",
+  "source_title": "小学家长会通知模板",
+  "text": "家长同志：我校定于11月30日(星期五)下午1:30在各班教室召开一至五年级家长会，六年级在A楼5层报告厅集中召开家长会。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "各班教室",
+    "title_any": [
+     "家长会"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH055",
+  "group": "材料",
+  "style": "口语",
+  "source_type": "user_regression",
+  "difficulty": "基础",
+  "source_url": "",
+  "source_title": "用户历史原句",
+  "text": "12月25号之前把课题报告发给施胜婷。",
+  "base": "2026-11-24",
+  "expected": [
+   {
+    "date": "2026-12-25",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "报告",
+     "发给",
+     "施胜婷"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH056",
+  "group": "班务",
+  "style": "复杂",
+  "source_type": "regression_derived",
+  "difficulty": "困难",
+  "source_url": "",
+  "source_title": "多任务组合回归句",
+  "text": "本周五下午3点在教室开家长会；4:30前收齐医保回执。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室",
+    "title_any": [
+     "家长会"
+    ]
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "班务",
+    "place": "",
+    "title_any": [
+     "医保",
+     "回执",
+     "收齐"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH057",
+  "group": "材料",
+  "style": "口语",
+  "source_type": "regression_derived",
+  "difficulty": "困难",
+  "source_url": "",
+  "source_title": "条件句回归句",
+  "text": "下周五下午2点前把材料交到教务处，如果没交再提醒我。",
+  "base": "2026-11-24",
+  "expected": [
+   {
+    "date": "2026-12-04",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处",
+    "title_any": [
+     "材料",
+     "交材料"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH058",
+  "group": "进修",
+  "style": "复杂",
+  "source_type": "regression_derived",
+  "difficulty": "困难",
+  "source_url": "",
+  "source_title": "日期与星期冲突句",
+  "text": "10月26日（周六）上午9:00在区教育学院参加培训，10月18日（周三）18:00前报名。",
+  "base": "2026-10-15",
+  "expected": [
+   {
+    "date": "2026-10-26",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院",
+    "title_any": [
+     "培训"
+    ]
+   },
+   {
+    "date": "2026-10-18",
+    "time": "18:00",
+    "anchor": "due",
+    "cat": "进修",
+    "place": "",
+    "title_any": [
+     "报名"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH059",
+  "group": "材料",
+  "style": "群消息",
+  "source_type": "public_template",
+  "difficulty": "进阶",
+  "source_url": "https://m.ruiwen.com/tongzhi/6060147.html",
+  "source_title": "教师工作通知边界句",
+  "text": "请于本周五下班前把本周的听课记录交到教务处。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处",
+    "title_any": [
+     "听课记录",
+     "记录"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "CH060",
+  "group": "材料",
+  "style": "群消息",
+  "source_type": "regression_derived",
+  "difficulty": "困难",
+  "source_url": "",
+  "source_title": "另行通知边界句",
+  "text": "请各位老师于本周五前完成本学期听课记录，具体提交方式另行通知。",
+  "base": "2026-11-23",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "title_any": [
+     "听课记录",
+     "记录"
+    ]
+   }
+  ]
+ }
+]

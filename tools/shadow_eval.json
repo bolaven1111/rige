@@ -1,0 +1,308 @@
+{
+ "model": {
+  "ready": true,
+  "err": "",
+  "version": "argus-mini-0.1",
+  "built": "2026-12-15",
+  "params": 111985,
+  "qbytes": 111985,
+  "labels": [
+   "task",
+   "chat",
+   "past",
+   "question",
+   "discuss",
+   "hypothesis",
+   "negation",
+   "info"
+  ]
+ },
+ "corpus": {
+  "cases": 685,
+  "clauses": 2139,
+  "diffs": 607,
+  "diffRate": 28.4
+ },
+ "stats": {
+  "parses": 685,
+  "clauses": 2124,
+  "taskAgree": 1809,
+  "taskRuleOnly": 90,
+  "taskModelOnly": 225,
+  "taskAgreeRate": 85.2,
+  "dateDiff": 82,
+  "timeDiff": 74,
+  "placeDiff": 139,
+  "titleDiff": 112,
+  "recordCount": 60,
+  "updatedAt": 1797346912628
+ },
+ "task": {
+  "agree": 1809,
+  "ruleOnly": 90,
+  "modelOnly": 225,
+  "agreeRate": 85.2
+ },
+ "slots": {
+  "dateDiff": 82,
+  "timeDiff": 74,
+  "placeDiff": 139,
+  "titleDiff": 112
+ },
+ "diffsBySuite": {
+  "1": 163,
+  "2": 111,
+  "3": 32,
+  "4": 188,
+  "5": 96,
+  "6": 17
+ },
+ "samples": {
+  "ruleOnlyTask": [
+   {
+    "t": "内容：参加区小学数学教研",
+    "rule": "参加教研",
+    "modelLabel": "info",
+    "modelP": 0,
+    "modelCore": ""
+   },
+   {
+    "t": "内容：参加新教材培训",
+    "rule": "参加培训",
+    "modelLabel": "info",
+    "modelP": 0.02,
+    "modelCore": "培训"
+   },
+   {
+    "t": "内容：观摩公开课",
+    "rule": "观摩公开课",
+    "modelLabel": "negation",
+    "modelP": 0.34,
+    "modelCore": "开课"
+   },
+   {
+    "t": "内容：参加教研组长会议",
+    "rule": "参加会议",
+    "modelLabel": "info",
+    "modelP": 0.01,
+    "modelCore": "参加教研组长会议"
+   },
+   {
+    "t": "地点：区教研室",
+    "rule": "教研",
+    "modelLabel": "info",
+    "modelP": 0,
+    "modelCore": ""
+   },
+   {
+    "t": "内容：参加课题推进会",
+    "rule": "参加课题",
+    "modelLabel": "info",
+    "modelP": 0.03,
+    "modelCore": "进会"
+   },
+   {
+    "t": "内容：监考",
+    "rule": "监考",
+    "modelLabel": "info",
+    "modelP": 0.03,
+    "modelCore": "监考"
+   },
+   {
+    "t": "@所有人 提醒一下：下周五下午1点到教师发展中心参加教学展示活动",
+    "rule": "提醒到教师发展中心参加教",
+    "modelLabel": "info",
+    "modelP": 0.35,
+    "modelCore": "发展中参加教学展示活动"
+   },
+   {
+    "t": "内容：完成期中试卷命制并交教务处",
+    "rule": "出试卷",
+    "modelLabel": "info",
+    "modelP": 0.01,
+    "modelCore": ""
+   },
+   {
+    "t": "内容：交Word版总结",
+    "rule": "交总结",
+    "modelLabel": "info",
+    "modelP": 0.35,
+    "modelCore": "交Word版总结"
+   },
+   {
+    "t": "内容：填班级情况统计表",
+    "rule": "统计表",
+    "modelLabel": "info",
+    "modelP": 0.14,
+    "modelCore": ""
+   },
+   {
+    "t": "内容：备好教案迎检",
+    "rule": "教案",
+    "modelLabel": "info",
+    "modelP": 0.15,
+    "modelCore": "教案迎检"
+   }
+  ],
+  "modelOnlyTask": [
+   {
+    "t": "【送教下乡活动】",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.51,
+    "modelCore": "教下乡活动】"
+   },
+   {
+    "t": "避免遗漏",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.76,
+    "modelCore": ""
+   },
+   {
+    "t": "【材料上交】",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 1,
+    "modelCore": "材料上交】"
+   },
+   {
+    "t": "五年级数学老师提前准备",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.99,
+    "modelCore": "准备"
+   },
+   {
+    "t": "五年级数学老师",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.72,
+    "modelCore": "老师"
+   },
+   {
+    "t": "【活动方案上交】",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.91,
+    "modelCore": "交】"
+   },
+   {
+    "t": "【Word总结上交】",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.95,
+    "modelCore": "W总结上交】"
+   },
+   {
+    "t": "【教案检查准备】",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.98,
+    "modelCore": "教检查准备】"
+   },
+   {
+    "t": "【微课视频上传】",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 1,
+    "modelCore": ""
+   },
+   {
+    "t": "【培训心得上交】",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.96,
+    "modelCore": "培心得上交】"
+   },
+   {
+    "t": "【材料上交清单】",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.99,
+    "modelCore": "交清单"
+   },
+   {
+    "t": "避免遗漏",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.76,
+    "modelCore": ""
+   }
+  ],
+  "slotDiffs": [
+   {
+    "t": "@所有人 提醒一下：明天上午9点到齐齐哈尔路第一小学参加区小学数学教研",
+    "rule": "参加教研 | 2026-11-25 | 09:00 | 齐齐哈尔路第一小学",
+    "model": " |  | 09:00 | 齐齐哈尔路第一小学",
+    "tags": "D"
+   },
+   {
+    "t": "@所有人 提醒一下：下周四上午9:30到实验小学观摩公开课",
+    "rule": "观摩公开课 | 2026-12-03 | 09:30 | 实验小学",
+    "model": "开课 |  | 09:30 | 实验小学",
+    "tags": "D"
+   },
+   {
+    "t": "各位各学科教研组长",
+    "rule": "教研 |  |  | ",
+    "model": "研组长 |  |  | ",
+    "tags": "H"
+   },
+   {
+    "t": "下周三下午2点到区教研室参加课题推进会",
+    "rule": "参加课题 | 2026-12-02 | 14:00 | 区教研室",
+    "model": "加课进会 | 2026-12-02 | 14:00 | 区教研室",
+    "tags": "H"
+   },
+   {
+    "t": "@所有人 提醒一下：下周三下午2点到区教研室参加课题推进会",
+    "rule": "参加课题 | 2026-12-02 | 14:00 | 区教研室",
+    "model": "加课进会 | 2026-12-02 | 14:00 | 区教研室",
+    "tags": "H"
+   },
+   {
+    "t": "下周三下午2点到区教研室参加课题推进会",
+    "rule": "参加课题 | 2026-12-02 | 14:00 | 区教研室",
+    "model": "加课进会 | 2026-12-02 | 14:00 | 区教研室",
+    "tags": "H"
+   },
+   {
+    "t": "避免遗漏",
+    "rule": " |  |  | ",
+    "model": " |  |  | 避免遗漏",
+    "tags": "P"
+   },
+   {
+    "t": "下周一前交PPT",
+    "rule": "交课件 | 2026-11-30 |  | ",
+    "model": "交PPT | 2026-11-30 |  | ",
+    "tags": "H"
+   },
+   {
+    "t": "@所有人 提醒一下：下周一前交PPT",
+    "rule": "交课件 | 2026-11-30 |  | ",
+    "model": "交PPT | 2026-11-30 |  | ",
+    "tags": "H"
+   },
+   {
+    "t": "内容：交PPT",
+    "rule": "交课件 |  |  | ",
+    "model": "交PPT |  |  | ",
+    "tags": "H"
+   },
+   {
+    "t": "下周一前交PPT",
+    "rule": "交课件 | 2026-11-30 |  | ",
+    "model": "交PPT | 2026-11-30 |  | ",
+    "tags": "H"
+   },
+   {
+    "t": "下周三前完成期中试卷命制并交教务处",
+    "rule": "出试卷 | 2026-12-02 |  | 教务处",
+    "model": " | 2026-12-02 |  | ",
+    "tags": "P"
+   }
+  ]
+ }
+}

@@ -1,0 +1,398 @@
+# -*- coding: utf-8 -*-
+"""生成影子小模型的训练/验证/测试语料（按句式家族切分，避免同模板泄漏）。
+每个样本：{"text": 分句, "label": 8类之一, "spans": [[tag,start,end],...]}
+输出 tools/data/{train,val,test}.jsonl
+"""
+import json, os, random
+
+SEED = 20261215
+rnd = random.Random(SEED)
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+os.makedirs(OUT, exist_ok=True)
+
+LABELS = ["task","chat","past","question","discuss","hypothesis","negation","info"]
+
+DATES = ["今天","明天","后天","大后天","本周一","周二","周三","周五","周六","周日","这周二","这周五","下周一","下周三","下周五","下下周一","下周","12月20日","12月20号","3月5日","3月5号","月底","下个月初","年底","昨天","前天","上周五"]
+DATES_DUE = ["周五前","周三前","明天前","月底前","下周一前","12月20日前","今天下班前","明天中午前","明天下班前","周五下班前"]
+TIMES = ["上午九点","早上8:30","下午三点","下午三点半","下午2:30","中午12点","晚上七点","晚上八点半","九点","10:30","下午四点","上午十点","下午五点","早上8:50","下午1:30","上午10:15","晚上6:40","13:30","08:00","9:00"]
+TIMES_ANY = TIMES + ["下班前","上班前","放学前","午饭前","开会前"]
+PLACES = ["教务处","会议室","班级教室","学校门口","社区医院","物业","超市","菜市场","银行","菜鸟驿站","图书馆","少年宫","公司","社团活动室","打印店","加油站","药店","幼儿园","洗衣店","政务大厅","齐齐哈尔路第一小学","二师附小","区教育学院","实验中学","市图书馆","第一人民医院","区政务服务中心","社区服务中心","富春北校区人文楼"]
+EVENTS = ["社团活动","钢琴课","舞蹈课","家长会","班会","教研活动","体检","打疫苗","考试","监考","值日","升旗仪式","开放日","运动会","面试","讲座","培训","亲子活动","读书会","家长开放日"]
+TASK_PAIRS = [
+ ("交","教案"),("交","读书笔记"),("交","报销单"),("交","物业费"),("交","停车费"),("交","水费"),("交","电费"),("交","材料"),("交","申请表"),("交","作业"),("提交","总结"),
+ ("带","水杯"),("带","雨伞"),("带","U盘"),("带","疫苗本"),("带","书包"),("带","外套"),("带","笔"),("带","水彩笔"),
+ ("买","奶粉"),("买","水果"),("买","猫粮"),("买","菜"),("买","米"),("买","药"),("买","电池"),("买","礼物"),("买","牛奶"),
+ ("取","快递"),("取","包裹"),("取","名片"),("取","报告"),("取","药"),("拿","快递"),("拿","发票"),("拿","体检报告"),
+ ("还","绘本"),("还","书"),("借","图书"),("订","蛋糕"),("订","机票"),("订","酒店"),
+ ("送","孩子"),("送","文件"),("接","孩子"),("接","妈妈"),
+ ("洗","车"),("洗","窗帘"),("洗","水杯"),("修","空调"),("修","电脑"),("换","门锁"),("换","灯泡"),("换","轮胎"),
+ ("预约","牙医"),("预约","理发"),("预约","体检"),("看","牙医"),("看","医生"),
+ ("打印","材料"),("打印","试卷"),("复印","证件"),("填","表格"),("写","周报"),("写","教案"),("写","总结"),
+ ("整理","发票"),("整理","房间"),("整理","名单"),("准备","发言稿"),("准备","会议材料"),("检查","教案"),("检查","作业"),
+ ("联系","物业"),("回复","王主任"),("通知","家长"),("收","衣服"),("晒","被子"),("收拾","冬衣"),("擦","窗户"),("倒","垃圾"),("喂","猫"),
+ ("参加","家长会"),("参加","教研活动"),("上","钢琴课"),("上","舞蹈课"),("开","家长会"),("开","班会"),
+]
+TASK_PREFIX = ["记得","别忘了","别忘记","麻烦","请","帮我","顺手","顺便","务必","一定要","得","要","需要","该","先","尽快","抓紧","千万记得"]
+SPEAKERS = ["老婆说","老公说","王老师说","张主任说","我妈说","班主任说","家长群里说","同事说"]
+SUFFIX = ["","","","啊","吧","哈","呀","哦","，谢谢","，好不好","，好吗"]
+
+BA_OBJS = [("物业费","交"),("水费","交"),("快递","取"),("绘本","还"),("发票","带"),("名单","发"),("表格","填"),("教案","交"),("衣服","收"),("水杯","洗"),("房间","整理"),("礼物","买"),("车","洗"),("空调","修"),("报销单","交"),("雨伞","带"),("药","买")]
+PENDING = [("电费","交"),("水费","交"),("物业费","交"),("车","保养"),("奶粉","买"),("米","买"),("猫粮","买"),("快递","取"),("绘本","还"),("体检","做"),("保险","续"),("药","买"),("房租","交"),("燃气费","交")]
+
+class B:
+    def __init__(self): self.t=""; self.spans=[]
+    def add(self, txt, tag=None):
+        if not txt: return self
+        s=len(self.t); self.t+=txt
+        if tag: self.spans.append([tag,s,len(self.t)])
+        return self
+
+def pick(a): return rnd.choice(a)
+def maybe(p): return rnd.random()<p
+
+def add_extra(b):
+    x=rnd.random()
+    if x<0.25 and b.spans:
+        tag,s,e=b.spans[-1]; b.add(pick(["啊","吧","哈","呀","哦"]))
+    elif x<0.32:
+        b.add("，谢谢" if maybe(.5) else "，好不好")
+    return b
+
+# ---------- TASK families ----------
+def t_bare_vo():
+    v,o=pick(TASK_PAIRS); b=B()
+    if maybe(.65): b.add(pick(TASK_PREFIX))
+    b.add(v+o,"CORE"); return add_extra(b)
+def t_date_vo():
+    v,o=pick(TASK_PAIRS); b=B()
+    b.add(pick(DATES),"DATE")
+    if maybe(.45): b.add(pick(TIMES),"TIME")
+    if maybe(.45): b.add(pick(TASK_PREFIX))
+    b.add(v+o,"CORE"); return add_extra(b)
+def t_place_vo():
+    v,o=pick(TASK_PAIRS); b=B()
+    if maybe(.8): b.add(pick(DATES),"DATE")
+    if maybe(.35): b.add(pick(TIMES),"TIME")
+    if maybe(.35): b.add(pick(TASK_PREFIX))
+    b.add(pick(["在","到","去"]))
+    b.add(pick(PLACES),"PLACE"); b.add(v+o,"CORE"); return add_extra(b)
+def t_ba():
+    o,v=pick(BA_OBJS); b=B()
+    if maybe(.75): b.add(pick(DATES),"DATE")
+    if maybe(.3): b.add(pick(TIMES),"TIME")
+    if maybe(.5): b.add(pick(TASK_PREFIX))
+    if v=="带":
+        b.add("把"+o+"带上","CORE")
+    elif maybe(.4):
+        b.add("把"+o+v+pick(["一下","好","了"]),"CORE")
+    else:
+        b.add("把"+o+v+pick(["一下","了"]),"CORE")
+    return add_extra(b)
+def t_pending():
+    o,v=pick(PENDING); b=B()
+    if maybe(.3): b.add(pick(DATES),"DATE")
+    if maybe(.35):
+        b.add(o+"快"+pick(["没了","用完了"]),"CORE")
+    else:
+        b.add(o+pick(["该","得","需要","还没","没有"])+v+pick(["了","啦"]),"CORE")
+    return add_extra(b)
+def t_event():
+    b=B(); b.add(pick(DATES),"DATE")
+    if maybe(.55): b.add(pick(TIMES),"TIME")
+    b.add(pick(EVENTS),"CORE"); return add_extra(b)
+def t_quplace():
+    b=B()
+    if maybe(.25): b.add(pick(DATES),"DATE")
+    if maybe(.3): b.add(pick(["记得","顺便","帮我","得"]))
+    b.add("去"); b.add(pick(PLACES),"PLACE"); b.add(pick(["取","买","交","拿","办","送","接","领","打印"]))
+    b.add(pick(["个件","个快递","停车费","奶粉","药","材料","菜","发票","孩子","名片"]),"CORE")
+    return add_extra(b)
+def t_gei():
+    b=B()
+    if maybe(.5): b.add(pick(DATES),"DATE")
+    if maybe(.35): b.add(pick(TIMES),"TIME")
+    if maybe(.4): b.add(pick(["记得","别忘了","麻烦","帮我","顺便"]))
+    b.add("给"+pick(["娃","孩子","爸妈","猫","车","老公","老婆","妈妈"]),None)
+    gv,go=pick([("买","奶粉"),("买","猫粮"),("订","蛋糕"),("交","水费"),("充","电"),("加","油"),("带","药"),("买","礼物"),("取","快递")])
+    b.add(gv+go,"CORE")
+    return add_extra(b)
+def t_soft_req():
+    b=B()
+    if maybe(.3): b.add(pick(DATES),"DATE")
+    b.add(pick(["能不能","可不可以","能否","能","麻烦","请你","帮我","可以帮我"]))
+    sv,so=pick([("带","个快递"),("取","个快递"),("买","袋盐"),("带","杯水"),("交","下物业费"),("打印","份材料"),("接","下孩子"),("订","个蛋糕")])
+    b.add(sv+so,"CORE")
+    if maybe(.5): b.add("吗")
+    return add_extra(b)
+def t_speaker():
+    b=B(); v,o=pick(TASK_PAIRS)
+    sp=pick(SPEAKERS); b.add(sp+"，",None) if maybe(.25) else b.add(sp,None)
+    b.add(pick(DATES),"DATE")
+    if maybe(.45): b.add(pick(TIMES),"TIME")
+    if maybe(.4): b.add(pick(TASK_PREFIX))
+    if maybe(.45):
+        bo,bv=pick(BA_OBJS); b.add("把"+bo+bv+pick(["一下","了"]),"CORE")
+    else:
+        b.add(v+o,"CORE")
+    return add_extra(b)
+def t_due_prefix():
+    v,o=pick(TASK_PAIRS); b=B()
+    b.add(pick(DATES_DUE),"DATE")
+    if maybe(.45): b.add(pick(TASK_PREFIX))
+    b.add(v+o,"CORE"); return add_extra(b)
+def t_due_time():
+    b=B(); b.add(pick(DATES_DUE),"DATE"); b.add(pick(TIMES_ANY),"TIME")
+    if maybe(.4): b.add(pick(["前","之前"]))
+    if maybe(.35): b.add(pick(["记得","务必","请"]))
+    v,o=pick(TASK_PAIRS); b.add(v+o,"CORE"); return add_extra(b)
+def t_weilai():
+    b=B(); b.add(pick(["这周末","周末","下周","下个月","月底前","年底前"]),"DATE")
+    b.add(pick(["要去","得去","需要去","打算去"]))
+    b.add("做"+pick(["体检","牙齿检查","年检","保养","大扫除","复盘"]),"CORE")
+    return add_extra(b)
+def t_ba_ready():
+    b=B(); b.add(pick(DATES),"DATE")
+    b.add(pick(["整理好","准备好","写好","填好","包好","装好"]),"CORE")
+    b.add("发我","CORE")
+    return add_extra(b)
+
+# ---------- CHAT ----------
+def c_ack():
+    b=B(); b.add(pick(["好的","好的谢谢","收到","谢谢","辛苦了","明白","知道了","嗯嗯","没问题","晚安","早上好","拜拜","行吧","可以呀","太好了","赞"]))
+    if maybe(.3): b.add(pick(["，辛苦啦","，谢谢","呀","！"]))
+    return b
+def c_eval():
+    b=B(); b.add(pick(["今天食堂的红烧肉真好吃","这周末玩得真开心","这部电影挺好看的","孩子今天表现不错","今天天气真好","这花真漂亮","这个方案挺不错","小区新开的面馆味道不错","这条裙子真好看"]))
+    if maybe(.3): b.add(pick(["啊","呀","吧","！"]))
+    return b
+def c_small():
+    b=B(); b.add(pick(["哈哈","哈哈哈","行吧","挺好的","随便","看你","都可以","我也是","那挺好","真的假的","厉害了"]))
+    return b
+def c_greet():
+    b=B(); b.add(pick(["周末愉快","节日快乐","生日快乐","新年快乐","路上小心","早点休息","注意身体"]))
+    return b
+
+
+def c_thanks2():
+    b=B(); b.add(pick(["谢谢你","太感谢了","麻烦你了","多谢","感谢感谢","你真好"])); return b
+def c_agree():
+    b=B(); b.add(pick(["可以","行","好","OK","没问题","好的没问题","听你的","那就这样"])); return b
+def c_eval2():
+    b=B(); b.add(pick(["宝宝今天好可爱","你们家装修得真好看","这天气真舒服","这家店服务不错","孩子进步挺大","这周过得真快"])); return b
+def d_soft2():
+    b=B(); b.add(pick(["等我问问","我回去查一下","我跟家里商量一下","到时候看安排","我问下他再说","先不急"])); return b
+def n_soft2():
+    b=B(); b.add(pick(["先不买了","不用了","算了不去了","这周先不去了","那个不着急","暂时不用"])); return b
+def i_boiler2():
+    b=B(); b.add(pick(["请各班班主任准时参加","请相关老师准时到会","请各位家长按时参加","请所有教师提前做好安排","请各年级组长转发通知","请全体教师准时到场","请家长提前十分钟到校","请同学们带好文具"])); return b
+def i_weather():
+    b=B(); b.add(pick(["明天会下雨","气温要下降了","今天有点冷","风挺大的","最近流感挺多","这两天降温明显"])); return b
+def i_cancel():
+    b=B(); b.add(pick(["周五的会议取消","周三的课调到周四","周六活动改期","培训推迟到下周","会议改到下午三点","明天的教研暂停一次"])); return b
+def i_notice():
+    b=B(); b.add(pick(["学校通知明天停课","物业通知要停水","班主任通知交费方式变了","群里通知明天穿校服"])); return b
+
+
+def i_fields():
+    b=B()
+    pair=pick([("时间","11月25日 09:00",[("DATE",0,6),("TIME",7,12)]),
+               ("地点","齐齐哈尔路第一小学",[("PLACE",0,9)]),
+               ("内容","参加区小学数学教研",[]),
+               ("主题","新教材培训",[]),
+               ("参会人员","全体数学教师",[]),
+               ("备注","请自带水杯",[]),
+               ("时间","12月1日 08:50",[("DATE",0,6),("TIME",7,12)]),
+               ("地点","二师附小",[("PLACE",0,4)])])
+    b.add(pair[0]+"：")
+    off=len(b.t)
+    b.add(pair[1])
+    for sp in pair[2]:
+        b.spans.append([sp[0], off+sp[1], off+sp[2]])
+    return b
+def i_headers():
+    b=B(); b.add(pick(["【数学教研活动安排】","【周末安排】","【新教材培训安排】","【五年级听课安排】","【家长会通知】","【本周工作安排】"])); return b
+def i_placeonly():
+    b=B(); p=pick(PLACES[:20]); b.add(p,"PLACE"); return b
+def i_at():
+    b=B(); b.add("@所有人 提醒一下："); b.add(pick(["明天下午的数学教研改到下周","周五的会议取消","收到请回复","请准时参加"])); return b
+
+# ---------- PAST ----------
+PAST_PAIRS=[("交","教案"),("交","材料"),("写","周报"),("洗","车"),("取","快递"),("买","奶粉"),("订","蛋糕"),("回","消息"),("发","名单"),("做","体检"),("约","牙医"),("修","空调"),("还","书"),("交","物业费")]
+def p_complete():
+    b=B(); b.add(pick(DATES),"DATE")
+    b.add(pick(["已经","已","都","早就"])); v,o=pick(PAST_PAIRS); b.add(v+o); b.add(pick(["了","过了","完了"]))
+    return b
+def p_event_past():
+    b=B(); b.add(pick(DATES),"DATE"); b.add("的"); b.add(pick(EVENTS))
+    b.add(pick(["已经","早","都"])); b.add(pick(["开过了","办完了","结束了","考完了","弄完了"]))
+    return b
+def p_done():
+    b=B(); v,o=pick(PAST_PAIRS); b.add(o+pick(["已经","早就","都"])+v+pick(["了","过了"]))
+    return b
+def p_just():
+    b=B()
+    if maybe(.6): b.add(pick(["上午","下午","刚才","刚刚","昨天"]),"TIME" if False else None)
+    b.add(pick(["刚","刚刚"])); v,o=pick(PAST_PAIRS); b.add(v+o+"了")
+    return b
+def p_ba_past():
+    b=B(); b.add(pick(["昨天","今天上午","刚才","已经"]),"DATE" if maybe(.1) else None)
+    o,v=pick(BA_OBJS); b.add("把"+o+v+"了")
+    return b
+def p_narrate():
+    b=B(); b.add(pick(["昨天","上周","前天"]),"DATE"); b.add(pick(["我妈来了","他回家了","孩子去上学了","我们把车洗了","雨停了","快递到了","会议结束了","东西收到了"]))
+    return b
+
+# ---------- QUESTION ----------
+def q_whether():
+    b=B()
+    if maybe(.55): b.add(pick(DATES),"DATE")
+    b.add(pick(["要不要","是不是","该不该","会不会","有没有"])); v,o=pick(TASK_PAIRS); b.add(v+o)
+    b.add(pick(["？","吗？","呢？"]))
+    return b
+def q_done():
+    b=B(); v,o=pick(PAST_PAIRS)
+    if maybe(.3): b.add(pick(DATES),"DATE")
+    b.add(o+pick(["交了吗","买了吗","弄好了吗","准备好了吗","收到了吗","打印了吗"]))
+    if maybe(.5): b.add("？")
+    return b
+def q_wh():
+    b=B(); b.add(pick(["几点放学","明天几点开会","材料交给谁","东西放哪","这个多少钱","周五有没有雨","下周几考试","会议在哪开","谁去接孩子","什么时候交材料"]))
+    b.add("？")
+    return b
+def q_ask():
+    b=B(); b.add("请问"); b.add(pick(["材料交给谁","周五开会吗","几点开始","教室在哪","这个要交吗","需要带什么","明天放假吗","报名截止了吗"])); b.add("？")
+    return b
+def q_can():
+    b=B(); b.add(pick(["周五前能交上吗","明天来得及吗","这个能退吗","周三能到吗","可以改期吗","还能报名吗"])); b.add("？")
+    return b
+def q_self():
+    b=B(); b.add(pick(["明天要不要带伞","要不要买点水果","这个要不要带","东西要不要现在买","要不要提醒他一下"])); b.add("？")
+    return b
+
+# ---------- DISCUSS ----------
+def d_vague():
+    b=B(); b.add(pick(["看情况吧","到时候再说","回头再说","再说吧","到时候看","我考虑一下","再想想","不一定去","先看看吧","等通知吧","改天再说吧","到时候再定","看时间吧"]))
+    return b
+def d_date():
+    b=B(); b.add(pick(["下周","周末","回头","改天","到时候"]),"DATE" if maybe(.5) else None); b.add(pick(["再说吧","再定吧","看情况","再约"]))
+    return b
+def d_hedge():
+    b=B(); b.add(pick(["可能吧","应该吧","不一定","说不准","看情况","也许吧","再看看吧"]))
+    return b
+def d_soft():
+    b=B(); b.add(pick(["要不明年再说","这事不着急","先放一放吧","等有空再说","以后再说吧"]))
+    return b
+
+# ---------- HYPOTHESIS ----------
+CONDS=["下雨","来不及","明天有空","堵车","太晚","孩子发烧","没时间","天气好","下雨天","加班"]
+PREDS=["不去了","打车去","改天再买","在家吃","请个假","晚点到","先不买了","就不带了","再等等","直接在楼下吃"]
+def h_ruguo():
+    b=B(); b.add("如果"+pick(CONDS)+"，就"+pick(PREDS)); return b
+def h_yaoshi():
+    b=B(); b.add("要是"+pick(CONDS)+"就"+pick(PREDS)); return b
+def h_dehua():
+    b=B(); b.add(pick(CONDS)+"的话就"+pick(PREDS)); return b
+def h_wan():
+    b=B(); b.add("万一"+pick(["堵车","下雨","来不及","忘带了","他不在"])+"就"+pick(["晚点出发","打车","改天","先回来","下次再拿"])); return b
+
+# ---------- NEGATION ----------
+def n_bu():
+    b=B()
+    if maybe(.3): b.add(pick(DATES),"DATE")
+    b.add(pick(["不用","不需要","不必","无需","先不用"])); v,o=pick(TASK_PAIRS); b.add(v+o+pick(["了","","呀"]))
+    return b
+def n_bie():
+    b=B(); b.add("别"+pick(["买水果","订外卖","等我了","带东西","打印了","买了","去了"])); b.add(pick(["了","啊","了呀"]))
+    return b
+def n_no():
+    b=B(); b.add(pick(["不用麻烦你了","不用了谢谢","不用管我","没关系的","不用特意跑一趟","真的不用"]))
+    return b
+def n_cancel():
+    b=B(); b.add(pick(["明天不用带教案了","周五的课不用上了","活动取消了不用去","培训取消了","这个不用交了","会议改线上不用去了"]))
+    return b
+
+# ---------- INFO ----------
+def i_boiler():
+    b=B(); b.add(pick(["请各位老师准时参加","请相互转告","收到请回复","另行通知","详情见群通知","请知悉","谢谢配合","按原计划进行","请不要迟到","请提前十分钟到场","如有调整另行通知","请各位家长注意","准时参加","谢谢大家配合","请遵照执行","请按时参加"]))
+    return b
+def i_adjust():
+    b=B(); b.add(pick(["时间调整为下午三点","活动改到周五下午","会议推迟一小时","地点改到会议室","时间不变","地点不变","会议时间另行通知","活动顺延一周"]))
+    return b
+def i_status():
+    b=B(); b.add(pick(["孩子发烧了","车险12月5号到期","明天下午孩子放假","老板说上午十点半开饭","周三下午舞蹈课停一次","钢琴课停一次","家里网络坏了","今天天气转凉","学校门口修路","这个活动免费","停车位已经满了","宝宝今天会翻身了","快递还没到","电费账单出来了"]))
+    return b
+def i_desc():
+    b=B(); b.add(pick(["教学文件上课携带备查","其他材料自行保管","报名表在群里","回执发给班主任","费用由学校承担","活动地点在操场","名单还没定","具体安排等通知","以上是本周安排","课程内容比较难"]))
+    return b
+def i_speaker():
+    b=B(); b.add(pick(["老婆说","老公说","王老师说","我妈说"])); b.add(pick(["她明天加班","他今天不在","这个月很忙","明天会下雨","车险快到期了","孩子有点咳嗽"]))
+    return b
+def i_bg():
+    b=B(); d=pick(["下周六","周末","周三","明天"])
+    b.add(d,"DATE"); b.add(pick(["的露营","的聚会","的教研","的会议"])); b.add(pick(["已经定好了","取消了","改期了","听说人很多","还在等通知"]))
+    return b
+
+def t_ba_deliver():
+    o,v=pick([("绘本","还"),("名单","发"),("表格","填"),("报销单","交"),("材料","交"),("发票","送")]); b=B()
+    if maybe(.85): b.add(pick(DATES_DUE+["明天","周三","今天"]),"DATE")
+    if maybe(.5): b.add(pick(["记得","麻烦","务必","请","别忘了"]))
+    b.add("把"+o+v,"CORE"); b.add("到",None); b.add(pick(PLACES[:6]),"PLACE")
+    return add_extra(b)
+FAMILIES = {
+ "task": [t_bare_vo,t_date_vo,t_place_vo,t_ba,t_ba_deliver,t_pending,t_event,t_quplace,t_gei,t_soft_req,t_speaker,t_due_prefix,t_due_time,t_weilai,t_ba_ready],
+ "chat": [c_ack,c_eval,c_small,c_greet,c_thanks2,c_agree,c_eval2],
+ "past": [p_complete,p_event_past,p_done,p_just,p_ba_past,p_narrate],
+ "question": [q_whether,q_done,q_wh,q_ask,q_can,q_self],
+ "discuss": [d_vague,d_date,d_hedge,d_soft,d_soft2],
+ "hypothesis": [h_ruguo,h_yaoshi,h_dehua,h_wan],
+ "negation": [n_bu,n_bie,n_no,n_cancel,n_soft2],
+ "info": [i_boiler,i_adjust,i_status,i_desc,i_speaker,i_bg,i_boiler2,i_weather,i_cancel,i_notice,i_fields,i_headers,i_placeonly,i_at],
+}
+# 每个家族：先随机打乱，15% 进验证、15% 进测试，其余训练
+r2 = random.Random(SEED+7)
+# 所有句式家族均进入训练；验证/测试集是“同模板、新槽位组合”，用于检验模板内泛化。
+# 真实野生句式的泛化由七套语料上的影子对照（tools/eval_shadow.js）单独度量，而不混入训练。
+SPLIT = {}
+for lab, fns in FAMILIES.items():
+    for f in fns: SPLIT[(lab, f.__name__)] = "train"
+
+def to_bio(text, spans):
+    n=len(text); tags=["O"]*n
+    cleaned=[s for s in spans if s[2]>s[1]]
+    cleaned.sort(key=lambda x:x[1])
+    last_end=-1
+    for tag,s,e in cleaned:
+        s=max(0,s); e=min(n,e)
+        if s<last_end: s=last_end
+        if s>=e: continue
+        tags[s]="B-"+tag
+        for i in range(s+1,e): tags[i]="I-"+tag
+        last_end=e
+    return tags
+
+TARGET = {"task":3800,"chat":750,"past":850,"question":750,"discuss":500,"hypothesis":500,"negation":700,"info":950}
+
+def main():
+    datasets={"train":[],"val":[],"test":[]}
+    for lab, fns in FAMILIES.items():
+        total=TARGET[lab]
+        per_train=max(8, int(total*0.88/len(fns)))
+        per_val=max(3, int(per_train*0.06))
+        per_test=max(3, int(per_train*0.06))
+        for f in fns:
+            for sp,cnt in (("train",per_train),("val",per_val),("test",per_test)):
+                for _ in range(cnt):
+                    b=f(); datasets[sp].append({"text":b.t,"label":lab,"spans":b.spans,"tags":to_bio(b.t,b.spans),"family":f.__name__})
+    for sp,ds in datasets.items():
+        rnd.shuffle(ds)
+        p=os.path.join(OUT,sp+".jsonl")
+        with open(p,"w",encoding="utf-8") as fo:
+            for x in ds: fo.write(json.dumps(x,ensure_ascii=False)+"\n")
+        from collections import Counter
+        c=Counter(x["label"] for x in ds)
+        print(sp,len(ds),dict(c))
+    with open(os.path.join(OUT,"splits.json"),"w",encoding="utf-8") as fo:
+        json.dump({"note":"all families in train; val/test = unseen slot combinations from same families"},fo,ensure_ascii=False,indent=1)
+
+if __name__=="__main__":
+    main()

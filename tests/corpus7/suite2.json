@@ -1,0 +1,4390 @@
+[
+ {
+  "id": "M001",
+  "group": "材料",
+  "key": "会议室讲PPT",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "周五下午2:30在会议室讲PPT",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M002",
+  "group": "材料",
+  "key": "会议室讲PPT",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午2:30在会议室讲PPT，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M003",
+  "group": "材料",
+  "key": "会议室讲PPT",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午2:30在会议室讲PPT。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M004",
+  "group": "材料",
+  "key": "会议室讲PPT",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五下午2:30在会议室讲PPT，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M005",
+  "group": "材料",
+  "key": "报告厅读PPT",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午3点在报告厅读PPT",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "报告厅",
+    "titlePrefix": "读"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M006",
+  "group": "材料",
+  "key": "报告厅读PPT",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午3点在报告厅读PPT，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "报告厅",
+    "titlePrefix": "读"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M007",
+  "group": "材料",
+  "key": "报告厅读PPT",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午3点在报告厅读PPT。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "报告厅",
+    "titlePrefix": "读"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M008",
+  "group": "材料",
+  "key": "报告厅读PPT",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "接学校通知，周五下午3点在报告厅读PPT，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "报告厅",
+    "titlePrefix": "读"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M009",
+  "group": "材料",
+  "key": "下周五试讲PPT",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "下周五下午2点在会议室试讲PPT",
+  "expected": [
+   {
+    "date": "2026-12-04",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "试讲"
+   },
+   {
+    "date": "2026-12-04",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M010",
+  "group": "材料",
+  "key": "下周五试讲PPT",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：下周五下午2点在会议室试讲PPT，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-12-04",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "试讲"
+   },
+   {
+    "date": "2026-12-04",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M011",
+  "group": "材料",
+  "key": "下周五试讲PPT",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "学校通知：下周五下午2点在会议室试讲PPT。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-04",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "试讲"
+   },
+   {
+    "date": "2026-12-04",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M012",
+  "group": "材料",
+  "key": "下周五试讲PPT",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，下周五下午2点在会议室试讲PPT，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-04",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "试讲"
+   },
+   {
+    "date": "2026-12-04",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M013",
+  "group": "材料",
+  "key": "会议室汇报课件",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午4:30在会议室汇报课件",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "汇报"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M014",
+  "group": "材料",
+  "key": "会议室汇报课件",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午4:30在会议室汇报课件，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "汇报"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M015",
+  "group": "材料",
+  "key": "会议室汇报课件",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午4:30在会议室汇报课件。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "汇报"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M016",
+  "group": "材料",
+  "key": "会议室汇报课件",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五下午4:30在会议室汇报课件，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "汇报"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M017",
+  "group": "材料",
+  "key": "录播室展示课件",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "11月27日下午2:30在录播室展示课件",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "录播室",
+    "titlePrefix": "展示"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M018",
+  "group": "材料",
+  "key": "录播室展示课件",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：11月27日下午2:30在录播室展示课件，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "录播室",
+    "titlePrefix": "展示"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M019",
+  "group": "材料",
+  "key": "录播室展示课件",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：11月27日下午2:30在录播室展示课件。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "录播室",
+    "titlePrefix": "展示"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M020",
+  "group": "材料",
+  "key": "录播室展示课件",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，11月27日下午2:30在录播室展示课件，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "录播室",
+    "titlePrefix": "展示"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M021",
+  "group": "材料",
+  "key": "会议室分享课件",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午2:30在会议室分享课件",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "分享"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M022",
+  "group": "材料",
+  "key": "会议室分享课件",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午2:30在会议室分享课件，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "分享"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M023",
+  "group": "材料",
+  "key": "会议室分享课件",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午2:30在会议室分享课件。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "分享"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M024",
+  "group": "材料",
+  "key": "会议室分享课件",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "接学校通知，周五下午2:30在会议室分享课件，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "分享"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M025",
+  "group": "材料",
+  "key": "说课并展示课件",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午3:30在会议室说课并展示课件",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "展示"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M026",
+  "group": "材料",
+  "key": "说课并展示课件",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午3:30在会议室说课并展示课件，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "展示"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M027",
+  "group": "材料",
+  "key": "说课并展示课件",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "学校通知：周五下午3:30在会议室说课并展示课件。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "展示"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M028",
+  "group": "材料",
+  "key": "说课并展示课件",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五下午3:30在会议室说课并展示课件，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "展示"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M029",
+  "group": "材料",
+  "key": "教室讲数学课件",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "本周五下午2点在教室讲数学课件",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "教室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M030",
+  "group": "材料",
+  "key": "教室讲数学课件",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：本周五下午2点在教室讲数学课件，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "教室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M031",
+  "group": "材料",
+  "key": "教室讲数学课件",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：本周五下午2点在教室讲数学课件。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "教室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M032",
+  "group": "材料",
+  "key": "教室讲数学课件",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，本周五下午2点在教室讲数学课件，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "教室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M033",
+  "group": "材料",
+  "key": "去报告厅讲PPT",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "周五下午1:30去报告厅讲PPT",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "报告厅",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M034",
+  "group": "材料",
+  "key": "去报告厅讲PPT",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午1:30去报告厅讲PPT，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "报告厅",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M035",
+  "group": "材料",
+  "key": "去报告厅讲PPT",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午1:30去报告厅讲PPT。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "报告厅",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M036",
+  "group": "材料",
+  "key": "去报告厅讲PPT",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五下午1:30去报告厅讲PPT，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "报告厅",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M037",
+  "group": "材料",
+  "key": "讲课件并录像",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午2:30在会议室讲课件并录像",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M038",
+  "group": "材料",
+  "key": "讲课件并录像",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午2:30在会议室讲课件并录像，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M039",
+  "group": "材料",
+  "key": "讲课件并录像",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午2:30在会议室讲课件并录像。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M040",
+  "group": "材料",
+  "key": "讲课件并录像",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "接学校通知，周五下午2:30在会议室讲课件并录像，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "occur",
+    "cat": "材料",
+    "place": "会议室",
+    "titlePrefix": "讲"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "材料",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M041",
+  "group": "材料",
+  "key": "交教案到教务处",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周五下午5点前把教案交到教务处",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M042",
+  "group": "材料",
+  "key": "交教案到教务处",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午5点前把教案交到教务处，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M043",
+  "group": "材料",
+  "key": "交教案到教务处",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "single",
+  "text": "学校通知：周五下午5点前把教案交到教务处。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M044",
+  "group": "材料",
+  "key": "交教案到教务处",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午5点前把教案交到教务处，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M045",
+  "group": "材料",
+  "key": "交期中试卷",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "下周一下午2点前交期中试卷到教务处",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M046",
+  "group": "材料",
+  "key": "交期中试卷",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "single",
+  "text": "@所有人 提醒一下：下周一下午2点前交期中试卷到教务处，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M047",
+  "group": "材料",
+  "key": "交期中试卷",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：下周一下午2点前交期中试卷到教务处。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M048",
+  "group": "材料",
+  "key": "交期中试卷",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，下周一下午2点前交期中试卷到教务处，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M049",
+  "group": "材料",
+  "key": "上传课件到云盘",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "single",
+  "text": "周五下午3点前上传课件到云盘",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "云盘"
+   }
+  ]
+ },
+ {
+  "id": "M050",
+  "group": "材料",
+  "key": "上传课件到云盘",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午3点前上传课件到云盘，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "云盘"
+   }
+  ]
+ },
+ {
+  "id": "M051",
+  "group": "材料",
+  "key": "上传课件到云盘",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五下午3点前上传课件到云盘。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "云盘"
+   }
+  ]
+ },
+ {
+  "id": "M052",
+  "group": "材料",
+  "key": "上传课件到云盘",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午3点前上传课件到云盘，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "云盘"
+   }
+  ]
+ },
+ {
+  "id": "M053",
+  "group": "材料",
+  "key": "打印试卷",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "11月28日上午9点打印试卷",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M054",
+  "group": "材料",
+  "key": "打印试卷",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：11月28日上午9点打印试卷，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M055",
+  "group": "材料",
+  "key": "打印试卷",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：11月28日上午9点打印试卷。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M056",
+  "group": "材料",
+  "key": "打印试卷",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "single",
+  "text": "接学校通知，11月28日上午9点打印试卷，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M057",
+  "group": "材料",
+  "key": "统计作业完成情况",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周五下午4点前统计各班作业完成情况",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M058",
+  "group": "材料",
+  "key": "统计作业完成情况",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午4点前统计各班作业完成情况，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M059",
+  "group": "材料",
+  "key": "统计作业完成情况",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "single",
+  "text": "学校通知：周五下午4点前统计各班作业完成情况。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M060",
+  "group": "材料",
+  "key": "统计作业完成情况",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午4点前统计各班作业完成情况，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M061",
+  "group": "材料",
+  "key": "过一遍PPT",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周五下午2:30在会议室过一遍PPT",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "会议室"
+   }
+  ]
+ },
+ {
+  "id": "M062",
+  "group": "材料",
+  "key": "过一遍PPT",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午2:30在会议室过一遍PPT，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "会议室"
+   }
+  ]
+ },
+ {
+  "id": "M063",
+  "group": "材料",
+  "key": "过一遍PPT",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五下午2:30在会议室过一遍PPT。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "会议室"
+   }
+  ]
+ },
+ {
+  "id": "M064",
+  "group": "材料",
+  "key": "过一遍PPT",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午2:30在会议室过一遍PPT，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "会议室"
+   }
+  ]
+ },
+ {
+  "id": "M065",
+  "group": "材料",
+  "key": "发答案到年级群",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "single",
+  "text": "周五下午4点前把单元试卷答案发到年级群",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "年级群"
+   }
+  ]
+ },
+ {
+  "id": "M066",
+  "group": "材料",
+  "key": "发答案到年级群",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午4点前把单元试卷答案发到年级群，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "年级群"
+   }
+  ]
+ },
+ {
+  "id": "M067",
+  "group": "材料",
+  "key": "发答案到年级群",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五下午4点前把单元试卷答案发到年级群。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "年级群"
+   }
+  ]
+ },
+ {
+  "id": "M068",
+  "group": "材料",
+  "key": "发答案到年级群",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午4点前把单元试卷答案发到年级群，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "年级群"
+   }
+  ]
+ },
+ {
+  "id": "M069",
+  "group": "材料",
+  "key": "报送教学计划",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "下周二上午10点前报送教学计划到教导处",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "10:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教导处"
+   }
+  ]
+ },
+ {
+  "id": "M070",
+  "group": "材料",
+  "key": "报送教学计划",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：下周二上午10点前报送教学计划到教导处，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "10:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教导处"
+   }
+  ]
+ },
+ {
+  "id": "M071",
+  "group": "材料",
+  "key": "报送教学计划",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：下周二上午10点前报送教学计划到教导处。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "10:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教导处"
+   }
+  ]
+ },
+ {
+  "id": "M072",
+  "group": "材料",
+  "key": "报送教学计划",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "single",
+  "text": "接学校通知，下周二上午10点前报送教学计划到教导处，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "10:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教导处"
+   }
+  ]
+ },
+ {
+  "id": "M073",
+  "group": "进修",
+  "key": "执教公开课",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五上午10点在报告厅执教公开课",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "报告厅",
+    "titlePrefix": "执教"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "进修",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M074",
+  "group": "进修",
+  "key": "执教公开课",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五上午10点在报告厅执教公开课，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "报告厅",
+    "titlePrefix": "执教"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "进修",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M075",
+  "group": "进修",
+  "key": "执教公开课",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "学校通知：周五上午10点在报告厅执教公开课。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "报告厅",
+    "titlePrefix": "执教"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "进修",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M076",
+  "group": "进修",
+  "key": "执教公开课",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五上午10点在报告厅执教公开课，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "报告厅",
+    "titlePrefix": "执教"
+   },
+   {
+    "date": "2026-11-27",
+    "time": null,
+    "anchor": "due",
+    "cat": "进修",
+    "place": "",
+    "titlePrefix": "备"
+   }
+  ]
+ },
+ {
+  "id": "M077",
+  "group": "进修",
+  "key": "听课交记录",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五上午去齐齐哈尔路第一小学听课；下午放学前交听课记录",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "齐齐哈尔路第一小学"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M078",
+  "group": "进修",
+  "key": "听课交记录",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五上午去齐齐哈尔路第一小学听课；下午放学前交听课记录，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "齐齐哈尔路第一小学"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M079",
+  "group": "进修",
+  "key": "听课交记录",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五上午去齐齐哈尔路第一小学听课；下午放学前交听课记录。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "齐齐哈尔路第一小学"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M080",
+  "group": "进修",
+  "key": "听课交记录",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五上午去齐齐哈尔路第一小学听课，然后下午放学前交听课记录，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "齐齐哈尔路第一小学"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M081",
+  "group": "进修",
+  "key": "培训交心得",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "下周二上午9点到教师进修学校参加培训；下午4点前提交培训心得",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "教师进修学校"
+   },
+   {
+    "date": "2026-12-01",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M082",
+  "group": "进修",
+  "key": "培训交心得",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：下周二上午9点到教师进修学校参加培训；下午4点前提交培训心得，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "教师进修学校"
+   },
+   {
+    "date": "2026-12-01",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M083",
+  "group": "进修",
+  "key": "培训交心得",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：下周二上午9点到教师进修学校参加培训；下午4点前提交培训心得。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "教师进修学校"
+   },
+   {
+    "date": "2026-12-01",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M084",
+  "group": "进修",
+  "key": "培训交心得",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，下周二上午9点到教师进修学校参加培训，然后下午4点前提交培训心得，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "教师进修学校"
+   },
+   {
+    "date": "2026-12-01",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M085",
+  "group": "进修",
+  "key": "教研交记录",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午2点在会议室参加教研；4点前把教研记录交教务处",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "会议室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M086",
+  "group": "进修",
+  "key": "教研交记录",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午2点在会议室参加教研；4点前把教研记录交教务处，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "会议室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M087",
+  "group": "进修",
+  "key": "教研交记录",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午2点在会议室参加教研；4点前把教研记录交教务处。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "会议室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M088",
+  "group": "进修",
+  "key": "教研交记录",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "接学校通知，周五下午2点在会议室参加教研，然后4点前把教研记录交教务处，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "会议室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": "教务处"
+   }
+  ]
+ },
+ {
+  "id": "M089",
+  "group": "进修",
+  "key": "观摩交记录",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五上午10点去外校观摩公开课；下午3点前交观摩记录",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "外校"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M090",
+  "group": "进修",
+  "key": "观摩交记录",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五上午10点去外校观摩公开课；下午3点前交观摩记录，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "外校"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M091",
+  "group": "进修",
+  "key": "观摩交记录",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "学校通知：周五上午10点去外校观摩公开课；下午3点前交观摩记录。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "外校"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M092",
+  "group": "进修",
+  "key": "观摩交记录",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五上午10点去外校观摩公开课，然后下午3点前交观摩记录，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "外校"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M093",
+  "group": "进修",
+  "key": "课题培训交方案",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "11月30日上午9点在区教育学院参加课题培训；下午2点前提交课题方案",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院"
+   },
+   {
+    "date": "2026-11-30",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M094",
+  "group": "进修",
+  "key": "课题培训交方案",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：11月30日上午9点在区教育学院参加课题培训；下午2点前提交课题方案，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院"
+   },
+   {
+    "date": "2026-11-30",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M095",
+  "group": "进修",
+  "key": "课题培训交方案",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：11月30日上午9点在区教育学院参加课题培训；下午2点前提交课题方案。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院"
+   },
+   {
+    "date": "2026-11-30",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M096",
+  "group": "进修",
+  "key": "课题培训交方案",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，11月30日上午9点在区教育学院参加课题培训，然后下午2点前提交课题方案，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院"
+   },
+   {
+    "date": "2026-11-30",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M097",
+  "group": "进修",
+  "key": "外校数学教研",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "single",
+  "text": "周五上午9点到齐齐哈尔路第一小学参加区数学教研",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "齐齐哈尔路第一小学"
+   }
+  ]
+ },
+ {
+  "id": "M098",
+  "group": "进修",
+  "key": "外校数学教研",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五上午9点到齐齐哈尔路第一小学参加区数学教研，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "齐齐哈尔路第一小学"
+   }
+  ]
+ },
+ {
+  "id": "M099",
+  "group": "进修",
+  "key": "外校数学教研",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五上午9点到齐齐哈尔路第一小学参加区数学教研。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "齐齐哈尔路第一小学"
+   }
+  ]
+ },
+ {
+  "id": "M100",
+  "group": "进修",
+  "key": "外校数学教研",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五上午9点到齐齐哈尔路第一小学参加区数学教研，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "齐齐哈尔路第一小学"
+   }
+  ]
+ },
+ {
+  "id": "M101",
+  "group": "进修",
+  "key": "教研组长培训",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "下周三下午1:30在区教育学院参加教研组长培训",
+  "expected": [
+   {
+    "date": "2026-12-02",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院"
+   }
+  ]
+ },
+ {
+  "id": "M102",
+  "group": "进修",
+  "key": "教研组长培训",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：下周三下午1:30在区教育学院参加教研组长培训，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-12-02",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院"
+   }
+  ]
+ },
+ {
+  "id": "M103",
+  "group": "进修",
+  "key": "教研组长培训",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：下周三下午1:30在区教育学院参加教研组长培训。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-02",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院"
+   }
+  ]
+ },
+ {
+  "id": "M104",
+  "group": "进修",
+  "key": "教研组长培训",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "single",
+  "text": "接学校通知，下周三下午1:30在区教育学院参加教研组长培训，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-02",
+    "time": "13:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教育学院"
+   }
+  ]
+ },
+ {
+  "id": "M105",
+  "group": "进修",
+  "key": "校门口集合听公开课",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周五上午8:30到学校门口集合去听公开课",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "学校门口"
+   }
+  ]
+ },
+ {
+  "id": "M106",
+  "group": "进修",
+  "key": "校门口集合听公开课",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五上午8:30到学校门口集合去听公开课，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "学校门口"
+   }
+  ]
+ },
+ {
+  "id": "M107",
+  "group": "进修",
+  "key": "校门口集合听公开课",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "single",
+  "text": "学校通知：周五上午8:30到学校门口集合去听公开课。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "学校门口"
+   }
+  ]
+ },
+ {
+  "id": "M108",
+  "group": "进修",
+  "key": "校门口集合听公开课",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五上午8:30到学校门口集合去听公开课，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "学校门口"
+   }
+  ]
+ },
+ {
+  "id": "M109",
+  "group": "进修",
+  "key": "会议室数学教研",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "11月26日下午2点在会议室参加数学教研",
+  "expected": [
+   {
+    "date": "2026-11-26",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "会议室"
+   }
+  ]
+ },
+ {
+  "id": "M110",
+  "group": "进修",
+  "key": "会议室数学教研",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "single",
+  "text": "@所有人 提醒一下：11月26日下午2点在会议室参加数学教研，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-26",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "会议室"
+   }
+  ]
+ },
+ {
+  "id": "M111",
+  "group": "进修",
+  "key": "会议室数学教研",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：11月26日下午2点在会议室参加数学教研。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-26",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "会议室"
+   }
+  ]
+ },
+ {
+  "id": "M112",
+  "group": "进修",
+  "key": "会议室数学教研",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，11月26日下午2点在会议室参加数学教研，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-26",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "会议室"
+   }
+  ]
+ },
+ {
+  "id": "M113",
+  "group": "进修",
+  "key": "课题开题会",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "single",
+  "text": "下周四上午9点在区教研室参加课题开题会",
+  "expected": [
+   {
+    "date": "2026-12-03",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教研室"
+   }
+  ]
+ },
+ {
+  "id": "M114",
+  "group": "进修",
+  "key": "课题开题会",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：下周四上午9点在区教研室参加课题开题会，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-12-03",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教研室"
+   }
+  ]
+ },
+ {
+  "id": "M115",
+  "group": "进修",
+  "key": "课题开题会",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：下周四上午9点在区教研室参加课题开题会。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-03",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教研室"
+   }
+  ]
+ },
+ {
+  "id": "M116",
+  "group": "进修",
+  "key": "课题开题会",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，下周四上午9点在区教研室参加课题开题会，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-03",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "进修",
+    "place": "区教研室"
+   }
+  ]
+ },
+ {
+  "id": "M117",
+  "group": "班务",
+  "key": "家长会收医保回执",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午3点在教室开家长会；4:30前收齐医保回执",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M118",
+  "group": "班务",
+  "key": "家长会收医保回执",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午3点在教室开家长会；4:30前收齐医保回执，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M119",
+  "group": "班务",
+  "key": "家长会收医保回执",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午3点在教室开家长会；4:30前收齐医保回执。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M120",
+  "group": "班务",
+  "key": "家长会收医保回执",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "接学校通知，周五下午3点在教室开家长会，然后4:30前收齐医保回执，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M121",
+  "group": "班务",
+  "key": "班会交记录",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五上午10点开班会；下午放学前交班会记录",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M122",
+  "group": "班务",
+  "key": "班会交记录",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五上午10点开班会；下午放学前交班会记录，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M123",
+  "group": "班务",
+  "key": "班会交记录",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "学校通知：周五上午10点开班会；下午放学前交班会记录。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M124",
+  "group": "班务",
+  "key": "班会交记录",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五上午10点开班会，然后下午放学前交班会记录，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:30",
+    "anchor": "due",
+    "cat": "材料",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M125",
+  "group": "班务",
+  "key": "升旗收校服回执",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "下周一上午8:30升旗仪式；9点前收齐校服回执",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   },
+   {
+    "date": "2026-11-30",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M126",
+  "group": "班务",
+  "key": "升旗收校服回执",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：下周一上午8:30升旗仪式；9点前收齐校服回执，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   },
+   {
+    "date": "2026-11-30",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M127",
+  "group": "班务",
+  "key": "升旗收校服回执",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：下周一上午8:30升旗仪式；9点前收齐校服回执。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   },
+   {
+    "date": "2026-11-30",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M128",
+  "group": "班务",
+  "key": "升旗收校服回执",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，下周一上午8:30升旗仪式，然后9点前收齐校服回执，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "08:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   },
+   {
+    "date": "2026-11-30",
+    "time": "09:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M129",
+  "group": "班务",
+  "key": "运动会收报名表",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "周五下午2点在操场组织运动会；4点前收齐报名表",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "操场"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M130",
+  "group": "班务",
+  "key": "运动会收报名表",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午2点在操场组织运动会；4点前收齐报名表，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "操场"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M131",
+  "group": "班务",
+  "key": "运动会收报名表",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午2点在操场组织运动会；4点前收齐报名表。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "操场"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M132",
+  "group": "班务",
+  "key": "运动会收报名表",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五下午2点在操场组织运动会，然后4点前收齐报名表，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "操场"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M133",
+  "group": "班务",
+  "key": "班会收秋游回执",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午1点在教室开班会；2点前收齐秋游回执",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "13:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M134",
+  "group": "班务",
+  "key": "班会收秋游回执",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午1点在教室开班会；2点前收齐秋游回执，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "13:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M135",
+  "group": "班务",
+  "key": "班会收秋游回执",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午1点在教室开班会；2点前收齐秋游回执。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "13:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M136",
+  "group": "班务",
+  "key": "班会收秋游回执",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "接学校通知，周五下午1点在教室开班会，然后2点前收齐秋游回执，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "13:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "14:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M137",
+  "group": "班务",
+  "key": "家长会交签到表",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "下周二下午2点在报告厅开年级家长会；4点前交家长签到表",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "报告厅"
+   },
+   {
+    "date": "2026-12-01",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M138",
+  "group": "班务",
+  "key": "家长会交签到表",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：下周二下午2点在报告厅开年级家长会；4点前交家长签到表，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "报告厅"
+   },
+   {
+    "date": "2026-12-01",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M139",
+  "group": "班务",
+  "key": "家长会交签到表",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "学校通知：下周二下午2点在报告厅开年级家长会；4点前交家长签到表。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "报告厅"
+   },
+   {
+    "date": "2026-12-01",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M140",
+  "group": "班务",
+  "key": "家长会交签到表",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，下周二下午2点在报告厅开年级家长会，然后4点前交家长签到表，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-12-01",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "报告厅"
+   },
+   {
+    "date": "2026-12-01",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M141",
+  "group": "班务",
+  "key": "教室家长会",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周五下午3点在教室开家长会",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   }
+  ]
+ },
+ {
+  "id": "M142",
+  "group": "班务",
+  "key": "教室家长会",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午3点在教室开家长会，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   }
+  ]
+ },
+ {
+  "id": "M143",
+  "group": "班务",
+  "key": "教室家长会",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五下午3点在教室开家长会。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   }
+  ]
+ },
+ {
+  "id": "M144",
+  "group": "班务",
+  "key": "教室家长会",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午3点在教室开家长会，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   }
+  ]
+ },
+ {
+  "id": "M145",
+  "group": "班务",
+  "key": "升旗仪式",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "single",
+  "text": "下周一上午8点升旗仪式",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "08:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M146",
+  "group": "班务",
+  "key": "升旗仪式",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：下周一上午8点升旗仪式，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "08:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M147",
+  "group": "班务",
+  "key": "升旗仪式",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：下周一上午8点升旗仪式。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "08:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M148",
+  "group": "班务",
+  "key": "升旗仪式",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，下周一上午8点升旗仪式，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "08:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M149",
+  "group": "班务",
+  "key": "教室值日",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周五中午12:30在教室值日",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "12:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   }
+  ]
+ },
+ {
+  "id": "M150",
+  "group": "班务",
+  "key": "教室值日",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五中午12:30在教室值日，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "12:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   }
+  ]
+ },
+ {
+  "id": "M151",
+  "group": "班务",
+  "key": "教室值日",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五中午12:30在教室值日。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "12:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   }
+  ]
+ },
+ {
+  "id": "M152",
+  "group": "班务",
+  "key": "教室值日",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "single",
+  "text": "接学校通知，周五中午12:30在教室值日，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "12:30",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "教室"
+   }
+  ]
+ },
+ {
+  "id": "M153",
+  "group": "班务",
+  "key": "收医保回执",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周五下午4点前收齐医保回执",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M154",
+  "group": "班务",
+  "key": "收医保回执",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午4点前收齐医保回执，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M155",
+  "group": "班务",
+  "key": "收医保回执",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "single",
+  "text": "学校通知：周五下午4点前收齐医保回执。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M156",
+  "group": "班务",
+  "key": "收医保回执",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午4点前收齐医保回执，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M157",
+  "group": "班务",
+  "key": "操场运动会",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "11月28日上午9点在操场组织运动会",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "操场"
+   }
+  ]
+ },
+ {
+  "id": "M158",
+  "group": "班务",
+  "key": "操场运动会",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "single",
+  "text": "@所有人 提醒一下：11月28日上午9点在操场组织运动会，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "操场"
+   }
+  ]
+ },
+ {
+  "id": "M159",
+  "group": "班务",
+  "key": "操场运动会",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：11月28日上午9点在操场组织运动会。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "操场"
+   }
+  ]
+ },
+ {
+  "id": "M160",
+  "group": "班务",
+  "key": "操场运动会",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，11月28日上午9点在操场组织运动会，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "班务",
+    "place": "操场"
+   }
+  ]
+ },
+ {
+  "id": "M161",
+  "group": "班务",
+  "key": "统计校服尺寸",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "single",
+  "text": "周五上午10点前统计各班校服尺寸",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M162",
+  "group": "班务",
+  "key": "统计校服尺寸",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五上午10点前统计各班校服尺寸，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M163",
+  "group": "班务",
+  "key": "统计校服尺寸",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五上午10点前统计各班校服尺寸。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M164",
+  "group": "班务",
+  "key": "统计校服尺寸",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五上午10点前统计各班校服尺寸，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "10:00",
+    "anchor": "due",
+    "cat": "班务",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M165",
+  "group": "个人",
+  "key": "复查取药",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五下午3点去牙科医院复查牙齿；4点去药店取药",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "牙科医院"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "药店"
+   }
+  ]
+ },
+ {
+  "id": "M166",
+  "group": "个人",
+  "key": "复查取药",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五下午3点去牙科医院复查牙齿；4点去药店取药，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "牙科医院"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "药店"
+   }
+  ]
+ },
+ {
+  "id": "M167",
+  "group": "个人",
+  "key": "复查取药",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五下午3点去牙科医院复查牙齿；4点去药店取药。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "牙科医院"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "药店"
+   }
+  ]
+ },
+ {
+  "id": "M168",
+  "group": "个人",
+  "key": "复查取药",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "接学校通知，周五下午3点去牙科医院复查牙齿，然后4点去药店取药，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "15:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "牙科医院"
+   },
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "药店"
+   }
+  ]
+ },
+ {
+  "id": "M169",
+  "group": "个人",
+  "key": "公园超市",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周六上午10点带孩子去公园玩；下午2点去超市买菜",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "公园"
+   },
+   {
+    "date": "2026-11-28",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "超市"
+   }
+  ]
+ },
+ {
+  "id": "M170",
+  "group": "个人",
+  "key": "公园超市",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周六上午10点带孩子去公园玩；下午2点去超市买菜，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "公园"
+   },
+   {
+    "date": "2026-11-28",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "超市"
+   }
+  ]
+ },
+ {
+  "id": "M171",
+  "group": "个人",
+  "key": "公园超市",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "学校通知：周六上午10点带孩子去公园玩；下午2点去超市买菜。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "公园"
+   },
+   {
+    "date": "2026-11-28",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "超市"
+   }
+  ]
+ },
+ {
+  "id": "M172",
+  "group": "个人",
+  "key": "公园超市",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周六上午10点带孩子去公园玩，然后下午2点去超市买菜，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "公园"
+   },
+   {
+    "date": "2026-11-28",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "超市"
+   }
+  ]
+ },
+ {
+  "id": "M173",
+  "group": "个人",
+  "key": "聚餐健身",
+  "style": "口语",
+  "split": "dev",
+  "kind": "dual",
+  "text": "周五晚上7点和朋友聚餐；9点去健身房",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "19:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   },
+   {
+    "date": "2026-11-27",
+    "time": "21:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "健身房"
+   }
+  ]
+ },
+ {
+  "id": "M174",
+  "group": "个人",
+  "key": "聚餐健身",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "dual",
+  "text": "@所有人 提醒一下：周五晚上7点和朋友聚餐；9点去健身房，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "19:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   },
+   {
+    "date": "2026-11-27",
+    "time": "21:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "健身房"
+   }
+  ]
+ },
+ {
+  "id": "M175",
+  "group": "个人",
+  "key": "聚餐健身",
+  "style": "正式",
+  "split": "dev",
+  "kind": "dual",
+  "text": "学校通知：周五晚上7点和朋友聚餐；9点去健身房。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "19:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   },
+   {
+    "date": "2026-11-27",
+    "time": "21:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "健身房"
+   }
+  ]
+ },
+ {
+  "id": "M176",
+  "group": "个人",
+  "key": "聚餐健身",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "dual",
+  "text": "接学校通知，周五晚上7点和朋友聚餐，然后9点去健身房，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "19:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   },
+   {
+    "date": "2026-11-27",
+    "time": "21:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "健身房"
+   }
+  ]
+ },
+ {
+  "id": "M177",
+  "group": "个人",
+  "key": "银行办房产证",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "single",
+  "text": "周五下午4点去银行办房产证",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "银行"
+   }
+  ]
+ },
+ {
+  "id": "M178",
+  "group": "个人",
+  "key": "银行办房产证",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午4点去银行办房产证，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "银行"
+   }
+  ]
+ },
+ {
+  "id": "M179",
+  "group": "个人",
+  "key": "银行办房产证",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五下午4点去银行办房产证。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "银行"
+   }
+  ]
+ },
+ {
+  "id": "M180",
+  "group": "个人",
+  "key": "银行办房产证",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午4点去银行办房产证，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "16:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "银行"
+   }
+  ]
+ },
+ {
+  "id": "M181",
+  "group": "个人",
+  "key": "体检中心复查",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周六上午9点去体检中心复查",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "体检中心"
+   }
+  ]
+ },
+ {
+  "id": "M182",
+  "group": "个人",
+  "key": "体检中心复查",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周六上午9点去体检中心复查，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "体检中心"
+   }
+  ]
+ },
+ {
+  "id": "M183",
+  "group": "个人",
+  "key": "体检中心复查",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周六上午9点去体检中心复查。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "体检中心"
+   }
+  ]
+ },
+ {
+  "id": "M184",
+  "group": "个人",
+  "key": "体检中心复查",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "single",
+  "text": "接学校通知，周六上午9点去体检中心复查，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-28",
+    "time": "09:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "体检中心"
+   }
+  ]
+ },
+ {
+  "id": "M185",
+  "group": "个人",
+  "key": "接孩子放学",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "周五下午5点接孩子放学",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M186",
+  "group": "个人",
+  "key": "接孩子放学",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五下午5点接孩子放学，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M187",
+  "group": "个人",
+  "key": "接孩子放学",
+  "style": "正式",
+  "split": "holdout",
+  "kind": "single",
+  "text": "学校通知：周五下午5点接孩子放学。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M188",
+  "group": "个人",
+  "key": "接孩子放学",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五下午5点接孩子放学，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "17:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M189",
+  "group": "个人",
+  "key": "物业办停车位",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "下周一上午10点去物业办停车位",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "物业"
+   }
+  ]
+ },
+ {
+  "id": "M190",
+  "group": "个人",
+  "key": "物业办停车位",
+  "style": "群消息",
+  "split": "holdout",
+  "kind": "single",
+  "text": "@所有人 提醒一下：下周一上午10点去物业办停车位，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "物业"
+   }
+  ]
+ },
+ {
+  "id": "M191",
+  "group": "个人",
+  "key": "物业办停车位",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：下周一上午10点去物业办停车位。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "物业"
+   }
+  ]
+ },
+ {
+  "id": "M192",
+  "group": "个人",
+  "key": "物业办停车位",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，下周一上午10点去物业办停车位，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-30",
+    "time": "10:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": "物业"
+   }
+  ]
+ },
+ {
+  "id": "M193",
+  "group": "个人",
+  "key": "买菜",
+  "style": "口语",
+  "split": "holdout",
+  "kind": "single",
+  "text": "周五中午12点去买菜",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "12:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M194",
+  "group": "个人",
+  "key": "买菜",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：周五中午12点去买菜，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "12:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M195",
+  "group": "个人",
+  "key": "买菜",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：周五中午12点去买菜。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "12:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M196",
+  "group": "个人",
+  "key": "买菜",
+  "style": "复杂",
+  "split": "dev",
+  "kind": "single",
+  "text": "接学校通知，周五中午12点去买菜，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-27",
+    "time": "12:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M197",
+  "group": "个人",
+  "key": "保养车",
+  "style": "口语",
+  "split": "dev",
+  "kind": "single",
+  "text": "11月29日下午2点保养车",
+  "expected": [
+   {
+    "date": "2026-11-29",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M198",
+  "group": "个人",
+  "key": "保养车",
+  "style": "群消息",
+  "split": "dev",
+  "kind": "single",
+  "text": "@所有人 提醒一下：11月29日下午2点保养车，收到请回复。",
+  "expected": [
+   {
+    "date": "2026-11-29",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M199",
+  "group": "个人",
+  "key": "保养车",
+  "style": "正式",
+  "split": "dev",
+  "kind": "single",
+  "text": "学校通知：11月29日下午2点保养车。请按要求完成，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-29",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ },
+ {
+  "id": "M200",
+  "group": "个人",
+  "key": "保养车",
+  "style": "复杂",
+  "split": "holdout",
+  "kind": "single",
+  "text": "接学校通知，11月29日下午2点保养车，请相关老师互相转告，谢谢配合。",
+  "expected": [
+   {
+    "date": "2026-11-29",
+    "time": "14:00",
+    "anchor": "occur",
+    "cat": "个人",
+    "place": ""
+   }
+  ]
+ }
+]

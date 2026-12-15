@@ -1,0 +1,38 @@
+{
+ "model": "argus-mini-0.1",
+ "seed": 20261215,
+ "time": "2026-12-15 23:01:48",
+ "data": {
+  "synthetic_train": 7713,
+  "corpus_added": 609,
+  "val": 434,
+  "test": 434,
+  "corpus5_eval": 163
+ },
+ "m1": {
+  "synthetic_test_acc": 0.9977,
+  "synthetic_test_macro_f1": 0.9982,
+  "per_class_f1": {
+   "task": 0.9974,
+   "chat": 1.0,
+   "past": 0.9882,
+   "question": 1.0,
+   "discuss": 1.0,
+   "hypothesis": 1.0,
+   "negation": 1.0,
+   "info": 1.0
+  },
+  "corpus5_task_agreement": 0.6135,
+  "quantized": true
+ },
+ "m2": {
+  "synthetic_test_span_f1": 0.9425,
+  "span_precision": 0.9089,
+  "span_recall": 0.9787,
+  "token_acc": 0.9788,
+  "quantized": true
+ },
+ "params": 111985,
+ "quant_bytes": 111985,
+ "fixtures": 60
+}

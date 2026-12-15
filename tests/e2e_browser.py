@@ -1,0 +1,178 @@
+# -*- coding: utf-8 -*-
+"""日格 Argus 2.1 浏览器端到端检查（Playwright + 无头 Chromium）。
+运行：python3 tests/e2e_browser.py
+说明：脚本自带本地静态服务器，不依赖外部网络；仅验证界面主流程，不写入用户数据。
+"""
+import json, os, threading, functools
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PORT = 8791
+
+class QuietHandler(SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+def serve():
+    handler = functools.partial(QuietHandler, directory=ROOT)
+    srv = ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+results = []
+def check(cond, name, extra=""):
+    results.append((bool(cond), name, extra))
+    print(("PASS " if cond else "FAIL ") + name + ((" :: " + str(extra)) if (extra and not cond) else ""))
+
+def main():
+    srv = serve()
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        ctx = b.new_context(viewport={"width": 390, "height": 844}, accept_downloads=True)
+        pg = ctx.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: errs.append("console:" + m.text) if m.type == "error" else None)
+        pg.goto("http://127.0.0.1:%d/index.html" % PORT)
+        pg.wait_for_function("window.ArgusModel && ArgusModel.isReady()", timeout=5000)
+        pg.wait_for_timeout(400)
+
+        check("日格" in pg.title(), "页面加载成功")
+        check(pg.locator('[data-act="openPaste"]').count() >= 1, "主页出现粘贴入口")
+
+        # 版本号
+        pg.locator('[data-act="openQuickMenu"]').first.click()
+        pg.wait_for_timeout(150)
+        pg.locator('[data-act="openSettings"]').first.click()
+        pg.wait_for_timeout(200)
+        body = pg.locator("#app").inner_text()
+        check("V2.2.0" in body and "2.2.0" in body, "设置页显示 V2.2.0 / 阿耳戈斯 2.2.0", body[:120])
+        pg.locator('[data-act="backHome"]').first.click()
+        pg.wait_for_timeout(150)
+
+        def open_parse(text):
+            pg.locator('[data-act="openPaste"]').first.click()
+            pg.wait_for_timeout(150)
+            pg.fill("#pasteInput", text)
+            pg.locator('[data-act="doParse"]').click()
+            pg.wait_for_timeout(250)
+
+        # 1) 双任务口语：两张高置信默认勾选
+        open_parse("老婆说明天下午顺便把快递取了，别忘了给娃买奶粉")
+        cards = pg.locator("#draftCards .pcard .ptitle").all_text_contents()
+        check(cards == ["取快递", "给娃买奶粉"], "口语双任务渲染为两张卡", cards)
+        check(pg.locator("#draftCards .pcard.sel").count() == 2, "高置信任务默认勾选")
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(150)
+
+        # 2) 待确认不默认勾选并显示依据
+        open_parse("明天下午社团活动，奶粉快没了")
+        cards2 = pg.locator("#draftCards .pcard .ptitle").all_text_contents()
+        check("社团活动" in cards2, "时间锚点事件成卡", cards2)
+        sel2 = pg.locator("#draftCards .pcard.sel .ptitle").all_text_contents()
+        check("奶粉快没了" not in sel2, "低置信候选不默认勾选", sel2)
+        why = pg.locator("#draftCards .pwhy").all_text_contents()
+        check(any("依据" in w for w in why), "候选卡展示依据", why)
+
+        # 3) 未识别片段 → 手动建卡 → 学习 → 下次自动识别
+        pg.locator('[data-act="reparse"]').click()
+        pg.wait_for_timeout(100)
+        pg.fill("#pasteInput", "小蓝本放书包里，明天下午社团活动")
+        pg.locator('[data-act="doParse"]').click()
+        pg.wait_for_timeout(250)
+        check(pg.locator(".unknown-box .cand").count() >= 1, "未识别片段在结果页可见")
+        lo_txt = pg.locator(".unknown-box .cand").first.inner_text()
+        check("小蓝本" in lo_txt, "未识别片段内容正确", lo_txt)
+        pg.locator(".unknown-box .cand").first.click()
+        pg.wait_for_timeout(200)
+        check(pg.locator('[data-act="mUseRec"]').count() >= 1, "点片段进入手动建卡并给出推荐标题")
+        pg.locator('[data-act="mUseRec"]').click()
+        pg.wait_for_timeout(100)
+        pg.locator('[data-act="mSave"]').click()
+        pg.wait_for_timeout(350)
+        check("已记住" in pg.locator("#toast").inner_text(), "保存后提示已记住")
+        check(pg.locator(".unknown-box .cand").count() == 0, "建卡后该片段从待处理列表移除")
+        pl = pg.evaluate("localStorage.getItem('rige_personal_v1')")
+        pdata = json.loads(pl) if pl else {}
+        check(len(pdata.get("exemplars", [])) >= 1 and len(pdata.get("lexicon", [])) >= 1, "学习记录写入本机 localStorage", pdata)
+        # 关闭 sheet，重新粘贴同一句
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
+        open_parse("小蓝本放书包里")
+        check(pg.locator("#draftCards .pcard").count() == 1, "学习后同句直接出卡（不再走手动）")
+        t_learned = pg.locator("#draftCards .pcard .ptitle").first.inner_text()
+        check("小蓝本" in t_learned, "学习后的标题来自上次手动选择", t_learned)
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
+
+        # 4) 改标题学习 + 撤销
+        open_parse("周五充电，周末要用车")
+        check(pg.locator("#draftCards .pcard").count() == 1, "同日背景句不误拆")
+        pg.locator('[data-act="editDraft"]').first.click()
+        pg.wait_for_timeout(150)
+        pg.fill("#e_title", "给车充电")
+        pg.locator('[data-act="saveEditor"]').click()
+        pg.wait_for_timeout(250)
+        check("已记住标题改法" in pg.locator("#toast").inner_text(), "改标题后提示已记住")
+        pl2 = json.loads(pg.evaluate("localStorage.getItem('rige_personal_v1')"))
+        check(any(x.get("text") == "车充电" or x.get("text") == "给车充电" for x in pl2.get("lexicon", [])), "改标题写入个人词典", pl2.get("lexicon"))
+        before_n = len(pl2.get("lexicon", [])) + len(pl2.get("exemplars", []))
+        pg.locator('[data-act="undoLearn"]').click()
+        pg.wait_for_timeout(150)
+        pl3 = json.loads(pg.evaluate("localStorage.getItem('rige_personal_v1')"))
+        after_n = len(pl3.get("lexicon", [])) + len(pl3.get("exemplars", []))
+        check(after_n < before_n, "撤销学习恢复学习前状态", (before_n, after_n))
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
+
+        # 5) 设置页学习记录面板与备份载荷
+        pg.locator('[data-act="openQuickMenu"]').first.click()
+        pg.wait_for_timeout(120)
+        pg.locator('[data-act="openSettings"]').first.click()
+        pg.wait_for_timeout(180)
+        check("已学会" in pg.locator("#app").inner_text(), "设置页显示学习摘要")
+        pg.locator('[data-act="openLearn"]').first.click()
+        pg.wait_for_timeout(200)
+        learn_text = pg.locator("#sheet-root").inner_text()
+        check("我的学习记录" in learn_text and ("学会的词" in learn_text or "记住的说法" in learn_text), "学习记录面板可查看", learn_text[:120])
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
+        payload = pg.evaluate("JSON.stringify(backupPayload())")
+        bj = json.loads(payload)
+        check("personal" in bj and "tasks" in bj, "备份载荷包含学习数据")
+
+        # 5.5) 小模型影子模式：已加载、有观察、有面板、可导出、可清空
+        st_text = pg.locator("#app").inner_text()
+        check("已加载 argus-mini-0.1" in st_text and "影子" in st_text, "设置页显示小模型已加载与影子摘要", st_text[-200:])
+        sh_stats = pg.evaluate("argusShadowStats()")
+        check(sh_stats["clauses"] > 0, "解析后影子模式已观察分句", sh_stats)
+        sh_raw = pg.evaluate("localStorage.getItem('rige_model_shadow_v1')")
+        check(bool(sh_raw), "影子记录写入本机 localStorage")
+        pg.locator('[data-act="openShadow"]').first.click()
+        pg.wait_for_timeout(200)
+        sh_sheet = pg.locator("#sheet-root").inner_text()
+        check("小模型影子" in sh_sheet and ("规则：" in sh_sheet or "还没有分歧记录" in sh_sheet), "影子分歧记录面板可查看", sh_sheet[:160])
+        with pg.expect_download() as dl_info:
+            pg.locator('#sheet-root [data-act="exportShadow"]').click()
+        dl = dl_info.value
+        check(dl.suggested_filename.startswith("日格模型影子记录-") and dl.suggested_filename.endswith(".json"), "影子记录可导出为JSON文件", dl.suggested_filename)
+        pg.once("dialog", lambda d: d.accept())
+        pg.locator('#sheet-root [data-act="clearShadow"]').click()
+        pg.wait_for_timeout(250)
+        sh_after = pg.evaluate("argusShadowStats()")
+        check(sh_after["clauses"] == 0, "清空影子记录生效", sh_after)
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
+
+        # 6) 全流程无 JS 报错
+        check(len(errs) == 0, "全流程无页面错误", errs[:3])
+        b.close()
+    srv.shutdown()
+    failed = [r for r in results if not r[0]]
+    print("=" * 40)
+    print("E2E：%d 通过 / %d 失败" % (len(results) - len(failed), len(failed)))
+    return 1 if failed else 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

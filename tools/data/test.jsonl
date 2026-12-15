@@ -1,0 +1,434 @@
+{"text": "以上是本周安排", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "i_desc"}
+{"text": "周日在幼儿园开班会", "label": "task", "spans": [["DATE", 0, 2], ["PLACE", 3, 6], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "上周我们把车洗了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O"], "family": "p_narrate"}
+{"text": "同事说下周提交总结", "label": "task", "spans": [["DATE", 3, 5], ["CORE", 5, 9]], "tags": ["O", "O", "O", "B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_speaker"}
+{"text": "你真好", "label": "chat", "spans": [], "tags": ["O", "O", "O"], "family": "c_thanks2"}
+{"text": "宝宝今天好可爱", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "c_eval2"}
+{"text": "刚才把雨伞带了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "p_ba_past"}
+{"text": "能否取个快递", "label": "task", "spans": [["CORE", 2, 6]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_soft_req"}
+{"text": "下周一前麻烦买牛奶啊", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_prefix"}
+{"text": "上午九点把绘本还了", "label": "task", "spans": [["TIME", 0, 4], ["CORE", 4, 9]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "上周他回家了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O"], "family": "p_narrate"}
+{"text": "别忘了给孩子带药，好不好", "label": "task", "spans": [["CORE", 6, 8]], "tags": ["O", "O", "O", "O", "O", "O", "B-CORE", "I-CORE", "O", "O", "O", "O"], "family": "t_gei"}
+{"text": "到时候看", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O"], "family": "d_vague"}
+{"text": "物业费早就交过了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_done"}
+{"text": "东西放哪？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "q_wh"}
+{"text": "今天务必把发票送到教务处", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 4, 8], ["PLACE", 9, 12]], "tags": ["B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE"], "family": "t_ba_deliver"}
+{"text": "班主任说今天拿体检报告啊", "label": "task", "spans": [["DATE", 4, 6], ["CORE", 6, 11]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_speaker"}
+{"text": "我妈说她明天加班", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_speaker"}
+{"text": "周五下班前务必把表格填到班级教室", "label": "task", "spans": [["DATE", 0, 5], ["CORE", 7, 11], ["PLACE", 12, 16]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "t_ba_deliver"}
+{"text": "周三晚上七点打疫苗哦", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 6], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_event"}
+{"text": "周五前午饭前打印试卷哦", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 6], ["CORE", 6, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_time"}
+{"text": "下周一装好发我哦", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 5], ["CORE", 5, 7]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "B-CORE", "I-CORE", "O"], "family": "t_ba_ready"}
+{"text": "先不买了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_soft2"}
+{"text": "明天来得及吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "q_can"}
+{"text": "明天下班前要收衣服", "label": "task", "spans": [["DATE", 0, 5], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_due_prefix"}
+{"text": "活动地点在操场", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "i_desc"}
+{"text": "今天下班前务必把报销单交到社区医院", "label": "task", "spans": [["DATE", 0, 5], ["CORE", 7, 12], ["PLACE", 13, 17]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "t_ba_deliver"}
+{"text": "下周三08:00别忘了给车带药", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 8], ["CORE", 13, 15]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "O", "O", "B-CORE", "I-CORE"], "family": "t_gei"}
+{"text": "下周五填好发我", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 5], ["CORE", 5, 7]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "是不是交物业费？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_whether"}
+{"text": "大后天升旗仪式", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 7]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_event"}
+{"text": "下周一抓紧在齐齐哈尔路第一小学检查作业", "label": "task", "spans": [["DATE", 0, 3], ["PLACE", 6, 15], ["CORE", 15, 19]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "周末得去做复盘，好不好", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 4, 7]], "tags": ["B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O", "O", "O", "O"], "family": "t_weilai"}
+{"text": "节日快乐", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O"], "family": "c_greet"}
+{"text": "不需要写总结呀", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "n_bu"}
+{"text": "一定要拿快递", "label": "task", "spans": [["CORE", 3, 6]], "tags": ["O", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_bare_vo"}
+{"text": "下周六的露营已经定好了", "label": "info", "spans": [["DATE", 0, 3]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_bg"}
+{"text": "东西要不要现在买？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_self"}
+{"text": "消息已经回了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "p_done"}
+{"text": "你真好", "label": "chat", "spans": [], "tags": ["O", "O", "O"], "family": "c_thanks2"}
+{"text": "@所有人 提醒一下：收到请回复", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_at"}
+{"text": "还能报名吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "q_can"}
+{"text": "下周三准备好发我", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 6], ["CORE", 6, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "早点休息", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O"], "family": "c_greet"}
+{"text": "明天中午前把材料交到教务处", "label": "task", "spans": [["DATE", 0, 5], ["CORE", 5, 9], ["PLACE", 10, 13]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE"], "family": "t_ba_deliver"}
+{"text": "先通知家长，谢谢", "label": "task", "spans": [["CORE", 1, 5]], "tags": ["O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "O", "O"], "family": "t_bare_vo"}
+{"text": "下雨的话就晚点到", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_dehua"}
+{"text": "下周把空调修一下哦", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 8]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_ba"}
+{"text": "请按时参加", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "i_boiler"}
+{"text": "宝宝今天会翻身了", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_status"}
+{"text": "猫粮该买了", "label": "task", "spans": [["CORE", 0, 5]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_pending"}
+{"text": "明天会下雨", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "i_weather"}
+{"text": "还绘本", "label": "task", "spans": [["CORE", 0, 3]], "tags": ["B-CORE", "I-CORE", "I-CORE"], "family": "t_bare_vo"}
+{"text": "上午刚交教案了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "p_just"}
+{"text": "不用特意跑一趟", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "n_no"}
+{"text": "3月5日运动会", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 4, 7]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_event"}
+{"text": "好的谢谢呀", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "c_ack"}
+{"text": "不需要买菜", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "n_bu"}
+{"text": "明天有空的话就晚点到", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_dehua"}
+{"text": "如果天气好，就在家吃", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_ruguo"}
+{"text": "今天有没有整理房间呢？", "label": "question", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_whether"}
+{"text": "这周末要去做复盘哈", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_weilai"}
+{"text": "下周再定吧", "label": "discuss", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O"], "family": "d_date"}
+{"text": "先放一放吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "d_soft"}
+{"text": "回头再约", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O"], "family": "d_date"}
+{"text": "暂时不用", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_soft2"}
+{"text": "3月5日上午九点写教案", "label": "task", "spans": [["DATE", 0, 4], ["TIME", 4, 8], ["CORE", 8, 11]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE"], "family": "t_date_vo"}
+{"text": "本周一早就取快递过了", "label": "past", "spans": [["DATE", 0, 3]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O"], "family": "p_complete"}
+{"text": "看情况吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O"], "family": "d_vague"}
+{"text": "10:30在银行交物业费", "label": "task", "spans": [["TIME", 0, 5], ["PLACE", 6, 8], ["CORE", 8, 12]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "B-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "张主任说本周一10:30需要交教案", "label": "task", "spans": [["DATE", 4, 7], ["TIME", 7, 12], ["CORE", 14, 17]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_speaker"}
+{"text": "请你带个快递", "label": "task", "spans": [["CORE", 2, 6]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_soft_req"}
+{"text": "周三前预约体检", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 7]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_due_prefix"}
+{"text": "没关系的", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_no"}
+{"text": "班主任说12月20号晚上6:40把报销单交一下哈", "label": "task", "spans": [["DATE", 4, 10], ["TIME", 10, 16], ["CORE", 16, 23]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_speaker"}
+{"text": "我问下他再说", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "d_soft2"}
+{"text": "房租快没了", "label": "task", "spans": [["CORE", 0, 5]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_pending"}
+{"text": "今天食堂的红烧肉真好吃", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "c_eval"}
+{"text": "好的，谢谢", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "c_ack"}
+{"text": "周三前还绘本哦", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 6]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_prefix"}
+{"text": "下下周一下午三点半打疫苗", "label": "task", "spans": [["DATE", 0, 4], ["TIME", 4, 9], ["CORE", 9, 12]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE"], "family": "t_event"}
+{"text": "刚才把绘本还了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "p_ba_past"}
+{"text": "年底前要去做牙齿检查", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "后天要不要买电池呢？", "label": "question", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_whether"}
+{"text": "需要准备发言稿", "label": "task", "spans": [["CORE", 2, 7]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_bare_vo"}
+{"text": "听你的", "label": "chat", "spans": [], "tags": ["O", "O", "O"], "family": "c_agree"}
+{"text": "麻烦把名单发到社区医院啊", "label": "task", "spans": [["CORE", 2, 6], ["PLACE", 7, 11]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O"], "family": "t_ba_deliver"}
+{"text": "如果孩子发烧，就直接在楼下吃", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_ruguo"}
+{"text": "要还绘本呀", "label": "task", "spans": [["CORE", 1, 4]], "tags": ["O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_bare_vo"}
+{"text": "周五下班前下班前前带U盘", "label": "task", "spans": [["DATE", 0, 5], ["TIME", 5, 8], ["CORE", 9, 12]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_due_time"}
+{"text": "材料交了吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "q_done"}
+{"text": "菜鸟驿站", "label": "info", "spans": [["PLACE", 0, 4]], "tags": ["B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "i_placeonly"}
+{"text": "明天麻烦把绘本还到学校门口吧", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 4, 8], ["PLACE", 9, 13]], "tags": ["B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O"], "family": "t_ba_deliver"}
+{"text": "这周二买礼物啊", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 6]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_date_vo"}
+{"text": "【新教材培训安排】", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_headers"}
+{"text": "周三去教务处打印材料", "label": "task", "spans": [["DATE", 0, 2], ["PLACE", 3, 6], ["CORE", 8, 10]], "tags": ["B-DATE", "I-DATE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "O", "O", "B-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "下雨的话就再等等", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_dehua"}
+{"text": "昨天整理好发我", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 5], ["CORE", 5, 7]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "周五下班前别忘了送文件，好不好", "label": "task", "spans": [["DATE", 0, 5], ["CORE", 8, 11]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O", "O", "O", "O"], "family": "t_due_prefix"}
+{"text": "月底下午2:30读书会", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 8], ["CORE", 8, 11]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE"], "family": "t_event"}
+{"text": "老婆说前天准备会议材料", "label": "task", "spans": [["DATE", 3, 5], ["CORE", 5, 11]], "tags": ["O", "O", "O", "B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_speaker"}
+{"text": "请把报销单交到班级教室", "label": "task", "spans": [["CORE", 1, 6], ["PLACE", 7, 11]], "tags": ["O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "t_ba_deliver"}
+{"text": "能买袋盐吗", "label": "task", "spans": [["CORE", 1, 4]], "tags": ["O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_soft_req"}
+{"text": "前天我们把车洗了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O"], "family": "p_narrate"}
+{"text": "要是堵车就直接在楼下吃", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_yaoshi"}
+{"text": "务必把表格填到学校门口", "label": "task", "spans": [["CORE", 2, 6], ["PLACE", 7, 11]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "t_ba_deliver"}
+{"text": "等通知吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O"], "family": "d_vague"}
+{"text": "明天不用带教案了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "n_cancel"}
+{"text": "材料交给谁？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "q_wh"}
+{"text": "昨天我妈来了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O"], "family": "p_narrate"}
+{"text": "周五在社团活动室回复王主任哈", "label": "task", "spans": [["DATE", 0, 2], ["PLACE", 3, 8], ["CORE", 8, 13]], "tags": ["B-DATE", "I-DATE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_place_vo"}
+{"text": "请问报名截止了吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_ask"}
+{"text": "周五前下午三点之前记得修空调哦", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 7], ["CORE", 11, 14]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_time"}
+{"text": "你真好", "label": "chat", "spans": [], "tags": ["O", "O", "O"], "family": "c_thanks2"}
+{"text": "周六尽快回复王主任", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 4, 9]], "tags": ["B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_date_vo"}
+{"text": "周六把药买一下啊", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 7]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_ba"}
+{"text": "王老师说前天晚上6:40帮我把空调修了", "label": "task", "spans": [["DATE", 4, 6], ["TIME", 6, 12], ["CORE", 14, 19]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_speaker"}
+{"text": "明天电费还没交啦啊", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 8]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_pending"}
+{"text": "如果加班，就改天再买", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_ruguo"}
+{"text": "记得擦窗户哈", "label": "task", "spans": [["CORE", 2, 5]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_bare_vo"}
+{"text": "明天擦窗户哈", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 5]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_date_vo"}
+{"text": "活动顺延一周", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "i_adjust"}
+{"text": "本周一包好发我，好不好", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 5], ["CORE", 5, 7]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "B-CORE", "I-CORE", "O", "O", "O", "O"], "family": "t_ba_ready"}
+{"text": "看情况", "label": "discuss", "spans": [], "tags": ["O", "O", "O"], "family": "d_hedge"}
+{"text": "帮我买米", "label": "task", "spans": [["CORE", 2, 4]], "tags": ["O", "O", "B-CORE", "I-CORE"], "family": "t_bare_vo"}
+{"text": "教案已经交了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "p_done"}
+{"text": "先不买了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_soft2"}
+{"text": "3月5日能带个快递吗", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 5, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_soft_req"}
+{"text": "下周需要去做体检", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 5, 8]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "3月5号下午四点帮我到加油站写教案啊", "label": "task", "spans": [["DATE", 0, 4], ["TIME", 4, 8], ["PLACE", 11, 14], ["CORE", 14, 17]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_place_vo"}
+{"text": "今天包好发我", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 4], ["CORE", 4, 6]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "可以", "label": "chat", "spans": [], "tags": ["O", "O"], "family": "c_agree"}
+{"text": "应该吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O"], "family": "d_hedge"}
+{"text": "报名表在群里", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "i_desc"}
+{"text": "麻烦把名单发到教务处哈", "label": "task", "spans": [["CORE", 2, 6], ["PLACE", 7, 10]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "O"], "family": "t_ba_deliver"}
+{"text": "今天有点冷", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "i_weather"}
+{"text": "米没有买了哈", "label": "task", "spans": [["CORE", 0, 5]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_pending"}
+{"text": "下午1:30把雨伞带上", "label": "task", "spans": [["TIME", 0, 6], ["CORE", 6, 11]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "前天早就买奶粉过了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O"], "family": "p_complete"}
+{"text": "王老师说12月20号先把药买一下呀", "label": "task", "spans": [["DATE", 4, 10], ["CORE", 11, 16]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_speaker"}
+{"text": "同事说，周六写总结", "label": "task", "spans": [["DATE", 4, 6], ["CORE", 6, 9]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_speaker"}
+{"text": "请同学们带好文具", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_boiler2"}
+{"text": "几点放学？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "q_wh"}
+{"text": "这个多少钱？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "q_wh"}
+{"text": "停车位已经满了", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "i_status"}
+{"text": "那个不着急", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "n_soft2"}
+{"text": "明天下午五点带雨伞吧", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 6], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_date_vo"}
+{"text": "周二晚上八点半记得带雨伞", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 7], ["CORE", 9, 12]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_date_vo"}
+{"text": "帮我接下孩子哦", "label": "task", "spans": [["CORE", 2, 6]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_soft_req"}
+{"text": "明天有空的话就不去了", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_dehua"}
+{"text": "下午三点半把快递取一下", "label": "task", "spans": [["TIME", 0, 5], ["CORE", 5, 11]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "下下周一给娃加油", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 6, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE"], "family": "t_gei"}
+{"text": "刚刚刚刚发名单了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_just"}
+{"text": "今天上午把药买了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_ba_past"}
+{"text": "刚交物业费了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "p_just"}
+{"text": "12月20日前带外套啊", "label": "task", "spans": [["DATE", 0, 7], ["CORE", 7, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_prefix"}
+{"text": "万一忘带了就晚点出发", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_wan"}
+{"text": "帮我去区政务服务中心送停车费", "label": "task", "spans": [["PLACE", 3, 10], ["CORE", 11, 14]], "tags": ["O", "O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "下周三先把表格填一下", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 4, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "年底早就约牙医完了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O"], "family": "p_complete"}
+{"text": "请问周五开会吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_ask"}
+{"text": "厉害了", "label": "chat", "spans": [], "tags": ["O", "O", "O"], "family": "c_small"}
+{"text": "会议改到下午三点", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_cancel"}
+{"text": "好的没问题", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "c_agree"}
+{"text": "要是来不及就请个假", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_yaoshi"}
+{"text": "下周需要去做年检", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 5, 8]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "可能吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O"], "family": "d_hedge"}
+{"text": "后天下午1:30到加油站整理名单啊", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 8], ["PLACE", 9, 12], ["CORE", 12, 16]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "B-PLACE", "I-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_place_vo"}
+{"text": "12月20日前下午五点之前带水彩笔", "label": "task", "spans": [["DATE", 0, 7], ["TIME", 7, 11], ["CORE", 13, 17]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_due_time"}
+{"text": "明天下班前10:30记得复印证件", "label": "task", "spans": [["DATE", 0, 5], ["TIME", 5, 10], ["CORE", 12, 16]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_due_time"}
+{"text": "3月5日的培训早办完了", "label": "past", "spans": [["DATE", 0, 4]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O"], "family": "p_event_past"}
+{"text": "前天打疫苗呀", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 5]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_event"}
+{"text": "万一来不及就改天", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_wan"}
+{"text": "12月20日下午四点该去药店写总结", "label": "task", "spans": [["DATE", 0, 6], ["TIME", 6, 10], ["PLACE", 12, 14], ["CORE", 14, 17]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "我妈说车险快到期了", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_speaker"}
+{"text": "会不会看医生呢？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_whether"}
+{"text": "要是下雨就直接在楼下吃", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_yaoshi"}
+{"text": "好的", "label": "chat", "spans": [], "tags": ["O", "O"], "family": "c_ack"}
+{"text": "请问几点开始？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "q_ask"}
+{"text": "3月5日到超市买礼物", "label": "task", "spans": [["DATE", 0, 4], ["PLACE", 5, 7], ["CORE", 7, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "B-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "周六下午1:30到超市买米", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 8], ["PLACE", 9, 11], ["CORE", 11, 13]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "B-PLACE", "I-PLACE", "B-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "会议改线上不用去了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "n_cancel"}
+{"text": "万一他不在就下次再拿", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_wan"}
+{"text": "前天该看医生", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 3, 6]], "tags": ["B-DATE", "I-DATE", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_date_vo"}
+{"text": "同事说下周一把房间整理一下", "label": "task", "spans": [["DATE", 3, 6], ["CORE", 6, 13]], "tags": ["O", "O", "O", "B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_speaker"}
+{"text": "前天运动会", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 5]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_event"}
+{"text": "昨天把空调修了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "p_ba_past"}
+{"text": "大后天晚上6:40去区政务服务中心整理房间", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 9], ["PLACE", 10, 17], ["CORE", 17, 21]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "可以改期吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "q_can"}
+{"text": "联系物业", "label": "task", "spans": [["CORE", 0, 4]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_bare_vo"}
+{"text": "下下周一把表格填一下", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 4, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "我问下他再说", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "d_soft2"}
+{"text": "周六活动改期", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "i_cancel"}
+{"text": "周二晚上八点半升旗仪式", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 7], ["CORE", 7, 11]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_event"}
+{"text": "会议改线上不用去了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "n_cancel"}
+{"text": "这事不着急", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "d_soft"}
+{"text": "上周五下午三点顺便喂猫", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 7], ["CORE", 9, 11]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE"], "family": "t_date_vo"}
+{"text": "月底前要去做大扫除哦", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_weilai"}
+{"text": "明天的教研暂停一次", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_cancel"}
+{"text": "请问这个要交吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_ask"}
+{"text": "能不能交下物业费", "label": "task", "spans": [["CORE", 3, 8]], "tags": ["O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_soft_req"}
+{"text": "张主任说周六记得把衣服收了", "label": "task", "spans": [["DATE", 4, 6], ["CORE", 8, 13]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_speaker"}
+{"text": "请遵照执行", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "i_boiler"}
+{"text": "不用麻烦你了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "n_no"}
+{"text": "大后天的家长开放日早弄完了", "label": "past", "spans": [["DATE", 0, 3]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_event_past"}
+{"text": "要不要提醒他一下？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_self"}
+{"text": "太感谢了", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O"], "family": "c_thanks2"}
+{"text": "要是下雨就不去了", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_yaoshi"}
+{"text": "年底前打算去做年检", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "下周三早就交物业费了", "label": "past", "spans": [["DATE", 0, 3]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O"], "family": "p_complete"}
+{"text": "顺便整理房间啊", "label": "task", "spans": [["CORE", 2, 6]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_bare_vo"}
+{"text": "等我问问", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O"], "family": "d_soft2"}
+{"text": "下周三尽快把雨伞带上", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "下周再约", "label": "discuss", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O"], "family": "d_date"}
+{"text": "昨天把发票带上", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 7]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "下周五早上8:30给老婆买猫粮，谢谢", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 9], ["CORE", 12, 15]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O", "O", "O"], "family": "t_gei"}
+{"text": "去社团活动室送孩子哈", "label": "task", "spans": [["PLACE", 1, 6], ["CORE", 7, 9]], "tags": ["O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE", "O"], "family": "t_quplace"}
+{"text": "周五前能交上吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_can"}
+{"text": "月底顺便给车买奶粉呀", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_gei"}
+{"text": "老婆说他今天不在", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_speaker"}
+{"text": "记得去富春北校区人文楼拿个件，谢谢", "label": "task", "spans": [["PLACE", 3, 11], ["CORE", 12, 14]], "tags": ["O", "O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE", "O", "O", "O"], "family": "t_quplace"}
+{"text": "可以帮我取个快递", "label": "task", "spans": [["CORE", 4, 8]], "tags": ["O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_soft_req"}
+{"text": "明天前下午三点前记得买药", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 7], ["CORE", 10, 12]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "B-CORE", "I-CORE"], "family": "t_due_time"}
+{"text": "要是堵车就请个假", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_yaoshi"}
+{"text": "去菜市场接名片", "label": "task", "spans": [["PLACE", 1, 4], ["CORE", 5, 7]], "tags": ["O", "B-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "奶粉早就买了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "p_done"}
+{"text": "蛋糕都订过了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "p_done"}
+{"text": "先放一放吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "d_soft"}
+{"text": "下周三去实验中学交停车费", "label": "task", "spans": [["DATE", 0, 3], ["PLACE", 4, 8], ["CORE", 9, 12]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "12月20日前下午三点半之前带水杯", "label": "task", "spans": [["DATE", 0, 7], ["TIME", 7, 12], ["CORE", 14, 17]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_due_time"}
+{"text": "帮我整理房间", "label": "task", "spans": [["CORE", 2, 6]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_bare_vo"}
+{"text": "什么时候交材料？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_wh"}
+{"text": "可不可以订个蛋糕吗", "label": "task", "spans": [["CORE", 4, 8]], "tags": ["O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_soft_req"}
+{"text": "月底车该保养啦", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 7]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_pending"}
+{"text": "天气好的话就改天再买", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_dehua"}
+{"text": "给妈妈买礼物呀", "label": "task", "spans": [["CORE", 3, 6]], "tags": ["O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_gei"}
+{"text": "先不买了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_soft2"}
+{"text": "大后天去第一人民医院送个件", "label": "task", "spans": [["DATE", 0, 3], ["PLACE", 4, 10], ["CORE", 11, 13]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "这家店服务不错", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "c_eval2"}
+{"text": "昨天东西收到了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O"], "family": "p_narrate"}
+{"text": "哈哈", "label": "chat", "spans": [], "tags": ["O", "O"], "family": "c_small"}
+{"text": "前天早上8:30考试", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 8], ["CORE", 8, 10]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE"], "family": "t_event"}
+{"text": "说不准", "label": "discuss", "spans": [], "tags": ["O", "O", "O"], "family": "d_hedge"}
+{"text": "不需要接孩子呀", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "n_bu"}
+{"text": "今天食堂的红烧肉真好吃！", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "c_eval"}
+{"text": "老公说，周三需要把教案交一下，谢谢", "label": "task", "spans": [["DATE", 4, 6], ["CORE", 8, 14]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "O", "O"], "family": "t_speaker"}
+{"text": "得去学校门口买名片，好不好", "label": "task", "spans": [["PLACE", 2, 6], ["CORE", 7, 9]], "tags": ["O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE", "O", "O", "O", "O"], "family": "t_quplace"}
+{"text": "年底前要去做年检", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "3月5日要不要洗水杯？", "label": "question", "spans": [["DATE", 0, 4]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O"], "family": "q_whether"}
+{"text": "要不要提醒他一下？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_self"}
+{"text": "明天中午前记得交作业呀", "label": "task", "spans": [["DATE", 0, 5], ["CORE", 7, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_prefix"}
+{"text": "这花真漂亮", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "c_eval"}
+{"text": "周三前务必把报销单交到物业，谢谢", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 10], ["PLACE", 11, 13]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "O", "O", "O"], "family": "t_ba_deliver"}
+{"text": "月底的讲座早办完了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O"], "family": "p_event_past"}
+{"text": "学校通知明天停课", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_notice"}
+{"text": "赞", "label": "chat", "spans": [], "tags": ["O"], "family": "c_ack"}
+{"text": "这周二的培训已经开过了", "label": "past", "spans": [["DATE", 0, 3]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_event_past"}
+{"text": "公司", "label": "info", "spans": [["PLACE", 0, 2]], "tags": ["B-PLACE", "I-PLACE"], "family": "i_placeonly"}
+{"text": "明天要不要带伞？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_self"}
+{"text": "12月20日包好发我", "label": "task", "spans": [["DATE", 0, 6], ["CORE", 6, 8], ["CORE", 8, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "名单买了吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "q_done"}
+{"text": "真的假的", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O"], "family": "c_small"}
+{"text": "气温要下降了", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "i_weather"}
+{"text": "记得去齐齐哈尔路第一小学接停车费哈", "label": "task", "spans": [["PLACE", 3, 12], ["CORE", 13, 16]], "tags": ["O", "O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_quplace"}
+{"text": "先不用接孩子了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "n_bu"}
+{"text": "别去了了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_bie"}
+{"text": "请家长提前十分钟到校", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_boiler2"}
+{"text": "08:00麻烦给娃交水费", "label": "task", "spans": [["TIME", 0, 5], ["CORE", 9, 12]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_gei"}
+{"text": "车收到了吗", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "q_done"}
+{"text": "明天不用带教案了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "n_cancel"}
+{"text": "可以帮我订个蛋糕呀", "label": "task", "spans": [["CORE", 4, 8]], "tags": ["O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_soft_req"}
+{"text": "记得取药，谢谢", "label": "task", "spans": [["CORE", 2, 4]], "tags": ["O", "O", "B-CORE", "I-CORE", "O", "O", "O"], "family": "t_bare_vo"}
+{"text": "刚才把教案交了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "p_ba_past"}
+{"text": "万一忘带了就晚点出发", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_wan"}
+{"text": "时间：11月25日 09:00", "label": "info", "spans": [["DATE", 3, 9], ["TIME", 10, 15]], "tags": ["O", "O", "O", "B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME"], "family": "i_fields"}
+{"text": "周末要去做复盘", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 4, 7]], "tags": ["B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "先看看吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O"], "family": "d_vague"}
+{"text": "昨天我们把车洗了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O"], "family": "p_narrate"}
+{"text": "下周一前换门锁", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 4, 7]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_due_prefix"}
+{"text": "【数学教研活动安排】", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_headers"}
+{"text": "如果孩子发烧，就再等等", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_ruguo"}
+{"text": "万一忘带了就改天", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_wan"}
+{"text": "早上8:50给老公加油", "label": "task", "spans": [["TIME", 0, 6], ["CORE", 9, 11]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "B-CORE", "I-CORE"], "family": "t_gei"}
+{"text": "下周三有没有还绘本吗？", "label": "question", "spans": [["DATE", 0, 3]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_whether"}
+{"text": "社团活动室", "label": "info", "spans": [["PLACE", 0, 5]], "tags": ["B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "i_placeonly"}
+{"text": "周末打算去做牙齿检查", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 5, 10]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "快递打印了吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "q_done"}
+{"text": "会议在哪开？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "q_wh"}
+{"text": "要是加班就在家吃", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_yaoshi"}
+{"text": "昨天08:00讲座", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 7], ["CORE", 7, 9]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE"], "family": "t_event"}
+{"text": "请问几点开始？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "q_ask"}
+{"text": "周日给车买猫粮呀", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 4, 7]], "tags": ["B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_gei"}
+{"text": "@所有人 提醒一下：明天下午的数学教研改到下周", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_at"}
+{"text": "看时间吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O"], "family": "d_vague"}
+{"text": "等有空再说", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "d_soft"}
+{"text": "周末看情况", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "d_date"}
+{"text": "不用开班会呀", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "n_bu"}
+{"text": "这个不用交了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "n_cancel"}
+{"text": "地点：齐齐哈尔路第一小学", "label": "info", "spans": [["PLACE", 3, 12]], "tags": ["O", "O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "i_fields"}
+{"text": "请各班班主任准时参加", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_boiler2"}
+{"text": "下周五准备好发我", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 6], ["CORE", 6, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "活动顺延一周", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "i_adjust"}
+{"text": "明天要不要带伞？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_self"}
+{"text": "体检该做了", "label": "task", "spans": [["CORE", 0, 5]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_pending"}
+{"text": "我问下他再说", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "d_soft2"}
+{"text": "万一堵车就打车", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "h_wan"}
+{"text": "别订外卖了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "n_bie"}
+{"text": "这周末玩得真开心！", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "c_eval"}
+{"text": "明天要不要带伞？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_self"}
+{"text": "车都洗过了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "p_done"}
+{"text": "请问需要带什么？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_ask"}
+{"text": "物业通知要停水", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "i_notice"}
+{"text": "下个月要去做大扫除", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "周五前请打印试卷吧", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 4, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_prefix"}
+{"text": "物业费得交啦", "label": "task", "spans": [["CORE", 0, 6]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_pending"}
+{"text": "12月20日早就交材料了", "label": "past", "spans": [["DATE", 0, 6]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O"], "family": "p_complete"}
+{"text": "OK", "label": "chat", "spans": [], "tags": ["O", "O"], "family": "c_agree"}
+{"text": "月底前08:00之前请写总结，好不好", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 8], ["CORE", 11, 14]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O", "O", "O", "O"], "family": "t_due_time"}
+{"text": "得去教务处送奶粉", "label": "task", "spans": [["PLACE", 2, 5], ["CORE", 6, 8]], "tags": ["O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "昨天抓紧收拾冬衣哈", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 4, 8]], "tags": ["B-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_date_vo"}
+{"text": "再看看吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O"], "family": "d_hedge"}
+{"text": "把名单发一下", "label": "task", "spans": [["CORE", 0, 6]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "晚上6:40给妈妈带药", "label": "task", "spans": [["TIME", 0, 6], ["CORE", 9, 11]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "B-CORE", "I-CORE"], "family": "t_gei"}
+{"text": "别等我了了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "n_bie"}
+{"text": "孩子进步挺大", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "c_eval2"}
+{"text": "13:30把水费交了", "label": "task", "spans": [["TIME", 0, 5], ["CORE", 5, 10]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "以后再说吧", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "d_soft"}
+{"text": "下个月初一定要订酒店吧", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 7, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_date_vo"}
+{"text": "12月20日晚上七点喂猫", "label": "task", "spans": [["DATE", 0, 6], ["TIME", 6, 10], ["CORE", 10, 12]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE"], "family": "t_date_vo"}
+{"text": "下周再约", "label": "discuss", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O"], "family": "d_date"}
+{"text": "晚安，辛苦啦", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "c_ack"}
+{"text": "节日快乐", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O"], "family": "c_greet"}
+{"text": "月底晚上6:40亲子活动", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 8], ["CORE", 8, 12]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_event"}
+{"text": "今天下班前上午九点买水果", "label": "task", "spans": [["DATE", 0, 5], ["TIME", 5, 9], ["CORE", 9, 12]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE"], "family": "t_due_time"}
+{"text": "OK", "label": "chat", "spans": [], "tags": ["O", "O"], "family": "c_agree"}
+{"text": "快递该取了", "label": "task", "spans": [["CORE", 0, 5]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_pending"}
+{"text": "先不买了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_soft2"}
+{"text": "明天的钢琴课都开过了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_event_past"}
+{"text": "昨天去学校门口洗车哦", "label": "task", "spans": [["DATE", 0, 2], ["PLACE", 3, 7], ["CORE", 7, 9]], "tags": ["B-DATE", "I-DATE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "B-CORE", "I-CORE", "O"], "family": "t_place_vo"}
+{"text": "准时参加", "label": "info", "spans": [], "tags": ["O", "O", "O", "O"], "family": "i_boiler"}
+{"text": "地点：齐齐哈尔路第一小学", "label": "info", "spans": [["PLACE", 3, 12]], "tags": ["O", "O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "i_fields"}
+{"text": "猫粮快用完了啊", "label": "task", "spans": [["CORE", 0, 6]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_pending"}
+{"text": "如果明天有空，就打车去", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_ruguo"}
+{"text": "周五前下午1:30前拿体检报告哦", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 9], ["CORE", 10, 15]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_time"}
+{"text": "哈哈", "label": "chat", "spans": [], "tags": ["O", "O"], "family": "c_small"}
+{"text": "别等我了了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "n_bie"}
+{"text": "上周孩子去上学了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O"], "family": "p_narrate"}
+{"text": "可以帮我打印份材料", "label": "task", "spans": [["CORE", 4, 9]], "tags": ["O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_soft_req"}
+{"text": "麻烦买水果", "label": "task", "spans": [["CORE", 2, 5]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_bare_vo"}
+{"text": "12月20日前整理名单，谢谢", "label": "task", "spans": [["DATE", 0, 7], ["CORE", 7, 11]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "O", "O"], "family": "t_due_prefix"}
+{"text": "家长群里说月底下午三点半取药哦", "label": "task", "spans": [["DATE", 5, 7], ["TIME", 7, 12], ["CORE", 12, 14]], "tags": ["O", "O", "O", "O", "O", "B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "O"], "family": "t_speaker"}
+{"text": "刚才刚刚买奶粉了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_just"}
+{"text": "明天中午前看牙医", "label": "task", "spans": [["DATE", 0, 5], ["CORE", 5, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_due_prefix"}
+{"text": "不用写教案", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "n_bu"}
+{"text": "周三借图书", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 5]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_date_vo"}
+{"text": "猫粮该买啦", "label": "task", "spans": [["CORE", 0, 5]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_pending"}
+{"text": "昨天包好发我哈", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 4], ["CORE", 4, 6]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "B-CORE", "I-CORE", "O"], "family": "t_ba_ready"}
+{"text": "孩子发烧了", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "i_status"}
+{"text": "刚刚刚刚还书了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "p_just"}
+{"text": "周五前能交上吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "q_can"}
+{"text": "明天中午前别忘了把报销单交到社区医院", "label": "task", "spans": [["DATE", 0, 5], ["CORE", 8, 13], ["PLACE", 14, 18]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE"], "family": "t_ba_deliver"}
+{"text": "来不及的话就直接在楼下吃", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_dehua"}
+{"text": "周三的聚会听说人很多", "label": "info", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_bg"}
+{"text": "给孩子取快递", "label": "task", "spans": [["CORE", 3, 6]], "tags": ["O", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_gei"}
+{"text": "明天把水杯洗一下哈", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 8]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_ba"}
+{"text": "不用特意跑一趟", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "n_no"}
+{"text": "12月20日的舞蹈课已经开过了", "label": "past", "spans": [["DATE", 0, 6]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_event_past"}
+{"text": "班主任说昨天早上8:50提交总结", "label": "task", "spans": [["DATE", 4, 6], ["TIME", 6, 12], ["CORE", 12, 16]], "tags": ["O", "O", "O", "O", "B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_speaker"}
+{"text": "周报早就写过了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "p_done"}
+{"text": "去二师附小送停车费", "label": "task", "spans": [["PLACE", 1, 5], ["CORE", 6, 9]], "tags": ["O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "刚刚买奶粉了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "p_just"}
+{"text": "今天上午十点家长会", "label": "task", "spans": [["DATE", 0, 2], ["TIME", 2, 6], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE"], "family": "t_event"}
+{"text": "活动顺延一周", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "i_adjust"}
+{"text": "上午刚还书了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "p_just"}
+{"text": "别去了了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_bie"}
+{"text": "【数学教研活动安排】", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_headers"}
+{"text": "周三的亲子活动已经结束了", "label": "past", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_event_past"}
+{"text": "明天前麻烦换门锁哦", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_due_prefix"}
+{"text": "下周整理好发我", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 5], ["CORE", 5, 7]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "厉害了", "label": "chat", "spans": [], "tags": ["O", "O", "O"], "family": "c_small"}
+{"text": "没关系的", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_no"}
+{"text": "今天天气真好啊", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "c_eval"}
+{"text": "这周五准备好发我", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 3, 6], ["CORE", 6, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "快递得取了啊", "label": "task", "spans": [["CORE", 0, 5]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_pending"}
+{"text": "明天不用带教案了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "n_cancel"}
+{"text": "下周需要去做复盘", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 5, 8]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_weilai"}
+{"text": "下个月初面试", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 4, 6]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE"], "family": "t_event"}
+{"text": "不用麻烦你了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "n_no"}
+{"text": "3月5号车快没了", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 4, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_pending"}
+{"text": "下周一前把名单发到学校门口哈", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 4, 8], ["PLACE", 9, 13]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O"], "family": "t_ba_deliver"}
+{"text": "下周一去超市订酒店", "label": "task", "spans": [["DATE", 0, 3], ["PLACE", 4, 6], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "B-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "孩子进步挺大", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "c_eval2"}
+{"text": "周末的会议还在等通知", "label": "info", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_bg"}
+{"text": "下下周一给老婆订蛋糕", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 7, 10]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_gei"}
+{"text": "下个月初需要在超市提交总结", "label": "task", "spans": [["DATE", 0, 4], ["PLACE", 7, 9], ["CORE", 9, 13]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "B-PLACE", "I-PLACE", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_place_vo"}
+{"text": "帮我交下物业费吧", "label": "task", "spans": [["CORE", 2, 7]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_soft_req"}
+{"text": "下午1:30务必把衣服收好", "label": "task", "spans": [["TIME", 0, 6], ["CORE", 8, 13]], "tags": ["B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_ba"}
+{"text": "下周五已发名单过了", "label": "past", "spans": [["DATE", 0, 3]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O"], "family": "p_complete"}
+{"text": "今天把表格填到学校门口哈", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 2, 6], ["PLACE", 7, 11]], "tags": ["B-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O"], "family": "t_ba_deliver"}
+{"text": "得去第一人民医院买奶粉", "label": "task", "spans": [["PLACE", 2, 8], ["CORE", 9, 11]], "tags": ["O", "O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "明天下班前上午10:15之前务必收拾冬衣，谢谢", "label": "task", "spans": [["DATE", 0, 5], ["TIME", 5, 12], ["CORE", 16, 20]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "O", "O"], "family": "t_due_time"}
+{"text": "周五前抓紧打印材料", "label": "task", "spans": [["DATE", 0, 3], ["CORE", 5, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_due_prefix"}
+{"text": "12月20号9:00帮我给老公交水费吧", "label": "task", "spans": [["DATE", 0, 6], ["TIME", 6, 10], ["CORE", 15, 18]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "O"], "family": "t_gei"}
+{"text": "别打印了啊", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "n_bie"}
+{"text": "还能报名吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "q_can"}
+{"text": "培训取消了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O"], "family": "n_cancel"}
+{"text": "3月5号都取快递过了", "label": "past", "spans": [["DATE", 0, 4]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O"], "family": "p_complete"}
+{"text": "帮我参加教研活动", "label": "task", "spans": [["CORE", 2, 8]], "tags": ["O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_bare_vo"}
+{"text": "麻烦你了", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O"], "family": "c_thanks2"}
+{"text": "月底前午饭前借图书，好不好", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 6], ["CORE", 6, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "B-CORE", "I-CORE", "I-CORE", "O", "O", "O", "O"], "family": "t_due_time"}
+{"text": "可不可以打印份材料", "label": "task", "spans": [["CORE", 4, 9]], "tags": ["O", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_soft_req"}
+{"text": "牙医弄好了吗？", "label": "question", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "q_done"}
+{"text": "下个月初准备好发我哦", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 4, 7], ["CORE", 7, 9]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "I-CORE", "B-CORE", "I-CORE", "O"], "family": "t_ba_ready"}
+{"text": "你们家装修得真好看", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "c_eval2"}
+{"text": "不用麻烦你了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "n_no"}
+{"text": "生日快乐", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O"], "family": "c_greet"}
+{"text": "下周三晚上七点麻烦拿体检报告", "label": "task", "spans": [["DATE", 0, 3], ["TIME", 3, 7], ["CORE", 9, 14]], "tags": ["B-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE"], "family": "t_date_vo"}
+{"text": "周末愉快", "label": "chat", "spans": [], "tags": ["O", "O", "O", "O"], "family": "c_greet"}
+{"text": "到时候看安排", "label": "discuss", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "d_soft2"}
+{"text": "@所有人 提醒一下：收到请回复", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_at"}
+{"text": "下下周一装好发我", "label": "task", "spans": [["DATE", 0, 4], ["CORE", 4, 6], ["CORE", 6, 8]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-CORE", "I-CORE", "B-CORE", "I-CORE"], "family": "t_ba_ready"}
+{"text": "已经把快递取了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O"], "family": "p_ba_past"}
+{"text": "如果来不及，就请个假", "label": "hypothesis", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "h_ruguo"}
+{"text": "群里通知明天穿校服", "label": "info", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O", "O"], "family": "i_notice"}
+{"text": "去二师附小接名片", "label": "task", "spans": [["PLACE", 1, 5], ["CORE", 6, 8]], "tags": ["O", "B-PLACE", "I-PLACE", "I-PLACE", "I-PLACE", "O", "B-CORE", "I-CORE"], "family": "t_quplace"}
+{"text": "刚才把房间整理了", "label": "past", "spans": [], "tags": ["O", "O", "O", "O", "O", "O", "O", "O"], "family": "p_ba_past"}
+{"text": "能带个快递吗", "label": "task", "spans": [["CORE", 1, 5]], "tags": ["O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_soft_req"}
+{"text": "下周一前10:30之前擦窗户", "label": "task", "spans": [["DATE", 0, 4], ["TIME", 4, 9], ["CORE", 11, 14]], "tags": ["B-DATE", "I-DATE", "I-DATE", "I-DATE", "B-TIME", "I-TIME", "I-TIME", "I-TIME", "I-TIME", "O", "O", "B-CORE", "I-CORE", "I-CORE"], "family": "t_due_time"}
+{"text": "下周需要去做牙齿检查呀", "label": "task", "spans": [["DATE", 0, 2], ["CORE", 5, 10]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O"], "family": "t_weilai"}
+{"text": "保险快用完了，谢谢", "label": "task", "spans": [["CORE", 0, 6]], "tags": ["B-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "I-CORE", "O", "O", "O"], "family": "t_pending"}
+{"text": "昨天不必喂猫", "label": "negation", "spans": [["DATE", 0, 2]], "tags": ["B-DATE", "I-DATE", "O", "O", "O", "O"], "family": "n_bu"}
+{"text": "先不买了", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O"], "family": "n_soft2"}
+{"text": "下周三牙医打印了吗", "label": "question", "spans": [["DATE", 0, 3]], "tags": ["B-DATE", "I-DATE", "I-DATE", "O", "O", "O", "O", "O", "O"], "family": "q_done"}
+{"text": "别订外卖了呀", "label": "negation", "spans": [], "tags": ["O", "O", "O", "O", "O", "O"], "family": "n_bie"}
