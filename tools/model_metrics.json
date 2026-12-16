@@ -1,38 +1,54 @@
 {
- "model": "argus-mini-0.1",
+ "model": "argus-mini-0.2",
+ "profile": "large",
+ "config": {
+  "version": "argus-mini-0.2",
+  "dim1": 48,
+  "ch1": 144,
+  "fc1": 176,
+  "dim2": 36,
+  "ch2": 144,
+  "drop": 0.3,
+  "ls": 0.03,
+  "wd": 0.0003,
+  "epochs1": 14,
+  "epochs2": 12
+ },
  "seed": 20261215,
- "time": "2026-12-15 23:01:48",
+ "time": "2026-12-16 22:48:10",
  "data": {
-  "synthetic_train": 7713,
-  "corpus_added": 609,
-  "val": 434,
-  "test": 434,
+  "synthetic_train": 9700,
+  "corpus_task": 428,
+  "corpus_neg": 399,
+  "corpus_added": 827,
+  "val": 559,
+  "test": 559,
   "corpus5_eval": 163
  },
  "m1": {
-  "synthetic_test_acc": 0.9977,
-  "synthetic_test_macro_f1": 0.9982,
+  "synthetic_test_acc": 0.9964,
+  "synthetic_test_macro_f1": 0.9961,
   "per_class_f1": {
-   "task": 0.9974,
-   "chat": 1.0,
+   "task": 0.9975,
+   "chat": 0.9863,
    "past": 0.9882,
    "question": 1.0,
    "discuss": 1.0,
    "hypothesis": 1.0,
    "negation": 1.0,
-   "info": 1.0
+   "info": 0.9969
   },
-  "corpus5_task_agreement": 0.6135,
+  "corpus5_task_agreement": 0.6687,
   "quantized": true
  },
  "m2": {
-  "synthetic_test_span_f1": 0.9425,
-  "span_precision": 0.9089,
-  "span_recall": 0.9787,
-  "token_acc": 0.9788,
+  "synthetic_test_span_f1": 0.946,
+  "span_precision": 0.9182,
+  "span_recall": 0.9755,
+  "token_acc": 0.9845,
   "quantized": true
  },
- "params": 111985,
- "quant_bytes": 111985,
+ "params": 391649,
+ "quant_bytes": 391649,
  "fixtures": 60
 }

@@ -19,7 +19,7 @@ var A=ctx.__api;
 var DEFAULT_BASE=new Date(2026,10,24);
 function dateOf(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||""); return m?new Date(+m[1],+m[2]-1,+m[3]):DEFAULT_BASE; }
 function mapReason(r){
-  if(!r) return "task";
+  if(!r) return "info";
   if(/否定|无需/.test(r)) return "negation";
   if(r==="过去") return "past";
   if(r==="疑问") return "question";
@@ -89,16 +89,20 @@ function toBIO(text, spans){
     clauses.forEach(function(cl){
       if(cl.length<2||cl.length>45) return;
       var key=n+"|"+cl; if(seen[key]) return; seen[key]=1;
-      var lab="info";
-      if(A.isTaskishLegacy(cl,base)) lab="task";
+      var lab="info", src="none";
+      if(A.isTaskishLegacy(cl,base)){ lab="task"; src="legacy"; }
       else{
         var oa=A.analyzeOpenClause(cl,base);
-        if(oa && oa.hit) lab="task";
+        if(oa && oa.hit){ lab="task"; src="open"; }
         else if(A.isSymptomClause(cl)) lab="info";
         else lab=mapReason(A.openExcludeReason(cl,base));
       }
+      /* 通知/接龙/制度/祝贺/身份碎片：即使开放规则误命中，也不作为模型的任务正例 */
+      if(lab==="task" && src==="open" && /(接龙|邮箱|@|报送至|扫码|回执|称号|祝贺|恭喜|鼓掌|根据.{0,8}(规定|常规|制度)|按照.{0,8}(规定|常规|安排)|后勤处|教导处|教务处|我是.{0,6}(老师|主任|小李)|转发.{0,8}(通知|安排|消息)|食堂|菜谱|午餐)/.test(cl)){
+        lab="info"; src="notice";
+      }
       var sp=pseudoSpans(cl,base,lab);
-      out.push({text:cl,label:lab,suite:n,id:c.id,base:c.base||null,spans:sp,tags:toBIO(cl,sp)});
+      out.push({text:cl,label:lab,src:src,suite:n,id:c.id,base:c.base||null,spans:sp,tags:toBIO(cl,sp)});
     });
   });
 });

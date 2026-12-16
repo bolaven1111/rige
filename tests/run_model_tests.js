@@ -1,4 +1,4 @@
-/* 日格 Argus 2.3 端侧小模型 + 模型补位测试（无依赖）
+/* 日格 Argus 2.4 端侧小模型 + 模型补位测试（无依赖）
  * 运行：node tests/run_model_tests.js
  * 覆盖：权重文件规格、JS 推理与训练端一致性、槽位输出、影子只记录不改结果、缺失权重降级、静态接入检查。
  */
@@ -31,16 +31,16 @@ var BASE=new Date(2026,11,14);
 /* 1. 权重文件规格与静态接入 */
 (function(){
   var raw=fs.readFileSync(path.join(ROOT,"argus-model.js"),"utf8");
-  ok(raw.length>20000 && raw.length<400*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB）",raw.length);
-  ok(MODEL.v==="argus-mini-0.1","模型版本 argus-mini-0.1",MODEL.v);
+  ok(raw.length>20000 && raw.length<800*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB）",raw.length);
+  ok(MODEL.v==="argus-mini-0.2","模型版本 argus-mini-0.2",MODEL.v);
   ok(MODEL.m1 && MODEL.m2 && MODEL.labels.length===8 && MODEL.tags.length===9,"模型结构完整");
-  ok(MODEL.params>100000 && MODEL.params<200000,"参数量约 11 万",MODEL.params);
+  ok(MODEL.params>=300000 && MODEL.params<=500000,"参数量在 30-50 万目标区间（"+MODEL.params+"）",MODEL.params);
   ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
   ok(/<script defer src="\.\/argus-model\.js"><\/script>/.test(html),"index.html 以 defer 引入权重文件");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v2-3-0")>=0,"Service Worker 预缓存权重并升版本");
-  var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"; });
-  ok(rules.length===3,"ARGUS_RULES 登记 R079/R080/R081");
+  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v2-4-0")>=0,"Service Worker 预缓存权重并升版本");
+  var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"||r.id==="R082"; });
+  ok(rules.length===4,"ARGUS_RULES 登记 R079-R082");
 })();
 
 /* 2. 缺失权重：自动降级，规则与影子记录都不受影响 */
@@ -57,7 +57,7 @@ var BASE=new Date(2026,11,14);
 var env=makeEnv(), A=env.__api;
 ok(A.ArgusModel.load(MODEL)===true,"权重加载成功");
 ok(A.ArgusModel.isReady(),"加载后 isReady=true");
-ok(A.ArgusModel.info().version==="argus-mini-0.1","info 返回版本");
+ok(A.ArgusModel.info().version==="argus-mini-0.2","info 返回版本");
 (function(){
   var fx=JSON.parse(fs.readFileSync(path.join(ROOT,"tools","model_fixtures.json"),"utf8"));
   var labelOk=0, probMax=0, tagOk=0, tagTot=0, tagExact=0;
@@ -106,9 +106,9 @@ ok(A.ArgusModel.info().version==="argus-mini-0.1","info 返回版本");
   var d=A.argusShadowData();
   ok(Array.isArray(d.records) && d.records.every(function(r){ return typeof r.text==="string" && typeof r.ruleTask==="boolean" && typeof r.modelLabel==="string" && typeof r.modelP==="number"; }),
      "分歧记录字段完整",JSON.stringify((d.records||[])[0]||null));
-  A.parseAllDetail("【送教下乡活动】，监考表已经发群里了",BASE,{});
+  A.parseAllDetail("去洗车",BASE,{});
   var raw=env.__store["rige_model_shadow_v1"];
-  ok(raw.indexOf("【送教下乡活动】")>=0 && A.argusShadowData().records.some(function(r){ return r.diffTask===true && r.text==="【送教下乡活动】"; }),
+  ok(raw.indexOf("去洗车")>=0 && A.argusShadowData().records.some(function(r){ return r.diffTask===true && r.text==="去洗车"; }),
      "影子记录保存分歧分句与任务判定差异");
   // 连续解析：记录条数有上限，统计累积
   for(var i=0;i<8;i++) A.parseAllDetail("要不要买点水果，我考虑一下，今天食堂的红烧肉真好吃",BASE,{});
@@ -135,6 +135,11 @@ ok(A.ArgusModel.info().version==="argus-mini-0.1","info 返回版本");
      "模型补位生成干净标题（去学滑雪→学滑雪）",JSON.stringify(ny.tasks[0]&&[ny.tasks[0].title,ny.tasks[0].date]));
   var noise=A.parseAllDetail("根据学校规定，教案每月检查一次",BASE,{});
   ok(noise.tasks.length===0 && noise.leftovers.length===1,"守门条件挡住制度类噪声");
+  var canteen=A.parseAllDetail("今天食堂加了红烧肉，味道不错，大家可以去试试",BASE,{});
+  ok(canteen.tasks.length===0,"守门条件挡住食堂通知类噪声");
+  var nyear=A.parseAllDetail("元旦去泡温泉",BASE,{});
+  ok(nyear.tasks.length===1 && nyear.tasks[0].title==="泡温泉" && nyear.tasks[0]._argus.tier==="mid",
+     "模型补位识别未见日期组合（元旦去泡温泉→泡温泉）",JSON.stringify(nyear.tasks.map(function(t){return [t.title,t._argus&&t._argus.tier];})));
   var junk=A.parseAllDetail("后勤处",BASE,{});
   ok(junk.tasks.length===0 && junk.leftovers.length===1,"守门条件挡住无动作碎片");
   A.argusAssistSet(false);
@@ -166,7 +171,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.1","info 返回版本");
 })();
 
 console.log("========================================");
-console.log("Argus 2.3 模型补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 2.4 模型补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
 else console.log("全部通过 ✓");
 process.exit(failed?1:0);

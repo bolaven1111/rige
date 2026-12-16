@@ -47,7 +47,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V2.3.0" in body and "2.3.0" in body, "设置页显示 V2.3.0 / 阿耳戈斯 2.3.0", body[:120])
+        check("V2.4.0" in body and "2.4.0" in body, "设置页显示 V2.4.0 / 阿耳戈斯 2.4.0", body[:120])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -173,7 +173,7 @@ def main():
 
         # 5.5) 小模型补位与影子：已加载、有观察、可复制摘要、可导出、可清空
         st_text = pg.locator("#app").inner_text()
-        check("已加载 argus-mini-0.1" in st_text and "模型补位" in st_text, "设置页显示小模型已加载与补位状态", st_text[-200:])
+        check("已加载 argus-mini-0.2" in st_text and "模型补位" in st_text, "设置页显示小模型已加载与补位状态", st_text[-200:])
         check("模型补位：已关闭" in st_text, "步骤3关闭的模型补位状态保持")
         pg.locator('[data-act="toggleAssist"]').first.click()
         pg.wait_for_timeout(150)

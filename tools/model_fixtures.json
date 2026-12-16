@@ -1,267 +1,17 @@
 [
  {
-  "text": "得去教务处送奶粉",
+  "text": "明天中午前帮我打印材料哈",
   "label": "task",
   "expLabel": "task",
   "probs": [
-   0.99952,
-   0.0,
-   2e-06,
-   4e-06,
-   3e-05,
-   2.7e-05,
-   1.5e-05,
-   0.000402
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "O",
-   "B-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "O",
-   "B-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "今天包好发我",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999852,
-   6e-06,
-   1e-06,
-   2e-06,
-   1.8e-05,
-   2.5e-05,
-   0.0,
-   9.6e-05
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "B-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "B-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "厉害了",
-  "label": "chat",
-  "expLabel": "chat",
-  "probs": [
-   3e-06,
-   0.996396,
-   0.001712,
-   2e-06,
-   0.0,
-   0.0,
-   6.2e-05,
-   0.001824
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "前天该看医生",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999547,
-   1e-05,
-   1e-05,
-   0.000103,
-   0.000133,
-   2.6e-05,
-   2.3e-05,
-   0.000148
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "帮我参加教研活动",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.985338,
-   5.2e-05,
-   0.001908,
-   1e-06,
-   5e-06,
-   1.6e-05,
-   0.000497,
-   0.012184
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "不用写教案",
-  "label": "negation",
-  "expLabel": "negation",
-  "probs": [
-   0.001145,
-   0.0,
-   0.0,
-   0.0,
-   2e-06,
-   0.0,
-   0.998849,
-   4e-06
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "昨天不必喂猫",
-  "label": "negation",
-  "expLabel": "negation",
-  "probs": [
-   0.00553,
-   0.000545,
-   1.4e-05,
-   0.000181,
-   0.004305,
-   0.000351,
-   0.986784,
-   0.002289
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "下周整理好发我",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999995,
-   1e-06,
-   1e-06,
-   0.0,
-   2e-06,
-   1e-06,
-   0.0,
-   1e-06
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "B-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "B-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "今天下班前上午九点买水果",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999998,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   2e-06
+   0.973972,
+   0.002552,
+   0.003972,
+   0.003442,
+   0.005576,
+   0.005327,
+   0.004299,
+   0.000859
   ],
   "expTags": [
    "B-DATE",
@@ -269,13 +19,13 @@
    "I-DATE",
    "I-DATE",
    "I-DATE",
-   "B-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
+   "O",
+   "O",
    "B-CORE",
    "I-CORE",
-   "I-CORE"
+   "I-CORE",
+   "I-CORE",
+   "O"
   ],
   "goldTags": [
    "B-DATE",
@@ -283,581 +33,31 @@
    "I-DATE",
    "I-DATE",
    "I-DATE",
-   "B-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "记得取药，谢谢",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999987,
-   0.0,
-   0.0,
-   0.0,
-   1.2e-05,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "expTags": [
    "O",
    "O",
    "B-CORE",
    "I-CORE",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "B-CORE",
    "I-CORE",
-   "O",
-   "O",
+   "I-CORE",
    "O"
   ]
  },
  {
-  "text": "东西放哪？",
-  "label": "question",
-  "expLabel": "question",
-  "probs": [
-   6e-06,
-   0.001799,
-   0.0,
-   0.997407,
-   1e-06,
-   0.0,
-   3e-06,
-   0.000784
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "这家店服务不错",
-  "label": "chat",
-  "expLabel": "chat",
-  "probs": [
-   1.1e-05,
-   0.996924,
-   1.3e-05,
-   0.000152,
-   1e-06,
-   2e-06,
-   0.000403,
-   0.002494
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "下周五已发名单过了",
+  "text": "会议已经结束了",
   "label": "past",
   "expLabel": "past",
   "probs": [
-   2.8e-05,
-   0.000775,
-   0.998571,
-   0.0,
-   0.0,
-   0.0,
-   8e-06,
-   0.000618
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "3月5日能带个快递吗",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999971,
-   0.0,
-   9e-06,
-   5e-06,
-   0.0,
-   0.0,
-   0.0,
-   1.5e-05
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O"
-  ]
- },
- {
-  "text": "月底晚上6:40亲子活动",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.998238,
-   0.0,
-   9e-06,
-   0.0,
-   0.0,
-   1e-06,
-   1e-06,
-   0.00175
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "B-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "B-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "今天下班前务必把报销单交到社区医院",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999997,
-   0.0,
-   1e-06,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   2e-06
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "I-PLACE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "I-PLACE"
-  ]
- },
- {
-  "text": "下下周一下午三点半打疫苗",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999569,
-   0.0,
-   7e-06,
-   1.2e-05,
-   3.7e-05,
-   0.000133,
-   3.5e-05,
-   0.000208
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "B-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "B-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "I-TIME",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "不需要买菜",
-  "label": "negation",
-  "expLabel": "negation",
-  "probs": [
-   0.005747,
-   0.0,
-   0.0,
-   4.1e-05,
-   9.1e-05,
-   0.0,
-   0.99412,
-   0.0
+   0.000698,
+   0.002456,
+   0.980665,
+   0.004532,
+   0.003177,
+   0.003639,
+   0.003552,
+   0.00128
   ],
   "expTags": [
    "O",
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "下下周一把表格填一下",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   1.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "哈哈",
-  "label": "chat",
-  "expLabel": "chat",
-  "probs": [
-   0.000517,
-   0.999164,
-   0.000236,
-   7e-06,
-   4e-06,
-   1e-06,
-   2.9e-05,
-   4.1e-05
-  ],
-  "expTags": [
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "先不买了",
-  "label": "negation",
-  "expLabel": "negation",
-  "probs": [
-   0.000143,
-   1e-06,
-   0.0,
-   2e-06,
-   7.2e-05,
-   5e-06,
-   0.999776,
-   0.0
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "会议改线上不用去了",
-  "label": "negation",
-  "expLabel": "negation",
-  "probs": [
-   2.4e-05,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.999975,
-   2e-06
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "下周一前换门锁",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999642,
-   0.0,
-   2.4e-05,
-   0.0,
-   6e-06,
-   1e-06,
-   2e-06,
-   0.000325
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "还绘本",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999505,
-   1e-06,
-   9e-06,
-   5.8e-05,
-   0.000107,
-   1.5e-05,
-   0.000186,
-   0.000119
-  ],
-  "expTags": [
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "看时间吧",
-  "label": "discuss",
-  "expLabel": "discuss",
-  "probs": [
-   0.005367,
-   0.000186,
-   0.0,
-   5e-06,
-   0.993301,
-   3.4e-05,
-   3.3e-05,
-   0.001074
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "刚才把雨伞带了",
-  "label": "past",
-  "expLabel": "past",
-  "probs": [
-   0.006436,
-   2e-06,
-   0.99355,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   1.2e-05
-  ],
-  "expTags": [
-   "B-DATE",
    "O",
    "O",
    "O",
@@ -876,197 +76,20 @@
   ]
  },
  {
-  "text": "别去了了",
-  "label": "negation",
-  "expLabel": "negation",
-  "probs": [
-   5.4e-05,
-   0.000293,
-   0.000773,
-   3e-06,
-   0.0,
-   1e-06,
-   0.998732,
-   0.000145
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "周五在社团活动室回复王主任哈",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.998697,
-   2e-06,
-   3e-06,
-   2e-06,
-   2e-06,
-   1e-06,
-   5e-06,
-   0.001288
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "B-CORE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O"
-  ]
- },
- {
-  "text": "年底前打算去做年检",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999981,
-   0.0,
-   1e-06,
-   0.0,
-   2e-06,
-   1e-06,
-   3e-06,
-   1.3e-05
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "这个多少钱？",
-  "label": "question",
-  "expLabel": "question",
-  "probs": [
-   1e-06,
-   0.003213,
-   0.0,
-   0.996737,
-   4e-06,
-   0.0,
-   1e-06,
-   4.4e-05
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "这周二买礼物啊",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999979,
-   2e-06,
-   1e-06,
-   4e-06,
-   8e-06,
-   1e-06,
-   6e-06,
-   0.0
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O"
-  ]
- },
- {
-  "text": "周末的会议还在等通知",
+  "text": "今日午餐新增红烧肉、清炒时蔬和紫菜蛋汤",
   "label": "info",
   "expLabel": "info",
   "probs": [
-   0.000145,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   3e-06,
-   0.0,
-   0.999851
+   0.001706,
+   0.004547,
+   0.002885,
+   0.003441,
+   0.003341,
+   0.003838,
+   0.003081,
+   0.977161
   ],
   "expTags": [
-   "B-DATE",
-   "I-DATE",
    "O",
    "O",
    "O",
@@ -1074,36 +97,10 @@
    "O",
    "O",
    "O",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
    "O",
    "O",
    "O",
    "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "请问这个要交吗？",
-  "label": "question",
-  "expLabel": "question",
-  "probs": [
-   0.0,
-   0.0,
-   0.0,
-   1.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0
-  ],
-  "expTags": [
    "O",
    "O",
    "O",
@@ -1121,33 +118,11 @@
    "O",
    "O",
    "O",
-   "O"
-  ]
- },
- {
-  "text": "刚才把绘本还了",
-  "label": "past",
-  "expLabel": "past",
-  "probs": [
-   0.006475,
-   0.0,
-   0.993518,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   7e-06
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
    "O",
    "O",
    "O",
@@ -1158,375 +133,18 @@
   ]
  },
  {
-  "text": "下周一去超市订酒店",
+  "text": "下午1:30去买猫粮",
   "label": "task",
   "expLabel": "task",
   "probs": [
-   0.999353,
-   1e-06,
-   9e-06,
-   1e-06,
-   7.8e-05,
-   2.7e-05,
-   3.5e-05,
-   0.000494
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "麻烦你了",
-  "label": "chat",
-  "expLabel": "chat",
-  "probs": [
-   4.8e-05,
-   0.998275,
-   0.001416,
-   0.0,
-   0.0,
-   0.0,
-   0.000235,
-   2.6e-05
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "下周六的露营已经定好了",
-  "label": "info",
-  "expLabel": "info",
-  "probs": [
-   4.2e-05,
-   1.8e-05,
-   0.001649,
-   0.0,
-   0.0,
-   0.0,
-   1e-06,
-   0.99829
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "请你带个快递",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999818,
-   4e-06,
-   8e-06,
-   3e-06,
-   0.0,
-   1e-06,
-   0.0,
-   0.000166
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "OK",
-  "label": "chat",
-  "expLabel": "chat",
-  "probs": [
-   0.000557,
-   0.994904,
-   0.000735,
-   0.000378,
-   0.000314,
-   4.6e-05,
-   0.000641,
-   0.002424
-  ],
-  "expTags": [
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "先放一放吧",
-  "label": "discuss",
-  "expLabel": "discuss",
-  "probs": [
-   0.002215,
-   2.6e-05,
-   0.0,
-   4e-06,
-   0.997732,
-   1.6e-05,
-   6e-06,
-   1e-06
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "回头再约",
-  "label": "discuss",
-  "expLabel": "discuss",
-  "probs": [
-   0.001456,
-   9e-06,
-   0.0,
-   5.7e-05,
-   0.99837,
-   4.3e-05,
-   4.4e-05,
-   2e-05
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "本周一早就取快递过了",
-  "label": "past",
-  "expLabel": "past",
-  "probs": [
-   0.000107,
-   6.9e-05,
-   0.999795,
-   0.0,
-   0.0,
-   1.1e-05,
-   1e-06,
-   1.7e-05
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "以上是本周安排",
-  "label": "info",
-  "expLabel": "info",
-  "probs": [
-   0.002948,
-   0.000357,
-   7e-06,
-   8.7e-05,
-   0.0,
-   2e-06,
-   1e-05,
-   0.996589
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "上周我们把车洗了",
-  "label": "past",
-  "expLabel": "past",
-  "probs": [
-   0.007053,
-   0.0,
-   0.992886,
-   0.0,
-   0.0,
-   0.0,
-   2e-06,
-   5.8e-05
-  ],
-  "expTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "B-DATE",
-   "I-DATE",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "明天不用带教案了",
-  "label": "negation",
-  "expLabel": "negation",
-  "probs": [
-   1.3e-05,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.999986,
-   1e-06
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "下午1:30务必把衣服收好",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999997,
-   0.0,
-   1e-06,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   2e-06
+   0.958475,
+   0.005195,
+   0.005303,
+   0.009767,
+   0.006857,
+   0.007465,
+   0.006178,
+   0.000759
   ],
   "expTags": [
    "B-TIME",
@@ -1536,10 +154,7 @@
    "I-TIME",
    "I-TIME",
    "O",
-   "O",
    "B-CORE",
-   "I-CORE",
-   "I-CORE",
    "I-CORE",
    "I-CORE"
   ],
@@ -1551,120 +166,28 @@
    "I-TIME",
    "I-TIME",
    "O",
-   "O",
    "B-CORE",
-   "I-CORE",
-   "I-CORE",
    "I-CORE",
    "I-CORE"
   ]
  },
  {
-  "text": "需要准备发言稿",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.99089,
-   1.5e-05,
-   1e-06,
-   0.000358,
-   0.003621,
-   8.7e-05,
-   0.000604,
-   0.004424
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "听你的",
-  "label": "chat",
-  "expLabel": "chat",
-  "probs": [
-   6.9e-05,
-   0.998403,
-   0.000143,
-   3.7e-05,
-   0.0,
-   0.0,
-   2.8e-05,
-   0.001321
-  ],
-  "expTags": [
-   "O",
-   "B-CORE",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "帮我接下孩子哦",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.998111,
-   0.0,
-   2.8e-05,
-   8.7e-05,
-   0.000124,
-   0.000299,
-   2.6e-05,
-   0.001325
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O"
-  ]
- },
- {
-  "text": "请问周五开会吗？",
+  "text": "该不该参加教研活动呢",
   "label": "question",
   "expLabel": "question",
   "probs": [
-   4e-06,
-   0.0,
-   0.0,
-   0.999992,
-   0.0,
-   0.0,
-   0.0,
-   3e-06
+   0.055682,
+   0.002667,
+   0.005871,
+   0.859203,
+   0.024404,
+   0.017935,
+   0.011954,
+   0.022284
   ],
   "expTags": [
+   "O",
+   "O",
    "O",
    "O",
    "O",
@@ -1682,159 +205,26 @@
    "O",
    "O",
    "O",
-   "O"
-  ]
- },
- {
-  "text": "请把报销单交到班级教室",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999894,
-   0.0,
-   5e-06,
-   0.0,
-   0.0,
-   0.0,
-   0.0,
-   0.000101
-  ],
-  "expTags": [
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "I-PLACE"
-  ],
-  "goldTags": [
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "O",
-   "B-PLACE",
-   "I-PLACE",
-   "I-PLACE",
-   "I-PLACE"
-  ]
- },
- {
-  "text": "先看看吧",
-  "label": "discuss",
-  "expLabel": "discuss",
-  "probs": [
-   0.012708,
-   0.002887,
-   0.0,
-   0.0,
-   0.984399,
-   1e-06,
-   4e-06,
-   0.0
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
    "O",
    "O",
    "O"
   ]
  },
  {
-  "text": "可以帮我打印份材料",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.99347,
-   0.001863,
-   3.2e-05,
-   0.000168,
-   0.000563,
-   0.000109,
-   0.000523,
-   0.003272
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "再看看吧",
-  "label": "discuss",
-  "expLabel": "discuss",
-  "probs": [
-   0.001122,
-   7e-06,
-   0.0,
-   1e-06,
-   0.998857,
-   9e-06,
-   4e-06,
-   1e-06
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "O"
-  ]
- },
- {
-  "text": "要是堵车就直接在楼下吃",
+  "text": "加班的话就晚点到",
   "label": "hypothesis",
   "expLabel": "hypothesis",
   "probs": [
-   0.000607,
-   0.0,
-   2e-06,
-   1e-06,
-   0.0,
-   0.99746,
-   0.0,
-   0.001929
+   0.00363,
+   0.003524,
+   0.002882,
+   0.002544,
+   0.001958,
+   0.981906,
+   0.002151,
+   0.001405
   ],
   "expTags": [
-   "O",
-   "O",
-   "O",
    "O",
    "O",
    "O",
@@ -1852,6 +242,36 @@
    "O",
    "O",
    "O",
+   "O"
+  ]
+ },
+ {
+  "text": "该不该交教案呢",
+  "label": "question",
+  "expLabel": "question",
+  "probs": [
+   0.018781,
+   0.002127,
+   0.002637,
+   0.931824,
+   0.018413,
+   0.00945,
+   0.009391,
+   0.007376
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
    "O",
    "O",
    "O",
@@ -1859,63 +279,21 @@
   ]
  },
  {
-  "text": "老婆说前天准备会议材料",
+  "text": "月底晚上七点给妈妈买猫粮",
   "label": "task",
   "expLabel": "task",
   "probs": [
-   0.977185,
-   0.0,
-   3.4e-05,
-   2e-06,
-   3e-06,
-   1.6e-05,
-   9e-06,
-   0.022751
-  ],
-  "expTags": [
-   "O",
-   "O",
-   "O",
-   "B-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ],
-  "goldTags": [
-   "O",
-   "O",
-   "O",
-   "B-DATE",
-   "I-DATE",
-   "B-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE",
-   "I-CORE"
-  ]
- },
- {
-  "text": "上周五下午三点顺便喂猫",
-  "label": "task",
-  "expLabel": "task",
-  "probs": [
-   0.999918,
-   0.0,
-   0.0,
-   1e-06,
-   1e-06,
-   1e-06,
-   0.0,
-   7.9e-05
+   0.974198,
+   0.003225,
+   0.004741,
+   0.004282,
+   0.004021,
+   0.005623,
+   0.003137,
+   0.000774
   ],
   "expTags": [
    "B-DATE",
-   "I-DATE",
    "I-DATE",
    "B-TIME",
    "I-TIME",
@@ -1923,12 +301,13 @@
    "I-TIME",
    "O",
    "O",
+   "O",
    "B-CORE",
+   "I-CORE",
    "I-CORE"
   ],
   "goldTags": [
    "B-DATE",
-   "I-DATE",
    "I-DATE",
    "B-TIME",
    "I-TIME",
@@ -1936,26 +315,120 @@
    "I-TIME",
    "O",
    "O",
+   "O",
    "B-CORE",
+   "I-CORE",
    "I-CORE"
   ]
  },
  {
-  "text": "刚刚刚刚发名单了",
+  "text": "3月5号已交教案过了",
   "label": "past",
   "expLabel": "past",
   "probs": [
-   1e-06,
-   6.9e-05,
-   0.999635,
-   0.0,
-   0.0,
-   0.0,
-   2.3e-05,
-   0.000271
+   0.008855,
+   0.004796,
+   0.959581,
+   0.006241,
+   0.005624,
+   0.005269,
+   0.004184,
+   0.00545
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "下周再说吧",
+  "label": "discuss",
+  "expLabel": "discuss",
+  "probs": [
+   0.003997,
+   0.002209,
+   0.001522,
+   0.00217,
+   0.98272,
+   0.004019,
+   0.002416,
+   0.000947
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "王老师",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.005551,
+   0.011052,
+   0.008517,
+   0.006631,
+   0.00948,
+   0.009009,
+   0.008589,
+   0.941169
   ],
   "expTags": [
    "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "具体安排等通知",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.004569,
+   0.011259,
+   0.006065,
+   0.010045,
+   0.015377,
+   0.009062,
+   0.006326,
+   0.937297
+  ],
+  "expTags": [
    "O",
    "O",
    "O",
@@ -1971,23 +444,213 @@
    "O",
    "O",
    "O",
+   "O"
+  ]
+ },
+ {
+  "text": "周三08:00帮我把绘本还了",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.955172,
+   0.003461,
+   0.013689,
+   0.0036,
+   0.008861,
+   0.007537,
+   0.005196,
+   0.002483
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "可以帮我买袋盐吗",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.961937,
+   0.00273,
+   0.002344,
+   0.020394,
+   0.003846,
+   0.004197,
+   0.003399,
+   0.001152
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O"
+  ]
+ },
+ {
+  "text": "这两天有点忙",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.00398,
+   0.004616,
+   0.005731,
+   0.007803,
+   0.008804,
+   0.009238,
+   0.005483,
+   0.954345
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
    "O",
    "O"
   ]
  },
  {
-  "text": "别忘了给孩子带药，好不好",
+  "text": "10:30在二师附小还绘本",
   "label": "task",
   "expLabel": "task",
   "probs": [
-   0.997472,
-   0.0,
-   0.0,
+   0.926051,
+   0.00752,
+   0.00802,
+   0.009396,
+   0.010053,
+   0.013293,
+   0.01106,
+   0.014607
+  ],
+  "expTags": [
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "元旦先带疫苗本",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.96015,
+   0.004711,
+   0.00341,
+   0.008138,
+   0.005197,
+   0.005382,
+   0.009298,
+   0.003714
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "到时候看安排",
+  "label": "discuss",
+  "expLabel": "discuss",
+  "probs": [
+   0.003271,
+   0.00459,
    0.002396,
-   1e-06,
-   7e-06,
-   4e-06,
-   0.000121
+   0.002403,
+   0.980326,
+   0.003846,
+   0.001871,
+   0.001297
   ],
   "expTags": [
    "O",
@@ -1995,9 +658,36 @@
    "O",
    "O",
    "O",
+   "O"
+  ],
+  "goldTags": [
    "O",
-   "B-CORE",
-   "I-CORE",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "活动改到周五下午",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.038867,
+   0.010722,
+   0.008789,
+   0.010881,
+   0.017122,
+   0.015518,
+   0.012638,
+   0.885462
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
    "O",
    "O",
    "O",
@@ -2010,8 +700,41 @@
    "O",
    "O",
    "O",
-   "B-CORE",
-   "I-CORE",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "车险12月5号到期",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.017781,
+   0.018403,
+   0.002592,
+   0.023532,
+   0.008479,
+   0.013075,
+   0.005943,
+   0.910195
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
    "O",
    "O",
    "O",
@@ -2019,18 +742,323 @@
   ]
  },
  {
-  "text": "同事说下周一把房间整理一下",
+  "text": "该交申请表哈",
   "label": "task",
   "expLabel": "task",
   "probs": [
-   0.999998,
-   0.0,
-   0.0,
-   0.0,
-   1e-06,
-   0.0,
-   0.0,
-   0.0
+   0.950662,
+   0.006313,
+   0.004918,
+   0.008786,
+   0.007831,
+   0.008945,
+   0.00482,
+   0.007725
+  ],
+  "expTags": [
+   "I-CORE",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O"
+  ]
+ },
+ {
+  "text": "公司",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.009177,
+   0.022941,
+   0.011576,
+   0.011456,
+   0.019303,
+   0.012276,
+   0.012133,
+   0.901138
+  ],
+  "expTags": [
+   "B-PLACE",
+   "I-PLACE"
+  ],
+  "goldTags": [
+   "B-PLACE",
+   "I-PLACE"
+  ]
+ },
+ {
+  "text": "年底下午四点面试哦",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.95824,
+   0.007347,
+   0.005736,
+   0.006707,
+   0.00819,
+   0.00598,
+   0.005025,
+   0.002774
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "B-CORE",
+   "I-CORE",
+   "O"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "B-CORE",
+   "I-CORE",
+   "O"
+  ]
+ },
+ {
+  "text": "房租需要交啦",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.972849,
+   0.002153,
+   0.002482,
+   0.005626,
+   0.003542,
+   0.005637,
+   0.006474,
+   0.001238
+  ],
+  "expTags": [
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "这事不着急",
+  "label": "discuss",
+  "expLabel": "discuss",
+  "probs": [
+   0.001061,
+   0.001486,
+   0.001672,
+   0.005093,
+   0.976233,
+   0.004076,
+   0.007529,
+   0.00285
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "刚洗车了",
+  "label": "past",
+  "expLabel": "past",
+  "probs": [
+   0.000384,
+   0.001364,
+   0.986288,
+   0.002549,
+   0.00255,
+   0.002423,
+   0.00283,
+   0.001612
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "地点改到会议室",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.018905,
+   0.008779,
+   0.008199,
+   0.007373,
+   0.010397,
+   0.010569,
+   0.005817,
+   0.929962
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "会议改到下午三点",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.01202,
+   0.011529,
+   0.004193,
+   0.006243,
+   0.00855,
+   0.01102,
+   0.006031,
+   0.940415
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "3月5号上午10:15把名单发一下，谢谢",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.933968,
+   0.005561,
+   0.009477,
+   0.007993,
+   0.012991,
+   0.01434,
+   0.00762,
+   0.00805
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "时间：12月1日 08:50",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.005904,
+   0.009863,
+   0.006665,
+   0.00722,
+   0.009558,
+   0.009618,
+   0.005408,
+   0.945763
   ],
   "expTags": [
    "O",
@@ -2039,11 +1067,789 @@
    "B-DATE",
    "I-DATE",
    "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME"
+  ]
+ },
+ {
+  "text": "今天加班到很晚",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.005294,
+   0.006531,
+   0.00612,
+   0.005639,
+   0.00767,
+   0.007988,
+   0.004762,
+   0.955996
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "班主任说3月5日上午九点带水杯",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.956524,
+   0.004475,
+   0.003808,
+   0.009195,
+   0.005993,
+   0.007279,
+   0.006393,
+   0.006332
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "培训取消了",
+  "label": "negation",
+  "expLabel": "negation",
+  "probs": [
+   0.002475,
+   0.002523,
+   0.006616,
+   0.004894,
+   0.006577,
+   0.004833,
+   0.968542,
+   0.00354
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "月底前需要去做体检",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.976278,
+   0.002329,
+   0.002901,
+   0.005422,
+   0.003819,
+   0.004695,
+   0.003968,
+   0.000588
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "去晒被子一趟",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.935036,
+   0.007053,
+   0.006679,
+   0.00957,
+   0.0129,
+   0.013319,
+   0.008466,
+   0.006977
+  ],
+  "expTags": [
+   "O",
    "B-CORE",
    "I-CORE",
    "I-CORE",
    "I-CORE",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "B-CORE",
    "I-CORE",
+   "I-CORE",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "周五下班前别忘了把绘本还到社区医院",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.969182,
+   0.002203,
+   0.002339,
+   0.007528,
+   0.00433,
+   0.007368,
+   0.004764,
+   0.002286
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "I-PLACE"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "I-PLACE"
+  ]
+ },
+ {
+  "text": "帮爸爸送个文件",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.930242,
+   0.008691,
+   0.006245,
+   0.008483,
+   0.009165,
+   0.00937,
+   0.014604,
+   0.013201
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "上午10:15在幼儿园检查教案",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.845849,
+   0.013902,
+   0.017945,
+   0.019675,
+   0.028718,
+   0.023932,
+   0.016753,
+   0.033226
+  ],
+  "expTags": [
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "【家长会通知】",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.005966,
+   0.01004,
+   0.006177,
+   0.008121,
+   0.009836,
+   0.007766,
+   0.008159,
+   0.943935
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "今天天气转凉",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.003949,
+   0.008116,
+   0.003493,
+   0.004987,
+   0.006508,
+   0.010137,
+   0.006151,
+   0.956657
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "去市图书馆送孩子哈",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.941783,
+   0.008637,
+   0.007189,
+   0.010001,
+   0.007719,
+   0.00959,
+   0.0067,
+   0.008381
+  ],
+  "expTags": [
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "B-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "I-PLACE",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "O"
+  ]
+ },
+ {
+  "text": "我是教导处小李",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.007098,
+   0.006156,
+   0.006053,
+   0.010798,
+   0.011899,
+   0.008026,
+   0.006041,
+   0.94393
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "周报已经写了",
+  "label": "past",
+  "expLabel": "past",
+  "probs": [
+   0.001184,
+   0.003733,
+   0.978804,
+   0.003544,
+   0.004696,
+   0.002831,
+   0.002946,
+   0.002262
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "今天帮我去办护照",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.958249,
+   0.005516,
+   0.004647,
+   0.006409,
+   0.005996,
+   0.009658,
+   0.005839,
+   0.003685
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "晚上八点半给老婆充电",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.959299,
+   0.004748,
+   0.006179,
+   0.005905,
+   0.006387,
+   0.00859,
+   0.003981,
+   0.004912
+  ],
+  "expTags": [
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "I-TIME",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "这周末去配眼镜一趟",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.946639,
+   0.006568,
+   0.005886,
+   0.00562,
+   0.013382,
+   0.008632,
+   0.008164,
+   0.00511
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "@所有人 提醒一下：收到请回复",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.005757,
+   0.01134,
+   0.01046,
+   0.011077,
+   0.00919,
+   0.012034,
+   0.005986,
+   0.934157
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "最近有点累",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.006074,
+   0.008842,
+   0.013008,
+   0.020319,
+   0.015109,
+   0.01098,
+   0.008742,
+   0.916927
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "谢谢大家配合",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.002725,
+   0.00518,
+   0.007688,
+   0.004652,
+   0.0054,
+   0.004698,
+   0.004044,
+   0.965614
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "明天记得给爸妈加油",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.953447,
+   0.004492,
+   0.003648,
+   0.009124,
+   0.005402,
+   0.0097,
+   0.007555,
+   0.006633
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "我妈说月底拿发票",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.953994,
+   0.003975,
+   0.00719,
+   0.006155,
+   0.011055,
+   0.006967,
+   0.005595,
+   0.005068
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "B-DATE",
+   "I-DATE",
+   "B-CORE",
    "I-CORE",
    "I-CORE"
   ],
@@ -2053,12 +1859,362 @@
    "O",
    "B-DATE",
    "I-DATE",
-   "I-DATE",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "转发一下上周五的监考安排，请相互转告",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.003399,
+   0.007272,
+   0.008512,
+   0.003509,
+   0.00497,
+   0.006412,
+   0.003698,
+   0.962228
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "能带个快递吗呀",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.970749,
+   0.003025,
+   0.004427,
+   0.007589,
+   0.004302,
+   0.00608,
+   0.003082,
+   0.000747
+  ],
+  "expTags": [
+   "O",
    "B-CORE",
    "I-CORE",
    "I-CORE",
    "I-CORE",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "B-CORE",
    "I-CORE",
+   "I-CORE",
+   "I-CORE",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "恭喜陈老师获得市教学能手称号",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.003959,
+   0.005406,
+   0.005144,
+   0.005563,
+   0.006428,
+   0.006665,
+   0.003779,
+   0.963057
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "这事不着急",
+  "label": "discuss",
+  "expLabel": "discuss",
+  "probs": [
+   0.001061,
+   0.001486,
+   0.001672,
+   0.005093,
+   0.976233,
+   0.004076,
+   0.007529,
+   0.00285
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "记得做年检",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.895745,
+   0.013755,
+   0.009821,
+   0.010013,
+   0.016459,
+   0.014605,
+   0.016506,
+   0.023097
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ]
+ },
+ {
+  "text": "太感谢了",
+  "label": "chat",
+  "expLabel": "chat",
+  "probs": [
+   0.00191,
+   0.965466,
+   0.014371,
+   0.003563,
+   0.005131,
+   0.003727,
+   0.00298,
+   0.002853
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "请各位老师于周五前扫码填写回执，不重复不遗漏",
+  "label": "info",
+  "expLabel": "info",
+  "probs": [
+   0.002319,
+   0.002545,
+   0.002899,
+   0.008492,
+   0.00683,
+   0.006561,
+   0.005047,
+   0.965306
+  ],
+  "expTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ],
+  "goldTags": [
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O",
+   "O"
+  ]
+ },
+ {
+  "text": "这周二写好发我啊",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.973779,
+   0.004192,
+   0.003648,
+   0.003984,
+   0.00439,
+   0.004224,
+   0.004667,
+   0.001116
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "B-CORE",
+   "I-CORE",
+   "B-CORE",
+   "I-CORE",
+   "O"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "B-CORE",
+   "I-CORE",
+   "B-CORE",
+   "I-CORE",
+   "O"
+  ]
+ },
+ {
+  "text": "这周末打算去做保养",
+  "label": "task",
+  "expLabel": "task",
+  "probs": [
+   0.966562,
+   0.00383,
+   0.003785,
+   0.004892,
+   0.006521,
+   0.005909,
+   0.006291,
+   0.00221
+  ],
+  "expTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
+   "I-CORE",
+   "I-CORE"
+  ],
+  "goldTags": [
+   "B-DATE",
+   "I-DATE",
+   "I-DATE",
+   "O",
+   "O",
+   "O",
+   "B-CORE",
    "I-CORE",
    "I-CORE"
   ]

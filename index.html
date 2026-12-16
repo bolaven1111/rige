@@ -1917,7 +1917,7 @@ function argusAssistFilter(clause, m1, m2){
   if(!clause || clause.length<2 || clause.length>30) return null;
   if(!m1 || m1.label!=="task" || m1.pTask<0.85) return null;
   /* 明显不是个人待办的公告/接龙/身份/过去叙述，直接挡在门外。 */
-  if(/(接龙|邮箱|@|群文件|称号|祝贺|恭喜|鼓掌|找到了|我是|我叫|这是|那是|扫码|回执)/.test(clause)) return null;
+  if(/(接龙|邮箱|@|群文件|称号|祝贺|恭喜|鼓掌|找到了|我是|我叫|这是|那是|扫码|回执|食堂|午餐|菜谱)/.test(clause)) return null;
   if(/(根据|按照).{0,8}(规定|要求)|制度|每月.{0,4}(检查|抽查)|另行通知|抽查/.test(clause)) return null;
   if(/(?:已经|已)(?:整理|放|发|交|完成|做|吃|去|收)|^(?:完成了|交了|发了|买了|吃了|去了)/.test(clause)) return null;
   var hasTime=/(今天|明天|后天|大后天|昨天|周[一二三四五六日天]|星期[一二三四五六日天]|礼拜|下周|本周|这周|周末|月底|月初|\d{1,2}月|\d{1,2}[日号]|上午|下午|中午|晚上|早上|凌晨|今晚|明晚|元旦)/.test(clause);
@@ -1926,14 +1926,34 @@ function argusAssistFilter(clause, m1, m2){
   var core=m2 && m2.spans && m2.spans.CORE ? m2.spans.CORE.join("") : "";
   var coreClean=core.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,"");
   var badTail=/(?:处|室|科|办|老师|主任|校长|园长|师傅|阿姨|叔叔|同学)$/;
-  var title="";
-  if(coreClean.length>=3 && coreClean.length<=12 && !badTail.test(coreClean)) title=coreClean;
-  if(!title){
-    var fb=cleanTitleFallback(clause);
-    if(fb && fb.length>=2 && fb.length<=14 && fb!=="通知" && !badTail.test(fb)) title=fb;
-  }
-  if(!title) return null;
+  var title=argusAssistTitle(clause, coreClean);
+  if(!title || badTail.test(title)) return null;
   return {title:title, core:coreClean};
+}
+function argusAssistCleanTitle(x){
+  x=String(x||"").replace(/^[，,\s]+|[，,\s]+$/g,"");
+  x=x.replace(/^(?:记得|别忘了|别忘记|麻烦|请|帮我|帮忙|顺手|顺便|务必|一定要|需要|应该|要|得|该|先|尽快|抓紧)[，,]?/,"");
+  x=x.replace(/(?:拆下来|拿下来|收起来|放起来)$/,"");
+  x=x.replace(/^帮[\u4e00-\u9fa5]{1,4}(?=[去来拿取买交送洗修做带])/,"");
+  x=x.replace(/[啊吧哈呀哦呢啦，,。；;]+$/,"");
+  return x;
+}
+function argusAssistTitle(clause, coreClean){
+  var st=argusAssistCleanTitle(smartTitleOf(clause));
+  var cc=argusAssistCleanTitle(coreClean);
+  var fb=argusAssistCleanTitle(cleanTitleFallback(clause));
+  var stOk=st && st.length>=2 && st.length<=12 && st.indexOf("，")<0 && !/[把将]/.test(st);
+  var ccOk=cc && cc.length>=2 && cc.length<=12 && cc.indexOf("，")<0 && !/[把将]/.test(cc) && !/(?:去|来|的|了|啦|带|准备|好)$/.test(cc);
+  var fbOk=fb && fb.length>=2 && fb.length<=14 && fb!=="通知" && fb.indexOf("，")<0;
+  var bp=parseBaParts(clause);
+  var bt=bp && bp.v && bp.obj ? argusAssistCleanTitle(bp.v+bp.obj) : "";
+  var baOk=bt && bt.length>=2 && bt.length<=10 && bt.indexOf("，")<0;
+  if(stOk && ccOk && cc.length<=6 && st.length>cc.length && st.slice(st.length-cc.length)===cc) return cc;
+  if(stOk) return st;
+  if(baOk) return bt;
+  if(ccOk) return cc;
+  if(fbOk) return fb;
+  return "";
 }
 function argusModelAssist(tasks, leftovers, base){
   if(!ArgusModel.isReady() || !argusAssistOn() || !leftovers || !leftovers.length) return {tasks:tasks, leftovers:leftovers};
@@ -1969,10 +1989,6 @@ function argusModelAssist(tasks, leftovers, base){
         var anchor=decideAnchor(clause,{place:place,time:tm});
         var cat=categoryOf(clause);
         var title=f.title;
-        if(/[把将]/.test(clause)){
-          var st=smartTitleOf(clause);
-          if(st && st.length>=2 && st.length<=title.length+1 && !/[把将]/.test(st)) title=st;
-        }
         var now=Date.now();
         built={id:uid(),title:title,raw:clause,note:"",agenda:[],
           anchor:anchor,date:date?fmtYMD(date):null,time:tm,endTime:parseTimeRange(clause,per?per[1]:""),place:place,
@@ -2058,9 +2074,10 @@ var ARGUS_RULES=[
   {id:"R076",stage:"S1",fn:"parseDate",what:"只写周次（上周/下周/上上周/下下周）落到该周周一",cases:"cases_open_v21.json",since:"2.1"},
   {id:"R077",stage:"S1/S2/S3",fn:"cleanTitleFallback/cleanPlace/decideAnchor/categoryOf",what:"2.1.1 语料修复：标题去时间/转述词、老师处地点裁剪、转出与回执锚点、材料/班务/进修类别边界",cases:"七套语料（corpus7）",since:"2.1.1"},
   {id:"R078",stage:"S3.5",fn:"openLayerExclude/OPEN_BOILER",what:"开放层套话/日程调整/停课/接龙/咨询排除；被动审核从句与待办状态边界",cases:"七套语料（corpus7）+ 种子集",since:"2.1.1"},
-  {id:"R079",stage:"S7",fn:"ArgusModel",what:"端侧小模型 argus-mini-0.1 纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
+  {id:"R079",stage:"S7",fn:"ArgusModel",what:"端侧小模型 argus-mini-0.2（约 39 万参数）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
   {id:"R080",stage:"S7",fn:"argusShadowRecord/argusShadowStats",what:"影子模式：只比较规则与模型的分歧并本机记录，不改变任何解析结果与界面候选",cases:"tests/run_model_tests.js + E2E",since:"2.2"},
-  {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"模型补位：规则未成卡的片段，由端侧模型高置信补为待确认候选（不默认勾选、可关闭、不覆盖规则结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"}
+  {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"模型补位：规则未成卡的片段，由端侧模型高置信补为待确认候选（不默认勾选、可关闭、不覆盖规则结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"},
+  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"模型升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"}
 ];
 /* ================= Argus Mini · 端侧小模型推理（补位 + 影子） =================
    权重由 argus-model.js 异步/延后加载，缺失时全部能力自动关闭，规则解析不受影响。
@@ -2117,7 +2134,7 @@ var ArgusModel=(function(){
   }
   function prepare(M){
     if(!M||!M.m1||!M.m2) throw new Error("模型结构不完整");
-    if(M.v!=="argus-mini-0.1") throw new Error("不支持的模型版本："+M.v);
+    if(!/^argus-mini-0\.(1|2)$/.test(String(M.v||""))) throw new Error("不支持的模型版本："+M.v);
     var o1={
       emb:deq(M.m1.emb),
       convs:M.m1.convs.map(function(c){ return {k:c.k,in:c.in,out:c.out,w:deq(c.w),b:c.b.map(Number)}; }),
@@ -2545,8 +2562,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V2.3.0";
-var ARGUS_VERSION = "2.3.0";
+var APP_VERSION = "V2.4.0";
+var ARGUS_VERSION = "2.4.0";
 var state = {
   view:"home",
   quickMenu:false,
@@ -2875,8 +2892,9 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["更大的眼睛 · 39 万参数端侧模型","小模型从约 11 万参数扩到 39 万（int8 约 383 KB）。重训数据补上通知、制度、接龙、称谓、祝贺、菜单等硬负例与短祈使正例，并修正语料弱标签把规则漏句误当任务的问题；补位标题也更干净：食堂通知、接龙、制度说明不再误补，“去洗车”“元旦去泡温泉”仍能补成待确认卡。"],
     ["模型补位 · 让没见过的小事也有卡","端侧小模型不再只旁路观察：规则没认出的短片段，只要模型以高置信判为任务，就会生成一张“待确认”候选卡——不默认勾选、可编辑、可一键关闭，也不会改动规则已确认的任务。通知、接龙、制度等噪声会被守门条件挡在外面；设置页新增“复制摘要”，可把分歧一键复制发给开发者。"],
-    ["影子小模型 · 先观察再出手","新增端侧小模型 argus-mini-0.1（约 112k 参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。先以影子模式记录它与规则的分歧；权重缺失自动退回纯规则。"],
+    ["影子小模型 · 先观察再出手","初代端侧小模型 argus-mini-0.1（约 112k 参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。先以影子模式记录它与规则的分歧；权重缺失自动退回纯规则。"],
     ["越用越懂你 · 本地学习","手动建卡或改一次标题后，阿耳戈斯会把这句说法、里面的新词和相似句式记在本机：下次同一句直接复用，含新词的句子（社团手册、小蓝本、水费）立即受益。设置里可查看、单条删除或一键清空，全部不上传。"],
     ["没认出来的，也不再悄悄消失","粘贴结果下方新增“没认出来的片段”，点一下即可手动建卡并顺手教会它；候选卡分高置信/待确认/可能三档，高置信默认勾选，待确认由你决定。口语里的“别忘了买奶粉”不再被当尾巴裁掉。"],
     ["长出词表之外的耳朵","无动词的“周五前教案检查”“明天下午社团活动”、无日期的“别忘了带笔”、把字句“把物业费交一下”“把绘本还给图书馆”都能进候选；“周三家长会已经开过了”“如果下雨就不去了”等叙述与假设继续守住不误报。"],
@@ -2899,6 +2917,7 @@ function sheetVersion(){
 }
 function sheetArgus(){
   var logs=[
+    ["Argus 2.4 · 39 万参数的端侧小模型","从 11 万扩到约 39 万参数（int8 约 383 KB，单句推理仍为毫秒级），用更真实的负例重训；只补规则漏掉的短片段、不抢规则结果，待确认与可关闭策略不变。"],
     ["Argus 2.3 · 模型补位（有限接管）","模型开始真正出手：只补规则的漏网之鱼，不抢规则已确认的卡片。所有模型候选都标为待确认、默认不勾选，规则结果与本地学习不受影响；可在设置页一键关闭，权重缺席时自动回到纯规则。"],
     ["Argus 2.2 · 端侧小模型影子","在规则之外养了一双很小的眼睛：字符级小卷积网络把句子读成概率，再与规则逐分句对照——分歧只记录、不上传，也不抢规则的判断。先观察，攒够证据再谈接管。"],
     ["Argus 2.1 · 开放候选 + 个人学习","不再只靠“见过才识别”的封闭词表：默认先给每个子句一次成为候选的机会，再用过去/疑问/假设/否定/天气等闭类线索排除；标题从开放跨度抽取，把字句还原为“动词+对象”；学会的说法只存在本机，越想越顺手。"],

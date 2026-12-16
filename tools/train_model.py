@@ -6,7 +6,7 @@ M2：字符级小卷积网络，逐字 BIO 槽位（DATE/TIME/PLACE/CORE）。
 运行：python3 tools/train_model.py
 产物：tools/model_raw.npz、tools/model_metrics.json、tools/model_fixtures.json
 """
-import json, os, math, time, random, copy, re
+import json, os, math, time, random, copy, re, argparse
 from collections import Counter
 import numpy as np
 import torch
@@ -17,7 +17,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 LABELS = ["task","chat","past","question","discuss","hypothesis","negation","info"]
 TAGS = ["O","B-DATE","I-DATE","B-TIME","I-TIME","B-PLACE","I-PLACE","B-CORE","I-CORE"]
-EMB_M1, DIM_M1, EMB_M2, DIM_M2, HH = 2048, 24, 2048, 16, 48
+EMB_ROWS = 2048
+PROFILES = {
+    # 11 万参数基线规模（新数据重训）
+    "small": {"version":"argus-mini-0.2","dim1":24,"ch1":48,"fc1":64,"dim2":16,"ch2":48,"drop":0.15,"ls":0.03,"wd":3e-4,"epochs1":10,"epochs2":10},
+    # 约 39 万参数（30-50 万目标）
+    "large": {"version":"argus-mini-0.2","dim1":48,"ch1":144,"fc1":176,"dim2":36,"ch2":144,"drop":0.30,"ls":0.03,"wd":3e-4,"epochs1":14,"epochs2":12},
+}
+CFG = dict(PROFILES["small"])
 SEED = 20261215
 torch.manual_seed(SEED); np.random.seed(SEED); random.seed(SEED)
 
@@ -32,9 +39,10 @@ def fnv_ids(text, mod):
 class M1(nn.Module):
     def __init__(self):
         super().__init__()
-        self.emb=nn.Embedding(EMB_M1,DIM_M1)
-        self.convs=nn.ModuleList([nn.Conv1d(DIM_M1,HH,k,padding=k//2) for k in (1,3,5)])
-        self.fc1=nn.Linear(HH*3,64); self.fc2=nn.Linear(64,len(LABELS))
+        dim1,ch1,fc1=CFG["dim1"],CFG["ch1"],CFG["fc1"]
+        self.emb=nn.Embedding(EMB_ROWS,dim1)
+        self.convs=nn.ModuleList([nn.Conv1d(dim1,ch1,k,padding=k//2) for k in (1,3,5)])
+        self.fc1=nn.Linear(ch1*3,fc1); self.drop=nn.Dropout(CFG.get("drop",0.0)); self.fc2=nn.Linear(fc1,len(LABELS))
     def forward(self, idx, mask):
         T=idx.shape[1]
         e=self.emb(idx).transpose(1,2)
@@ -44,16 +52,17 @@ class M1(nn.Module):
             h=F.relu(c(e))[:,:,:T]
             h=h.masked_fill(~mask[:,None,:], -1e4)
             outs.append(h.max(dim=2).values)
-        z=F.relu(self.fc1(torch.cat(outs,1)))
+        z=self.drop(F.relu(self.fc1(torch.cat(outs,1))))
         return self.fc2(z)
 
 class M2(nn.Module):
     def __init__(self):
         super().__init__()
-        self.emb=nn.Embedding(EMB_M2,DIM_M2)
-        self.c1=nn.Conv1d(DIM_M2,HH,3,padding=1)
-        self.c2=nn.Conv1d(HH,HH,3,padding=2,dilation=2)
-        self.fc=nn.Linear(HH,len(TAGS))
+        dim2,ch2=CFG["dim2"],CFG["ch2"]
+        self.emb=nn.Embedding(EMB_ROWS,dim2)
+        self.c1=nn.Conv1d(dim2,ch2,3,padding=1)
+        self.c2=nn.Conv1d(ch2,ch2,3,padding=2,dilation=2)
+        self.fc=nn.Linear(ch2,len(TAGS))
     def forward(self, idx, mask=None):
         e=self.emb(idx).transpose(1,2)
         if mask is not None: e=e*mask[:,None,:].to(e.dtype)
@@ -64,7 +73,7 @@ def load_split(split):
     rows=[]
     with open(os.path.join(DATA,split+".jsonl"),encoding="utf-8") as f:
         for line in f:
-            x=json.loads(line); x["ids"]=fnv_ids(x["text"],EMB_M1); rows.append(x)
+            x=json.loads(line); x["ids"]=fnv_ids(x["text"],EMB_ROWS); rows.append(x)
     return rows
 
 def load_corpus():
@@ -73,7 +82,7 @@ def load_corpus():
     if not os.path.exists(p): return rows
     with open(p,encoding="utf-8") as f:
         for line in f:
-            x=json.loads(line); x["ids"]=fnv_ids(x["text"],EMB_M1); rows.append(x)
+            x=json.loads(line); x["ids"]=fnv_ids(x["text"],EMB_ROWS); rows.append(x)
     return rows
 
 def batch_m1(rows, idxs):
@@ -86,7 +95,7 @@ def batch_m1(rows, idxs):
     return ii,mk,yy,xs
 
 def train_m1(tr,va,epochs=12):
-    model=M1(); opt=torch.optim.Adam(model.parameters(),lr=3e-3,weight_decay=1e-4)
+    model=M1(); opt=torch.optim.Adam(model.parameters(),lr=3e-3,weight_decay=CFG.get("wd",1e-4))
     cnt=Counter(x["label"] for x in tr)
     w=torch.tensor([(len(tr)/(len(LABELS)*cnt[l]))**0.5 for l in LABELS],dtype=torch.float)
     rng=random.Random(1); best=-1; best_state=None
@@ -94,7 +103,7 @@ def train_m1(tr,va,epochs=12):
         model.train(); idx=list(range(len(tr))); rng.shuffle(idx); loss_sum=0; nb=0
         for s in range(0,len(idx),128):
             ii,mk,yy,xs=batch_m1(tr,idx[s:s+128])
-            logits=model(ii,mk); loss=F.cross_entropy(logits,yy,weight=w)
+            logits=model(ii,mk); loss=F.cross_entropy(logits,yy,weight=w,label_smoothing=CFG.get("ls",0.0))
             opt.zero_grad(); loss.backward(); opt.step(); loss_sum+=loss.item(); nb+=1
         acc,_,_=eval_m1(model,va)
         print("M1 ep%d loss %.3f val_acc %.4f"%(ep+1,loss_sum/nb,acc))
@@ -128,7 +137,7 @@ def eval_m1(model,rows):
     return acc,sum(f1s)/len(f1s),f1s
 
 def train_m2(tr,va,epochs=10):
-    model=M2(); opt=torch.optim.Adam(model.parameters(),lr=3e-3,weight_decay=1e-4)
+    model=M2(); opt=torch.optim.Adam(model.parameters(),lr=3e-3,weight_decay=CFG.get("wd",1e-4))
     tagc=Counter(t for x in tr for t in x["tags"])
     w=torch.tensor([(sum(tagc.values())/(len(TAGS)*tagc[t]))**0.7 if tagc[t] else 1.0 for t in TAGS],dtype=torch.float)
     w[0]=0.35
@@ -235,25 +244,48 @@ def b64(q):
     return base64.b64encode(np.asarray(q,dtype=np.int8).tobytes()).decode("ascii")
 
 def main():
+    global CFG
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--profile",choices=list(PROFILES.keys()),default="small")
+    ap.add_argument("--drop",type=float,default=None)
+    ap.add_argument("--ls",type=float,default=None)
+    ap.add_argument("--wd",type=float,default=None)
+    ap.add_argument("--epochs1",type=int,default=None)
+    ap.add_argument("--epochs2",type=int,default=None)
+    args=ap.parse_args()
+    CFG=dict(PROFILES[args.profile])
+    for k in ("drop","ls","wd","epochs1","epochs2"):
+        if getattr(args,k) is not None: CFG[k]=getattr(args,k)
+    print("PROFILE",args.profile,CFG)
     t0=time.time()
     tr=load_split("train"); va=load_split("val"); te=load_split("test")
     corpus=load_corpus(); corpus_tr=[x for x in corpus if x.get("suite")!=5]; c5=[x for x in corpus if x.get("suite")==5]
-    # 语料弱标签以任务为主：训练里抽样 450 条任务 + 全部非任务，避免先验偏移
     rng0=random.Random(9)
-    # 语料里的通知字段/标题/纯地点碎片被规则教师误标为任务，进训练前过滤掉，避免污染任务先验
-    def clean_clause(x):
+    # 语料任务正例只取规则明确命中(legacy/open)且像正常句子的，抽样 500 条，避免通知碎片污染 task 先验
+    def clean_task_clause(x):
         t=x["text"]
         if re.search(r"[【】@：:；;]", t): return False
         if re.match(r"^(?:时间|地点|内容|主题|参会人员|备注|地址|电话|对象|范围)\s", t): return False
         if len(t)<=8 and ("地点" in t or "召开" in t): return False
-        return len(t)<=28
-    c_task=[x for x in corpus_tr if x["label"]=="task" and clean_clause(x)]
-    c_other=[x for x in corpus_tr if x["label"]!="task" and clean_clause(x)]
-    c_pick=rng0.sample(c_task,min(450,len(c_task)))+c_other
+        return len(t)<=30
+    c_task=[x for x in corpus_tr if x["label"]=="task" and x.get("src") in ("legacy","open") and clean_task_clause(x)]
+    # 真实负例：规则未判任务的分句（通知/接龙/制度/称谓/碎片）加入训练；
+    # 但短小、带动作词且没有“通知/过去/邀请”等非任务标记的分句可能是规则漏掉的个人任务
+    # （如“去洗车”“元旦去泡温泉”“带上行驶证”），不能当负例喂给模型，直接剔除。
+    def keep_corpus_negative(x):
+        t=x["text"]
+        if not (2<=len(t)<=45): return False
+        if len(t)<=18 and re.search(r"[去买取交还洗做带拿送把将寄修换查写订约领填]", t):
+            if re.search(r"(可以|大家|试试|尝尝|接上|接后面|了|吗|？|谢谢|感谢|通知|接龙|群里|群文件|邮箱|@|会议|活动|培训|教研|学校|老师|家长|学生|班级|回复|请知悉|另行|已|制度|规定|要求|安排|名单|统计|上报|报送|转发)", t):
+                return True
+            return False
+        return True
+    c_other=[x for x in corpus_tr if x["label"]!="task" and keep_corpus_negative(x)]
+    c_pick=rng0.sample(c_task,min(500,len(c_task)))+c_other
     tr_all=tr+c_pick
-    print("data synthetic",len(tr),"corpus_added",len(c_pick),"val",len(va),"test",len(te),"c5",len(c5))
+    print("data synthetic",len(tr),"corpus_task",min(500,len(c_task)),"corpus_neg",len(c_other),"corpus_added",len(c_pick),"val",len(va),"test",len(te),"c5",len(c5))
 
-    m1=train_m1(tr_all,va,epochs=10)
+    m1=train_m1(tr_all,va,epochs=CFG.get("epochs1",10))
     acc,mf1,f1s=eval_m1(m1,te)
     print("M1 TEST acc %.4f macroF1 %.4f"%(acc,mf1),dict(zip(LABELS,f1s)))
     # suite5 外部一致性（未参与训练的真实通知分句；口径：是否任务）
@@ -262,7 +294,7 @@ def main():
     a5=sum(int((0 if p==0 else 1)==g) for p,g in zip(p5,g5))/len(g5)
     print("M1 corpus5(task/non-task) agreement %.4f"%(1-a5) if False else "M1 corpus5 task-agree %.4f"%a5)
 
-    m2=train_m2(tr,va,epochs=10)
+    m2=train_m2(tr,va,epochs=CFG.get("epochs2",10))
     sf1,tacc=eval_m2(m2,te)
     print("M2 TEST spanF1 %.4f tokAcc %.4f"%(sf1,tacc))
 
@@ -283,7 +315,7 @@ def main():
 
     # numpy 前向（复刻 JS），用于量化后指标与 fixture
     def m1_np(text):
-        ids=fnv_ids(text,EMB_M1); T=len(ids)
+        ids=fnv_ids(text,EMB_ROWS); T=len(ids)
         E=dqrows(*q["m1_emb"])
         x=E[np.array(ids)].T
         outs=[]
@@ -307,7 +339,7 @@ def main():
             y[:,t]=np.maximum(0, np.tensordot(w,cols,axes=([1,2],[0,1]))+b)
         return y
     def m2_np(text):
-        ids=fnv_ids(text,EMB_M2); T=len(ids)
+        ids=fnv_ids(text,EMB_ROWS); T=len(ids)
         x=dqrows(*q["m2_emb"])[np.array(ids)].T
         h=conv_np(x,q["m2_c1"][0],1)
         h=conv_np(h,q["m2_c2"][0],2)
@@ -359,8 +391,8 @@ def main():
 
     total_params=int(sum(a.size for k,a in arr.items() if k.endswith("_q")))
     metrics={
-      "model":"argus-mini-0.1","seed":SEED,"time":time.strftime("%Y-%m-%d %H:%M:%S"),
-      "data":{"synthetic_train":len(tr),"corpus_added":len(c_pick),"val":len(va),"test":len(te),"corpus5_eval":len(c5)},
+      "model":CFG["version"],"profile":args.profile,"config":CFG,"seed":SEED,"time":time.strftime("%Y-%m-%d %H:%M:%S"),
+      "data":{"synthetic_train":len(tr),"corpus_task":min(500,len(c_task)),"corpus_neg":len(c_other),"corpus_added":len(c_pick),"val":len(va),"test":len(te),"corpus5_eval":len(c5)},
       "m1":{"synthetic_test_acc":round(qacc,4),"synthetic_test_macro_f1":round(sum(qf1)/len(qf1),4),
             "per_class_f1":dict(zip(LABELS,qf1)),
             "corpus5_task_agreement":round(a5q,4),"quantized":True},

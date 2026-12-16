@@ -1,0 +1,77 @@
+{
+ "model": {
+  "ready": true,
+  "err": "",
+  "version": "argus-mini-0.2",
+  "built": "2026-12-16",
+  "params": 391649,
+  "qbytes": 391649,
+  "labels": [
+   "task",
+   "chat",
+   "past",
+   "question",
+   "discuss",
+   "hypothesis",
+   "negation",
+   "info"
+  ]
+ },
+ "totals": {
+  "leftovers": 66,
+  "modelTask": 7,
+  "byThreshold": {
+   "0.7": 3,
+   "0.8": 2,
+   "0.85": 2,
+   "0.9": 1,
+   "0.95": 1
+  },
+  "passedFilter": 2
+ },
+ "passed": [
+  {
+   "text": "元旦去泡温泉",
+   "suite": 4,
+   "id": "TR07",
+   "label": "task",
+   "p": 0.88,
+   "core": "泡温泉",
+   "passed": true,
+   "title": "泡温泉"
+  },
+  {
+   "text": "去洗车",
+   "suite": 6,
+   "id": "MT17",
+   "label": "task",
+   "p": 0.95,
+   "core": "洗车",
+   "passed": true,
+   "title": "洗车"
+  }
+ ],
+ "modelTaskHighNotPassed": [],
+ "examples": [
+  {
+   "text": "元旦去泡温泉",
+   "suite": 4,
+   "id": "TR07",
+   "label": "task",
+   "p": 0.88,
+   "core": "泡温泉",
+   "passed": true,
+   "title": "泡温泉"
+  },
+  {
+   "text": "去洗车",
+   "suite": 6,
+   "id": "MT17",
+   "label": "task",
+   "p": 0.95,
+   "core": "洗车",
+   "passed": true,
+   "title": "洗车"
+  }
+ ]
+}

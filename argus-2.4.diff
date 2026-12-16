@@ -1,5 +1,5 @@
 --- /tmp/rige-base/index.html	2026-12-16 20:06:53.711690000 +0800
-+++ index.html	2026-12-16 20:03:58.605690000 +0800
++++ index.html	2026-12-16 22:48:54.460777000 +0800
 @@ -312,6 +312,17 @@
    .quick-menu{right:max(16px,calc(50% - 360px))}
    .calcell{min-height:64px}
@@ -895,7 +895,7 @@
    var t=normalizeText(text);
    if(!t) return [];
    var contentLabel=/(?:内容|议程)\s*:/.test(t);
-@@ -1292,6 +1890,102 @@
+@@ -1292,6 +1890,118 @@
    if(isNotice(t) || numberedContent) return parseNotice(t, base, settings);
    return parseMulti(t, base, settings);
  }
@@ -926,7 +926,7 @@
 +  if(!clause || clause.length<2 || clause.length>30) return null;
 +  if(!m1 || m1.label!=="task" || m1.pTask<0.85) return null;
 +  /* 明显不是个人待办的公告/接龙/身份/过去叙述，直接挡在门外。 */
-+  if(/(接龙|邮箱|@|群文件|称号|祝贺|恭喜|鼓掌|找到了|我是|我叫|这是|那是|扫码|回执)/.test(clause)) return null;
++  if(/(接龙|邮箱|@|群文件|称号|祝贺|恭喜|鼓掌|找到了|我是|我叫|这是|那是|扫码|回执|食堂|午餐|菜谱)/.test(clause)) return null;
 +  if(/(根据|按照).{0,8}(规定|要求)|制度|每月.{0,4}(检查|抽查)|另行通知|抽查/.test(clause)) return null;
 +  if(/(?:已经|已)(?:整理|放|发|交|完成|做|吃|去|收)|^(?:完成了|交了|发了|买了|吃了|去了)/.test(clause)) return null;
 +  var hasTime=/(今天|明天|后天|大后天|昨天|周[一二三四五六日天]|星期[一二三四五六日天]|礼拜|下周|本周|这周|周末|月底|月初|\d{1,2}月|\d{1,2}[日号]|上午|下午|中午|晚上|早上|凌晨|今晚|明晚|元旦)/.test(clause);
@@ -935,14 +935,34 @@
 +  var core=m2 && m2.spans && m2.spans.CORE ? m2.spans.CORE.join("") : "";
 +  var coreClean=core.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,"");
 +  var badTail=/(?:处|室|科|办|老师|主任|校长|园长|师傅|阿姨|叔叔|同学)$/;
-+  var title="";
-+  if(coreClean.length>=3 && coreClean.length<=12 && !badTail.test(coreClean)) title=coreClean;
-+  if(!title){
-+    var fb=cleanTitleFallback(clause);
-+    if(fb && fb.length>=2 && fb.length<=14 && fb!=="通知" && !badTail.test(fb)) title=fb;
-+  }
-+  if(!title) return null;
++  var title=argusAssistTitle(clause, coreClean);
++  if(!title || badTail.test(title)) return null;
 +  return {title:title, core:coreClean};
++}
++function argusAssistCleanTitle(x){
++  x=String(x||"").replace(/^[，,\s]+|[，,\s]+$/g,"");
++  x=x.replace(/^(?:记得|别忘了|别忘记|麻烦|请|帮我|帮忙|顺手|顺便|务必|一定要|需要|应该|要|得|该|先|尽快|抓紧)[，,]?/,"");
++  x=x.replace(/(?:拆下来|拿下来|收起来|放起来)$/,"");
++  x=x.replace(/^帮[\u4e00-\u9fa5]{1,4}(?=[去来拿取买交送洗修做带])/,"");
++  x=x.replace(/[啊吧哈呀哦呢啦，,。；;]+$/,"");
++  return x;
++}
++function argusAssistTitle(clause, coreClean){
++  var st=argusAssistCleanTitle(smartTitleOf(clause));
++  var cc=argusAssistCleanTitle(coreClean);
++  var fb=argusAssistCleanTitle(cleanTitleFallback(clause));
++  var stOk=st && st.length>=2 && st.length<=12 && st.indexOf("，")<0 && !/[把将]/.test(st);
++  var ccOk=cc && cc.length>=2 && cc.length<=12 && cc.indexOf("，")<0 && !/[把将]/.test(cc) && !/(?:去|来|的|了|啦|带|准备|好)$/.test(cc);
++  var fbOk=fb && fb.length>=2 && fb.length<=14 && fb!=="通知" && fb.indexOf("，")<0;
++  var bp=parseBaParts(clause);
++  var bt=bp && bp.v && bp.obj ? argusAssistCleanTitle(bp.v+bp.obj) : "";
++  var baOk=bt && bt.length>=2 && bt.length<=10 && bt.indexOf("，")<0;
++  if(stOk && ccOk && cc.length<=6 && st.length>cc.length && st.slice(st.length-cc.length)===cc) return cc;
++  if(stOk) return st;
++  if(baOk) return bt;
++  if(ccOk) return cc;
++  if(fbOk) return fb;
++  return "";
 +}
 +function argusModelAssist(tasks, leftovers, base){
 +  if(!ArgusModel.isReady() || !argusAssistOn() || !leftovers || !leftovers.length) return {tasks:tasks, leftovers:leftovers};
@@ -978,10 +998,6 @@
 +        var anchor=decideAnchor(clause,{place:place,time:tm});
 +        var cat=categoryOf(clause);
 +        var title=f.title;
-+        if(/[把将]/.test(clause)){
-+          var st=smartTitleOf(clause);
-+          if(st && st.length>=2 && st.length<=title.length+1 && !/[把将]/.test(st)) title=st;
-+        }
 +        var now=Date.now();
 +        built={id:uid(),title:title,raw:clause,note:"",agenda:[],
 +          anchor:anchor,date:date?fmtYMD(date):null,time:tm,endTime:parseTimeRange(clause,per?per[1]:""),place:place,
@@ -998,7 +1014,7 @@
  function taskClauseCount(text, base){
    var t=normalizeText(text);
    var raw=[];
-@@ -1354,8 +2048,386 @@
+@@ -1354,8 +2064,387 @@
    {id:"R061",stage:"S6",fn:"parseAll",what:"对外唯一入口",cases:"全部",since:"1.0"},
    {id:"R062",stage:"S6",fn:"parseMulti",what:"口语自我纠正、并列事项共享日期展开",cases:"life_mx.json",since:"2.0"},
    {id:"R063",stage:"S6",fn:"parseMulti/isCompactIndependentAction",what:"无标点长句补边界；连续省略日期的生活及学校紧凑动作枚举拆分为多任务",cases:"life_*.json; cases_multitask_regression.json",since:"2.0.1"},
@@ -1013,9 +1029,10 @@
 +  {id:"R076",stage:"S1",fn:"parseDate",what:"只写周次（上周/下周/上上周/下下周）落到该周周一",cases:"cases_open_v21.json",since:"2.1"},
 +  {id:"R077",stage:"S1/S2/S3",fn:"cleanTitleFallback/cleanPlace/decideAnchor/categoryOf",what:"2.1.1 语料修复：标题去时间/转述词、老师处地点裁剪、转出与回执锚点、材料/班务/进修类别边界",cases:"七套语料（corpus7）",since:"2.1.1"},
 +  {id:"R078",stage:"S3.5",fn:"openLayerExclude/OPEN_BOILER",what:"开放层套话/日程调整/停课/接龙/咨询排除；被动审核从句与待办状态边界",cases:"七套语料（corpus7）+ 种子集",since:"2.1.1"},
-+  {id:"R079",stage:"S7",fn:"ArgusModel",what:"端侧小模型 argus-mini-0.1 纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
++  {id:"R079",stage:"S7",fn:"ArgusModel",what:"端侧小模型 argus-mini-0.2（约 39 万参数）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
 +  {id:"R080",stage:"S7",fn:"argusShadowRecord/argusShadowStats",what:"影子模式：只比较规则与模型的分歧并本机记录，不改变任何解析结果与界面候选",cases:"tests/run_model_tests.js + E2E",since:"2.2"},
-+  {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"模型补位：规则未成卡的片段，由端侧模型高置信补为待确认候选（不默认勾选、可关闭、不覆盖规则结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"}
++  {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"模型补位：规则未成卡的片段，由端侧模型高置信补为待确认候选（不默认勾选、可关闭、不覆盖规则结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"},
++  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"模型升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"}
  ];
 +/* ================= Argus Mini · 端侧小模型推理（补位 + 影子） =================
 +   权重由 argus-model.js 异步/延后加载，缺失时全部能力自动关闭，规则解析不受影响。
@@ -1072,7 +1089,7 @@
 +  }
 +  function prepare(M){
 +    if(!M||!M.m1||!M.m2) throw new Error("模型结构不完整");
-+    if(M.v!=="argus-mini-0.1") throw new Error("不支持的模型版本："+M.v);
++    if(!/^argus-mini-0\.(1|2)$/.test(String(M.v||""))) throw new Error("不支持的模型版本："+M.v);
 +    var o1={
 +      emb:deq(M.m1.emb),
 +      convs:M.m1.convs.map(function(c){ return {k:c.k,in:c.in,out:c.out,w:deq(c.w),b:c.b.map(Number)}; }),
@@ -1386,18 +1403,18 @@
  /* ================= PARSER END ================= */
  </script>
  <script>
-@@ -1473,8 +2545,8 @@
+@@ -1473,8 +2562,8 @@
    catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
  }
  
 -var APP_VERSION = "V2.0.5";
 -var ARGUS_VERSION = "2.0.4";
-+var APP_VERSION = "V2.3.0";
-+var ARGUS_VERSION = "2.3.0";
++var APP_VERSION = "V2.4.0";
++var ARGUS_VERSION = "2.4.0";
  var state = {
    view:"home",
    quickMenu:false,
-@@ -1484,6 +2556,7 @@
+@@ -1484,6 +2573,7 @@
    drafts:null,
    draftSel:[],
    parseText:"",
@@ -1405,7 +1422,7 @@
    editor:null,
    bb:null,
    manual:null,
-@@ -1532,10 +2605,21 @@
+@@ -1532,10 +2622,21 @@
  function toast(msg){
    var el=document.getElementById("toast");
    if(!el) return;
@@ -1427,7 +1444,7 @@
  function fmtMD(d){ return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
  function weekInfo(d){
    var baseYMD=state.settings.weekOneMonday;
-@@ -1715,6 +2799,13 @@
+@@ -1715,6 +2816,13 @@
      +'<div class="importbox"><textarea id="importText" placeholder="换机迁移：把备份码粘贴到这里，或点右侧 + 选择备份文件" aria-label="粘贴备份码"></textarea><button class="importplus" data-act="importBtn" aria-label="选择备份文件" title="选择备份文件">'+icon("plus",20)+'</button></div>'
      +'<input type="file" id="importFile" accept="application/json,.json" style="display:none">'
      +'<div class="trmeta" style="margin:12px 4px">共 '+state.tasks.length+' 条任务。上次备份：'+(s.lastExport?new Date(s.lastExport).toLocaleDateString():'还没备份过')+'</div>'
@@ -1441,7 +1458,7 @@
      +'<div class="version-area"><button class="version-btn" data-act="versionPress" aria-label="版本 '+APP_VERSION+'，长按查看更新详情">'+APP_VERSION+'</button><button class="version-btn argus-badge" data-act="argusPress" aria-label="阿耳戈斯 '+ARGUS_VERSION+'，长按查看模型档案">'+'✦ 阿耳戈斯 '+ARGUS_VERSION+'</button>'
      +'<div class="version-hint">长按版本号看更新内容，长按徽标看模型档案</div>'
      +'<div class="trmeta">规则解析，完全本地化</div></div>'
-@@ -1759,6 +2850,8 @@
+@@ -1759,6 +2867,8 @@
    else if(state.sheet.type==="day") html=sheetDay();
    else if(state.sheet.type==="version") html=sheetVersion();
    else if(state.sheet.type==="argus") html=sheetArgus();
@@ -1450,19 +1467,20 @@
    var sheet=root.querySelector(".sheet");
    var scroll=sheet?sheet.scrollTop:0;
    var isEditor=state.sheet.type==="editor";
-@@ -1782,6 +2875,11 @@
+@@ -1782,6 +2892,12 @@
  }
  function sheetVersion(){
    var logs=[
++    ["更大的眼睛 · 39 万参数端侧模型","小模型从约 11 万参数扩到 39 万（int8 约 383 KB）。重训数据补上通知、制度、接龙、称谓、祝贺、菜单等硬负例与短祈使正例，并修正语料弱标签把规则漏句误当任务的问题；补位标题也更干净：食堂通知、接龙、制度说明不再误补，“去洗车”“元旦去泡温泉”仍能补成待确认卡。"],
 +    ["模型补位 · 让没见过的小事也有卡","端侧小模型不再只旁路观察：规则没认出的短片段，只要模型以高置信判为任务，就会生成一张“待确认”候选卡——不默认勾选、可编辑、可一键关闭，也不会改动规则已确认的任务。通知、接龙、制度等噪声会被守门条件挡在外面；设置页新增“复制摘要”，可把分歧一键复制发给开发者。"],
-+    ["影子小模型 · 先观察再出手","新增端侧小模型 argus-mini-0.1（约 112k 参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。先以影子模式记录它与规则的分歧；权重缺失自动退回纯规则。"],
++    ["影子小模型 · 先观察再出手","初代端侧小模型 argus-mini-0.1（约 112k 参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。先以影子模式记录它与规则的分歧；权重缺失自动退回纯规则。"],
 +    ["越用越懂你 · 本地学习","手动建卡或改一次标题后，阿耳戈斯会把这句说法、里面的新词和相似句式记在本机：下次同一句直接复用，含新词的句子（社团手册、小蓝本、水费）立即受益。设置里可查看、单条删除或一键清空，全部不上传。"],
 +    ["没认出来的，也不再悄悄消失","粘贴结果下方新增“没认出来的片段”，点一下即可手动建卡并顺手教会它；候选卡分高置信/待确认/可能三档，高置信默认勾选，待确认由你决定。口语里的“别忘了买奶粉”不再被当尾巴裁掉。"],
 +    ["长出词表之外的耳朵","无动词的“周五前教案检查”“明天下午社团活动”、无日期的“别忘了带笔”、把字句“把物业费交一下”“把绘本还给图书馆”都能进候选；“周三家长会已经开过了”“如果下雨就不去了”等叙述与假设继续守住不误报。"],
      ["部分添加 · 格子立刻有新任务","修复解析出多项、只选一项添加后，任务已经保存却不在格子里显示的问题。现在主页与解析结果会一起刷新：已加入的任务立即入格，未加入的卡仍保留，之后可以继续添加。全部添加与存储中途失败的刷新也一并核对。"],
      ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
      ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
-@@ -1795,13 +2893,17 @@
+@@ -1795,13 +2911,18 @@
      ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
    ];
    return sheetHead(APP_VERSION+" 更新详情")
@@ -1474,6 +1492,7 @@
  function sheetArgus(){
    var logs=[
 -    ["今天，生活有了守望者","Argus，希腊神话中永不闭目的百眼巨人。今天，阿耳戈斯 2.0 正式睁开生活之眼：不只守望讲台与班级，也守望宝宝的下一次疫苗、电车的下一次充电，以及一家人说走就走的出发。"],
++    ["Argus 2.4 · 39 万参数的端侧小模型","从 11 万扩到约 39 万参数（int8 约 383 KB，单句推理仍为毫秒级），用更真实的负例重训；只补规则漏掉的短片段、不抢规则结果，待确认与可关闭策略不变。"],
 +    ["Argus 2.3 · 模型补位（有限接管）","模型开始真正出手：只补规则的漏网之鱼，不抢规则已确认的卡片。所有模型候选都标为待确认、默认不勾选，规则结果与本地学习不受影响；可在设置页一键关闭，权重缺席时自动回到纯规则。"],
 +    ["Argus 2.2 · 端侧小模型影子","在规则之外养了一双很小的眼睛：字符级小卷积网络把句子读成概率，再与规则逐分句对照——分歧只记录、不上传，也不抢规则的判断。先观察，攒够证据再谈接管。"],
 +    ["Argus 2.1 · 开放候选 + 个人学习","不再只靠“见过才识别”的封闭词表：默认先给每个子句一次成为候选的机会，再用过去/疑问/假设/否定/天气等闭类线索排除；标题从开放跨度抽取，把字句还原为“动词+对象”；学会的说法只存在本机，越想越顺手。"],
@@ -1482,7 +1501,7 @@
      ["一双眼，看见学校与生活的全部","学校通知、宝宝儿保、电车保养、出游订票、家庭缴费——曾经散落在聊天和记忆里的小事，如今都能被看见、被理解、被放回时间应在的位置。一个引擎，两个世界，一样清醒。"],
      ["我们让它真正听懂中文","「奶粉快没了，明天下班带两罐」「明天，不对，后天去儿保」——它听得出哪句是背景，哪个才是动作；听得懂改口，也分得清出发日期与准备期限。不是机械寻找关键词，而是把人说的话，重新整理成人要做的事。"],
      ["180 次发问，180 次回答","从 1.5 的 24.4%，到 2.0 的 100%：带娃 50、电车 35、出游 40、家庭 40、混合与干扰 15，全部通过。这不是对万能的承诺，而是一次有语料、有评分器、有失败清单的真实进化。"],
-@@ -1814,6 +2916,70 @@
+@@ -1814,6 +2935,70 @@
      +logs.map(function(x){ return '<div class="version-log">'+icon("sparkle",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
      +'<div class="version-foot">不看云端，也能看见生活。<br>模型版本 '+ARGUS_VERSION+'，随应用 '+APP_VERSION+' 发布。长按版本号可查看应用更新详情。</div>';
  }
@@ -1553,7 +1572,7 @@
  function sheetPaste(){
    var d=state.drafts;
    var body='';
-@@ -1836,9 +3002,11 @@
+@@ -1836,9 +3021,11 @@
          +(t.reference?'<span class="chip grey">可能与你无关</span>':'')
          +'</div>'
          +'<div class="praw">'+esc(t.raw.slice(0,70))+'</div>'
@@ -1565,7 +1584,7 @@
        +'<div class="phint" id="draftHint">'+(selN?(d.length>1?'已选 '+selN+' 条，点下面按钮加入':'已选中，可直接点下面按钮加入'):(d.length>1?'点卡片空白处选中任务，可只选一条，也可两条都选':'点卡片空白处选中任务，再点下面按钮加入'))+'</div>'
        +'<div class="rowbtns"><button class="mini ghost" data-act="reparse">'+icon("rotate",16)+'重贴</button><button class="mini primary" id="addDraftsBtn" data-act="addDrafts"'+(selN?'':' disabled')+'>加入选中'+(selN?' · '+selN:'')+'</button></div>';
    }
-@@ -1994,14 +3162,16 @@
+@@ -1994,14 +3181,16 @@
    state.sheet={type:"paste"}; state.drafts=null; state.draftSel=[]; state.parseText=""; renderSheet();
    setTimeout(function(){ var ta=document.getElementById("pasteInput"); if(ta) ta.focus(); },80);
  }
@@ -1585,7 +1604,7 @@
    state.sheet={type:"manual"};
    renderSheet();
  }
-@@ -2030,22 +3200,36 @@
+@@ -2030,22 +3219,36 @@
    state.saving=true;
    try{
      if(!await putTask(task)) return;
@@ -1627,7 +1646,7 @@
  }
  function parseCheck(arr,text,base){
    base=base||TODAY;
-@@ -2074,6 +3258,7 @@
+@@ -2074,6 +3277,7 @@
    try{
      for(var j=0;j<picked.length;j++){
        var t=Object.assign({},list[picked[j]]);
@@ -1635,7 +1654,7 @@
        t.id=uid();
        if(!await putTask(t)){
          var afterFailure=list.filter(function(_,k){ return added.indexOf(k)<0; });
-@@ -2084,6 +3269,9 @@
+@@ -2084,6 +3288,9 @@
        added.push(picked[j]); state.tasks.push(t);
      }
      var n=added.length;
@@ -1645,7 +1664,7 @@
      var remain=list.filter(function(_,k){ return added.indexOf(k)<0; });
      if(remain.length){
        state.drafts=remain;
-@@ -2107,7 +3295,7 @@
+@@ -2107,7 +3314,7 @@
    }else{
      data=JSON.parse(JSON.stringify(state.drafts[ref]));
    }
@@ -1654,7 +1673,7 @@
    state.sheet={type:"editor"};
    renderSheet();
  }
-@@ -2133,7 +3321,12 @@
+@@ -2133,7 +3340,12 @@
    };
    patch.doneAt=patch.status==="done"?(e.data.doneAt||Date.now()):null;
    if(e.kind==="draft"){
@@ -1668,7 +1687,7 @@
      state.sheet=e.back||{type:"paste"};
      renderSheet();
      return;
-@@ -2152,14 +3345,21 @@
+@@ -2152,14 +3364,21 @@
      }
      var t=null;
      for(var i=0;i<state.tasks.length;i++){ if(state.tasks[i].id===e.ref){ t=state.tasks[i]; break; } }
@@ -1691,7 +1710,7 @@
    }finally{
      state.saving=false;
      if(btn&&btn.isConnected) btn.disabled=false;
-@@ -2558,6 +3758,42 @@
+@@ -2558,6 +3777,42 @@
    var el=ev.target.closest("[data-act]");
    if(!el) return;
    var act=el.dataset.act;
@@ -1734,7 +1753,7 @@
    if(act==="versionPress"){ toast("长按版本号查看更新内容"); return; }
    if(act==="argusPress"){ toast("长按徽标查看模型档案"); return; }
    if(act==="openQuickMenu"){ state.quickMenu=!state.quickMenu; renderQuickMenu(); return; }
-@@ -2591,13 +3827,14 @@
+@@ -2591,13 +3846,14 @@
      state.parseText=txt;
      var arr=parseCurrent(txt);
      var chk=parseCheck(arr,txt);
@@ -1750,7 +1769,7 @@
      return;
    }
    if(act==="reparse"){ state.drafts=null; state.draftSel=[]; renderSheet(); return; }
-@@ -2848,6 +4085,7 @@
+@@ -2848,6 +4104,7 @@
        else{ state.tasks.push(t); result.added++; }
      }
      sanitizeImportedSettings(data.settings); saveSettings();
@@ -1758,7 +1777,7 @@
      var msg=result.failed?"导入中断：已写入 "+(result.added+result.updated)+" 条，请重试":"导入完成：新增 "+result.added+" 条，更新 "+result.updated+" 条";
      var skipped=result.invalid+result.older+result.deleted;
      if(skipped) msg+="，跳过 "+skipped+" 条";
-@@ -2896,7 +4134,7 @@
+@@ -2896,7 +4153,7 @@
    if(typeof raw.semesterName==="string") state.settings.semesterName=raw.semesterName.slice(0,40);
    if(Number.isFinite(+raw.lastExport)) state.settings.lastExport=+raw.lastExport;
  }
@@ -1767,7 +1786,7 @@
  function copyText(str,ok,fail){
    if(navigator.clipboard&&navigator.clipboard.writeText){
      navigator.clipboard.writeText(str).then(ok,fail);
-@@ -3003,6 +4241,18 @@
+@@ -3003,6 +4260,18 @@
  setInterval(refreshToday, 60000);
  document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
  window.addEventListener("focus", refreshToday);
@@ -1786,7 +1805,7 @@
  /* PWA：HTTPS/localhost 下注册 Service Worker；file:// 直接打开时不影响原有用法 */
  if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
    window.addEventListener("load", function(){
-@@ -3011,5 +4261,6 @@
+@@ -3011,5 +4280,6 @@
  }
  /* ================= UI END ================= */
  </script>
@@ -1794,13 +1813,13 @@
  </body>
  </html>
 --- /tmp/rige-base/sw.js	2026-12-16 20:06:53.713690000 +0800
-+++ sw.js	2026-12-16 20:03:33.682690000 +0800
++++ sw.js	2026-12-16 22:48:54.461777000 +0800
 @@ -2,10 +2,11 @@
   * 部署新版本时：改 CACHE_NAME 里的版本号（例如 v13-1），再发布。
   * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
   */
 -const CACHE_NAME = "rige-pwa-v2-0-5";
-+const CACHE_NAME = "rige-pwa-v2-3-0";
++const CACHE_NAME = "rige-pwa-v2-4-0";
  const APP_SHELL = [
    "./index.html",
    "./manifest.webmanifest",
