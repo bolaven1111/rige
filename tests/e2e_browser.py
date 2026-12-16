@@ -47,7 +47,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V2.2.0" in body and "2.2.0" in body, "设置页显示 V2.2.0 / 阿耳戈斯 2.2.0", body[:120])
+        check("V2.3.0" in body and "2.3.0" in body, "设置页显示 V2.3.0 / 阿耳戈斯 2.3.0", body[:120])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -74,8 +74,37 @@ def main():
         check("奶粉快没了" not in sel2, "低置信候选不默认勾选", sel2)
         why = pg.locator("#draftCards .pwhy").all_text_contents()
         check(any("依据" in w for w in why), "候选卡展示依据", why)
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
 
-        # 3) 未识别片段 → 手动建卡 → 学习 → 下次自动识别
+        # 2.5) 模型补位：默认开启，规则漏掉的短句生成待确认卡；可关闭
+        open_parse("去洗车")
+        as_cards = pg.locator("#draftCards .pcard .ptitle").all_text_contents()
+        check(as_cards == ["洗车"], "模型补位为规则漏掉的短句生成候选", as_cards)
+        check(pg.locator("#draftCards .pcard.sel").count() == 0, "模型补位候选不默认勾选")
+        as_why = pg.locator("#draftCards .pwhy").all_text_contents()
+        check(any("模型补位" in w for w in as_why), "模型补位候选标注依据", as_why)
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
+        pg.locator('[data-act="openQuickMenu"]').first.click()
+        pg.wait_for_timeout(120)
+        pg.locator('[data-act="openSettings"]').first.click()
+        pg.wait_for_timeout(180)
+        st_body = pg.locator("#app").inner_text()
+        check("模型补位：已开启" in st_body, "设置页显示模型补位默认开启", st_body[-200:])
+        pg.locator('[data-act="toggleAssist"]').first.click()
+        pg.wait_for_timeout(150)
+        check("模型补位：已关闭" in pg.locator("#app").inner_text(), "设置页可关闭模型补位")
+        pg.locator('[data-act="backHome"]').first.click()
+        pg.wait_for_timeout(150)
+        open_parse("小蓝本放书包里，明天下午社团活动")
+        lo_after_off = pg.locator(".unknown-box .cand").all_text_contents()
+        check(pg.locator("#draftCards .pcard").count() >= 1 and any("小蓝本" in x for x in lo_after_off),
+              "关闭模型补位后规则漏掉的片段仍进未识别区",
+              (pg.locator("#draftCards .pcard .ptitle").all_text_contents(), lo_after_off))
+        pg.wait_for_timeout(100)
+
+        # 3) 未识别片段 → 手动建卡 → 学习 → 下次自动识别（保持模型补位关闭，保证片段留在未识别区）
         pg.locator('[data-act="reparse"]').click()
         pg.wait_for_timeout(100)
         pg.fill("#pasteInput", "小蓝本放书包里，明天下午社团活动")
@@ -142,17 +171,27 @@ def main():
         bj = json.loads(payload)
         check("personal" in bj and "tasks" in bj, "备份载荷包含学习数据")
 
-        # 5.5) 小模型影子模式：已加载、有观察、有面板、可导出、可清空
+        # 5.5) 小模型补位与影子：已加载、有观察、可复制摘要、可导出、可清空
         st_text = pg.locator("#app").inner_text()
-        check("已加载 argus-mini-0.1" in st_text and "影子" in st_text, "设置页显示小模型已加载与影子摘要", st_text[-200:])
+        check("已加载 argus-mini-0.1" in st_text and "模型补位" in st_text, "设置页显示小模型已加载与补位状态", st_text[-200:])
+        check("模型补位：已关闭" in st_text, "步骤3关闭的模型补位状态保持")
+        pg.locator('[data-act="toggleAssist"]').first.click()
+        pg.wait_for_timeout(150)
+        check("模型补位：已开启" in pg.locator("#app").inner_text(), "设置页可重新开启模型补位")
         sh_stats = pg.evaluate("argusShadowStats()")
         check(sh_stats["clauses"] > 0, "解析后影子模式已观察分句", sh_stats)
         sh_raw = pg.evaluate("localStorage.getItem('rige_model_shadow_v1')")
         check(bool(sh_raw), "影子记录写入本机 localStorage")
+        check(pg.locator('[data-act="copyShadow"]').count() >= 1, "设置页提供复制摘要入口")
         pg.locator('[data-act="openShadow"]').first.click()
         pg.wait_for_timeout(200)
         sh_sheet = pg.locator("#sheet-root").inner_text()
-        check("小模型影子" in sh_sheet and ("规则：" in sh_sheet or "还没有分歧记录" in sh_sheet), "影子分歧记录面板可查看", sh_sheet[:160])
+        check("小模型" in sh_sheet and ("规则：" in sh_sheet or "还没有分歧记录" in sh_sheet), "分歧记录面板可查看", sh_sheet[:160])
+        check(pg.locator('#sheet-root [data-act="copyShadow"]').count() == 1, "分歧面板提供复制摘要按钮")
+        pg.locator('#sheet-root [data-act="copyShadow"]').click()
+        pg.wait_for_timeout(300)
+        copy_toast = pg.locator("#toast").inner_text()
+        check(("摘要已复制" in copy_toast) or ("复制失败" in copy_toast), "复制摘要给出明确反馈", copy_toast)
         with pg.expect_download() as dl_info:
             pg.locator('#sheet-root [data-act="exportShadow"]').click()
         dl = dl_info.value

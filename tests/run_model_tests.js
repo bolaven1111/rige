@@ -1,4 +1,4 @@
-/* 日格 Argus 2.2 端侧小模型 + 影子模式测试（无依赖）
+/* 日格 Argus 2.3 端侧小模型 + 模型补位测试（无依赖）
  * 运行：node tests/run_model_tests.js
  * 覆盖：权重文件规格、JS 推理与训练端一致性、槽位输出、影子只记录不改结果、缺失权重降级、静态接入检查。
  */
@@ -23,7 +23,7 @@ function makeEnv(){
     __store:store
   };
   vm.createContext(ctx);
-  vm.runInContext(parserSrc+";this.__api={ArgusModel:ArgusModel,parseAll:parseAll,parseAllDetail:parseAllDetail,argusShadowStats:argusShadowStats,argusShadowData:argusShadowData,argusShadowClear:argusShadowClear,ARGUS_RULES:ARGUS_RULES};",ctx);
+  vm.runInContext(parserSrc+";this.__api={ArgusModel:ArgusModel,parseAll:parseAll,parseAllDetail:parseAllDetail,argusShadowStats:argusShadowStats,argusShadowData:argusShadowData,argusShadowClear:argusShadowClear,argusAssistOn:argusAssistOn,argusAssistSet:argusAssistSet,argusShadowSummaryText:argusShadowSummaryText,ARGUS_RULES:ARGUS_RULES};",ctx);
   return ctx;
 }
 var BASE=new Date(2026,11,14);
@@ -38,9 +38,9 @@ var BASE=new Date(2026,11,14);
   ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
   ok(/<script defer src="\.\/argus-model\.js"><\/script>/.test(html),"index.html 以 defer 引入权重文件");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v2-2-0")>=0,"Service Worker 预缓存权重并升版本");
-  var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"; });
-  ok(rules.length===2,"ARGUS_RULES 登记 R079/R080");
+  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v2-3-0")>=0,"Service Worker 预缓存权重并升版本");
+  var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"; });
+  ok(rules.length===3,"ARGUS_RULES 登记 R079/R080/R081");
 })();
 
 /* 2. 缺失权重：自动降级，规则与影子记录都不受影响 */
@@ -120,6 +120,31 @@ ok(A.ArgusModel.info().version==="argus-mini-0.1","info 返回版本");
   ok(st3.clauses===0 && st3.parses===0 && !env.__store["rige_model_shadow_v1"],"清空影子记录生效");
 })();
 
+/* 5.5 模型补位：规则漏掉的片段由模型补成待确认候选，可关闭，不碰规则结果 */
+(function(){
+  ok(A.argusAssistOn()===true,"模型补位默认开启");
+  var hi=A.parseAllDetail("明天下午三点到教务处交教案",BASE,{});
+  ok(hi.tasks.length===1 && hi.tasks[0].title==="交教案" && hi.tasks[0]._argus && hi.tasks[0]._argus.tier==="high",
+     "规则高置信任务保持原样，不被模型改写",JSON.stringify(hi.tasks.map(function(t){return [t.title,t._argus&&t._argus.tier];})));
+  var as=A.parseAllDetail("去洗车",BASE,{});
+  ok(as.tasks.length===1 && as.tasks[0].title==="洗车" && as.tasks[0]._argus.tier==="mid" && /模型补位/.test(as.tasks[0]._argus.why.join("")),
+     "模型高置信补位生成待确认候选（不默认勾选）",JSON.stringify(as.tasks.map(function(t){return [t.title,t._argus];})));
+  ok(as.leftovers.length===0,"已被模型补位的片段不重复留在未识别区");
+  var ny=A.parseAllDetail("去学滑雪",BASE,{});
+  ok(ny.tasks.length===1 && ny.tasks[0].title==="学滑雪" && ny.tasks[0]._argus.tier==="mid",
+     "模型补位生成干净标题（去学滑雪→学滑雪）",JSON.stringify(ny.tasks[0]&&[ny.tasks[0].title,ny.tasks[0].date]));
+  var noise=A.parseAllDetail("根据学校规定，教案每月检查一次",BASE,{});
+  ok(noise.tasks.length===0 && noise.leftovers.length===1,"守门条件挡住制度类噪声");
+  var junk=A.parseAllDetail("后勤处",BASE,{});
+  ok(junk.tasks.length===0 && junk.leftovers.length===1,"守门条件挡住无动作碎片");
+  A.argusAssistSet(false);
+  var off=A.parseAllDetail("去洗车",BASE,{});
+  ok(off.tasks.length===0 && off.leftovers.length===1,"关闭模型补位后回到纯影子观察");
+  A.argusAssistSet(true);
+  var sum=A.argusShadowSummaryText();
+  ok(/观察分句 /.test(sum) && /模型补位/.test(sum) && /差异：/.test(sum),"复制摘要包含统计与补位状态",sum.slice(0,80));
+})();
+
 /* 6. 在七套语料上跑影子对照（只统计，不改回归结果） */
 (function(){
   A.argusShadowClear();
@@ -141,7 +166,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.1","info 返回版本");
 })();
 
 console.log("========================================");
-console.log("Argus 2.2 模型影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 2.3 模型补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
 else console.log("全部通过 ✓");
 process.exit(failed?1:0);
