@@ -1,5 +1,5 @@
 --- /tmp/rige-base/index.html	2026-12-16 20:06:53.711690000 +0800
-+++ index.html	2026-12-16 22:48:54.460777000 +0800
++++ index.html	2026-12-16 22:59:00.580777000 +0800
 @@ -312,6 +312,17 @@
    .quick-menu{right:max(16px,calc(50% - 360px))}
    .calcell{min-height:64px}
@@ -18,6 +18,15 @@
  </style>
  </head>
  <body>
+@@ -321,7 +332,7 @@
+ <div id="toast" class="toast"></div>
+ <script>
+ /* ================= PARSER START =================
+-   阿耳戈斯 Argus · 本地规则解析引擎（流水线自上而下，数据单向流动）
++   阿耳戈斯 Argus · 守卫 Guard 规则解析引擎（流水线自上而下，数据单向流动）
+      S0 规范化与通用工具   normalizeText / stripListNo / 日期与中文数字工具
+      S1 要素抽取          parseDate / parseTime / parseTimeRange / parsePlace / categoryOf
+      S2 标题提炼          findObj / objAllowed / titleOf / cleanSegment
 @@ -428,6 +439,12 @@
      if(weekendOff===0 && base.getDay()===0) weekendTarget=dayAdd(weekendTarget,1);
      return {date:weekendTarget,text:m[0]};
@@ -875,7 +884,7 @@
        batchId:"", createdAt:now, updatedAt:now
      });
 +    var pushed=res[res.length-1];
-+    if(legacy) pushed._argus={tier:"high",why:["规则命中"],score:3};
++    if(legacy) pushed._argus={tier:"high",why:["守卫命中"],score:3};
 +    else pushed._argus={tier:open.tier,why:open.why,score:open.score};
 +    if(!legacy) pushed._argusNew=1;
    });
@@ -905,16 +914,16 @@
 +  var leftovers=_argusLeftovers.slice(0,8);
 +  try{
 +    if(typeof ArgusModel!=="undefined" && ArgusModel.isReady()){
-+      /* 2.2 影子观察：记录规则与模型的分歧，供后续迭代；不影响下面模型补位的输入。 */
++      /* 2.2 影子观察：记录守卫 Guard 与 mini 的分歧，供后续迭代；不影响下面 mini 补位的输入。 */
 +      argusShadowRecord(text, base);
-+      /* 2.3 模型补位：规则漏掉的片段，由模型高置信补为“待确认”候选；可关闭，不覆盖规则结果。 */
++      /* 2.3 mini 补位：守卫漏掉的片段，由 mini 高置信补为“待确认”候选；可关闭，不覆盖守卫结果。 */
 +      var assisted=argusModelAssist(tasks, leftovers, base);
 +      tasks=assisted.tasks; leftovers=assisted.leftovers;
 +    }
 +  }catch(e){}
 +  return {tasks:tasks, leftovers:leftovers};
 +}
-+/* ---------- 2.3 模型补位：有限接管，只补规则的漏网之鱼 ---------- */
++/* ---------- 2.3 mini 补位：有限接管，只补守卫的漏网之鱼 ---------- */
 +var ARGUS_ASSIST_KEY="rige_model_assist_v1";
 +function argusAssistOn(){
 +  try{ return localStorage.getItem(ARGUS_ASSIST_KEY)!=="0"; }catch(e){ return true; }
@@ -1003,7 +1012,7 @@
 +          anchor:anchor,date:date?fmtYMD(date):null,time:tm,endTime:parseTimeRange(clause,per?per[1]:""),place:place,
 +          category:cat,tags:[],priority:1,status:"todo",doneAt:null,leadDays:null,repeat:null,source:"parsed",relevant:true,reference:false,
 +          batchId:batch,createdAt:now,updatedAt:now,
-+          _argus:{tier:"mid",why:["模型补位 "+Math.round(m1.pTask*100)+"%"],score:Math.round(m1.pTask*100)/100},_argusNew:1};
++          _argus:{tier:"mid",why:["mini 补位 "+Math.round(m1.pTask*100)+"%"],score:Math.round(m1.pTask*100)/100},_argusNew:1};
 +      }
 +    }catch(e){}
 +    if(built) tasks.push(built);
@@ -1029,10 +1038,10 @@
 +  {id:"R076",stage:"S1",fn:"parseDate",what:"只写周次（上周/下周/上上周/下下周）落到该周周一",cases:"cases_open_v21.json",since:"2.1"},
 +  {id:"R077",stage:"S1/S2/S3",fn:"cleanTitleFallback/cleanPlace/decideAnchor/categoryOf",what:"2.1.1 语料修复：标题去时间/转述词、老师处地点裁剪、转出与回执锚点、材料/班务/进修类别边界",cases:"七套语料（corpus7）",since:"2.1.1"},
 +  {id:"R078",stage:"S3.5",fn:"openLayerExclude/OPEN_BOILER",what:"开放层套话/日程调整/停课/接龙/咨询排除；被动审核从句与待办状态边界",cases:"七套语料（corpus7）+ 种子集",since:"2.1.1"},
-+  {id:"R079",stage:"S7",fn:"ArgusModel",what:"端侧小模型 argus-mini-0.2（约 39 万参数）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
-+  {id:"R080",stage:"S7",fn:"argusShadowRecord/argusShadowStats",what:"影子模式：只比较规则与模型的分歧并本机记录，不改变任何解析结果与界面候选",cases:"tests/run_model_tests.js + E2E",since:"2.2"},
-+  {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"模型补位：规则未成卡的片段，由端侧模型高置信补为待确认候选（不默认勾选、可关闭、不覆盖规则结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"},
-+  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"模型升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"}
++  {id:"R079",stage:"S7",fn:"ArgusModel",what:"mini（端侧小模型 argus-mini-0.2，约 39 万参数）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
++  {id:"R080",stage:"S7",fn:"argusShadowRecord/argusShadowStats",what:"影子模式：只比较守卫 Guard 与 mini 的分歧并本机记录，不改变任何解析结果与界面候选",cases:"tests/run_model_tests.js + E2E",since:"2.2"},
++  {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"mini 补位：守卫 Guard 未成卡的片段，由 mini 高置信补为待确认候选（不默认勾选、可关闭、不覆盖守卫结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"},
++  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"mini 升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"}
  ];
 +/* ================= Argus Mini · 端侧小模型推理（补位 + 影子） =================
 +   权重由 argus-model.js 异步/延后加载，缺失时全部能力自动关闭，规则解析不受影响。
@@ -1386,15 +1395,15 @@
 +function argusShadowSummaryText(){
 +  var mi=ArgusModel.info(), st=argusShadowStats(), d=argusShadowData();
 +  var lines=[];
-+  lines.push("日格 "+(typeof APP_VERSION!=="undefined"?APP_VERSION:"")+" · Argus "+(typeof ARGUS_VERSION!=="undefined"?ARGUS_VERSION:"")+" · 模型 "+(mi.ready?mi.version:"未加载")+" · 模型补位："+(argusAssistOn()?"已开启":"已关闭"));
-+  lines.push("观察分句 "+st.clauses+"；任务一致 "+st.taskAgreeRate+"%（规则独判 "+st.taskRuleOnly+" / 模型独判 "+st.taskModelOnly+"）；差异：日期 "+st.dateDiff+" 时间 "+st.timeDiff+" 地点 "+st.placeDiff+" 标题 "+st.titleDiff+"；分歧记录 "+st.recordCount+" 条");
++  lines.push("日格 "+(typeof APP_VERSION!=="undefined"?APP_VERSION:"")+" · Argus "+(typeof ARGUS_VERSION!=="undefined"?ARGUS_VERSION:"")+" · mini "+(mi.ready?mi.version:"未加载")+" · mini 补位："+(argusAssistOn()?"已开启":"已关闭"));
++  lines.push("观察分句 "+st.clauses+"；任务一致 "+st.taskAgreeRate+"%（守卫独判 "+st.taskRuleOnly+" / mini 独判 "+st.taskModelOnly+"）；差异：日期 "+st.dateDiff+" 时间 "+st.timeDiff+" 地点 "+st.placeDiff+" 标题 "+st.titleDiff+"；分歧记录 "+st.recordCount+" 条");
 +  var recs=(d.records||[]).slice().reverse().slice(0,12);
 +  if(recs.length){
 +    lines.push("最近分歧：");
 +    recs.forEach(function(x,i){
 +      var rule=x.ruleTask?("任务「"+x.ruleTitle+"」"):"非任务";
 +      var model=ARGUS_LABEL_ZH[x.modelLabel]+" "+Math.round((x.modelP||0)*100)+"%"+(x.modelCore?("「"+x.modelCore+"」"):"");
-+      lines.push((i+1)+". "+x.text+" | 规则："+rule+" | 模型："+model+" | 差异："+shadowDiffTags(x));
++      lines.push((i+1)+". "+x.text+" | 守卫："+rule+" | mini："+model+" | 差异："+shadowDiffTags(x));
 +    });
 +  }
 +  return lines.join("\n");
@@ -1409,8 +1418,8 @@
  
 -var APP_VERSION = "V2.0.5";
 -var ARGUS_VERSION = "2.0.4";
-+var APP_VERSION = "V2.4.0";
-+var ARGUS_VERSION = "2.4.0";
++var APP_VERSION = "V3.0.0";
++var ARGUS_VERSION = "3.0.0";
  var state = {
    view:"home",
    quickMenu:false,
@@ -1444,20 +1453,24 @@
  function fmtMD(d){ return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
  function weekInfo(d){
    var baseYMD=state.settings.weekOneMonday;
-@@ -1715,6 +2816,13 @@
+@@ -1715,9 +2816,16 @@
      +'<div class="importbox"><textarea id="importText" placeholder="换机迁移：把备份码粘贴到这里，或点右侧 + 选择备份文件" aria-label="粘贴备份码"></textarea><button class="importplus" data-act="importBtn" aria-label="选择备份文件" title="选择备份文件">'+icon("plus",20)+'</button></div>'
      +'<input type="file" id="importFile" accept="application/json,.json" style="display:none">'
      +'<div class="trmeta" style="margin:12px 4px">共 '+state.tasks.length+' 条任务。上次备份：'+(s.lastExport?new Date(s.lastExport).toLocaleDateString():'还没备份过')+'</div>'
 +    +'<div class="sect"><span>阿耳戈斯 · 我的学习</span></div>'
 +    +'<div class="rowbtns"><button class="mini" data-act="openLearn">'+icon("sparkle",16)+'学习记录</button></div>'
 +    +'<div class="trmeta" style="margin:8px 4px">'+esc(Personal.summary())+'</div>'
-+    +'<div class="sect"><span>阿耳戈斯 · 小模型（实验）</span></div>'
++    +'<div class="sect"><span>阿耳戈斯 · mini（实验）</span></div>'
 +    +'<div class="rowbtns"><button class="mini" data-act="openShadow">'+icon("sparkle",16)+'分歧记录</button><button class="mini ghost" data-act="copyShadow">'+icon("clipboard",16)+'复制摘要</button></div>'
-+    +'<div class="rowbtns"><button class="mini" data-act="toggleAssist">'+'模型补位：'+(argusAssistOn()?"已开启":"已关闭")+'</button><button class="mini ghost" data-act="exportShadow">'+icon("upload",16)+'导出</button><button class="mini ghost" data-act="clearShadow">'+icon("trash",16)+'清空</button></div>'
++    +'<div class="rowbtns"><button class="mini" data-act="toggleAssist">'+'mini 补位：'+(argusAssistOn()?"已开启":"已关闭")+'</button><button class="mini ghost" data-act="exportShadow">'+icon("upload",16)+'导出</button><button class="mini ghost" data-act="clearShadow">'+icon("trash",16)+'清空</button></div>'
 +    +'<div class="trmeta" style="margin:8px 4px">'+esc(shadowStatusText())+'</div>'
      +'<div class="version-area"><button class="version-btn" data-act="versionPress" aria-label="版本 '+APP_VERSION+'，长按查看更新详情">'+APP_VERSION+'</button><button class="version-btn argus-badge" data-act="argusPress" aria-label="阿耳戈斯 '+ARGUS_VERSION+'，长按查看模型档案">'+'✦ 阿耳戈斯 '+ARGUS_VERSION+'</button>'
      +'<div class="version-hint">长按版本号看更新内容，长按徽标看模型档案</div>'
-     +'<div class="trmeta">规则解析，完全本地化</div></div>'
+-    +'<div class="trmeta">规则解析，完全本地化</div></div>'
++    +'<div class="trmeta">守卫 Guard 规则解析 · mini 端侧模型 · 完全本地化</div></div>'
+     +'</div>';
+ }
+ function renderQuickMenu(){
 @@ -1759,6 +2867,8 @@
    else if(state.sheet.type==="day") html=sheetDay();
    else if(state.sheet.type==="version") html=sheetVersion();
@@ -1467,20 +1480,21 @@
    var sheet=root.querySelector(".sheet");
    var scroll=sheet?sheet.scrollTop:0;
    var isEditor=state.sheet.type==="editor";
-@@ -1782,6 +2892,12 @@
+@@ -1782,6 +2892,13 @@
  }
  function sheetVersion(){
    var logs=[
-+    ["更大的眼睛 · 39 万参数端侧模型","小模型从约 11 万参数扩到 39 万（int8 约 383 KB）。重训数据补上通知、制度、接龙、称谓、祝贺、菜单等硬负例与短祈使正例，并修正语料弱标签把规则漏句误当任务的问题；补位标题也更干净：食堂通知、接龙、制度说明不再误补，“去洗车”“元旦去泡温泉”仍能补成待确认卡。"],
-+    ["模型补位 · 让没见过的小事也有卡","端侧小模型不再只旁路观察：规则没认出的短片段，只要模型以高置信判为任务，就会生成一张“待确认”候选卡——不默认勾选、可编辑、可一键关闭，也不会改动规则已确认的任务。通知、接龙、制度等噪声会被守门条件挡在外面；设置页新增“复制摘要”，可把分歧一键复制发给开发者。"],
-+    ["影子小模型 · 先观察再出手","初代端侧小模型 argus-mini-0.1（约 112k 参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。先以影子模式记录它与规则的分歧；权重缺失自动退回纯规则。"],
++    ["V3.0 · 守卫 Guard 与 mini 正式就位","给两位搭档定下名字：规则解析引擎叫「守卫 Guard」，端侧小模型叫「mini」。守卫负责识别、切分与全部后处理；mini 只在守卫漏掉的片段上高置信补位，并持续记录两者的分歧。阿耳戈斯模型号随之升到 3.0。"],
++    ["更大的眼睛 · 39 万参数 mini","mini 从约 11 万参数扩到 39 万（int8 约 383 KB）。重训数据补上通知、制度、接龙、称谓、祝贺、菜单等硬负例与短祈使正例，并修正语料弱标签把守卫漏句误当任务的问题；补位标题也更干净：食堂通知、接龙、制度说明不再误补，“去洗车”“元旦去泡温泉”仍能补成待确认卡。"],
++    ["mini 补位 · 让没见过的小事也有卡","mini 不再只旁路观察：守卫没认出的短片段，只要 mini 以高置信判为任务，就会生成一张“待确认”候选卡——不默认勾选、可编辑、可一键关闭，也不会改动守卫已确认的任务。通知、接龙、制度等噪声会被守门条件挡在外面；设置页新增“复制摘要”，可把分歧一键复制发给开发者。"],
++    ["影子观察 · 先观察再出手","初代端侧小模型 argus-mini-0.1（约 112k 参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。先以影子模式记录它与守卫的分歧；权重缺失自动退回纯守卫。"],
 +    ["越用越懂你 · 本地学习","手动建卡或改一次标题后，阿耳戈斯会把这句说法、里面的新词和相似句式记在本机：下次同一句直接复用，含新词的句子（社团手册、小蓝本、水费）立即受益。设置里可查看、单条删除或一键清空，全部不上传。"],
 +    ["没认出来的，也不再悄悄消失","粘贴结果下方新增“没认出来的片段”，点一下即可手动建卡并顺手教会它；候选卡分高置信/待确认/可能三档，高置信默认勾选，待确认由你决定。口语里的“别忘了买奶粉”不再被当尾巴裁掉。"],
 +    ["长出词表之外的耳朵","无动词的“周五前教案检查”“明天下午社团活动”、无日期的“别忘了带笔”、把字句“把物业费交一下”“把绘本还给图书馆”都能进候选；“周三家长会已经开过了”“如果下雨就不去了”等叙述与假设继续守住不误报。"],
      ["部分添加 · 格子立刻有新任务","修复解析出多项、只选一项添加后，任务已经保存却不在格子里显示的问题。现在主页与解析结果会一起刷新：已加入的任务立即入格，未加入的卡仍保留，之后可以继续添加。全部添加与存储中途失败的刷新也一并核对。"],
      ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
      ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
-@@ -1795,13 +2911,18 @@
+@@ -1795,25 +2912,86 @@
      ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
    ];
    return sheetHead(APP_VERSION+" 更新详情")
@@ -1492,44 +1506,47 @@
  function sheetArgus(){
    var logs=[
 -    ["今天，生活有了守望者","Argus，希腊神话中永不闭目的百眼巨人。今天，阿耳戈斯 2.0 正式睁开生活之眼：不只守望讲台与班级，也守望宝宝的下一次疫苗、电车的下一次充电，以及一家人说走就走的出发。"],
-+    ["Argus 2.4 · 39 万参数的端侧小模型","从 11 万扩到约 39 万参数（int8 约 383 KB，单句推理仍为毫秒级），用更真实的负例重训；只补规则漏掉的短片段、不抢规则结果，待确认与可关闭策略不变。"],
-+    ["Argus 2.3 · 模型补位（有限接管）","模型开始真正出手：只补规则的漏网之鱼，不抢规则已确认的卡片。所有模型候选都标为待确认、默认不勾选，规则结果与本地学习不受影响；可在设置页一键关闭，权重缺席时自动回到纯规则。"],
-+    ["Argus 2.2 · 端侧小模型影子","在规则之外养了一双很小的眼睛：字符级小卷积网络把句子读成概率，再与规则逐分句对照——分歧只记录、不上传，也不抢规则的判断。先观察，攒够证据再谈接管。"],
-+    ["Argus 2.1 · 开放候选 + 个人学习","不再只靠“见过才识别”的封闭词表：默认先给每个子句一次成为候选的机会，再用过去/疑问/假设/否定/天气等闭类线索排除；标题从开放跨度抽取，把字句还原为“动词+对象”；学会的说法只存在本机，越想越顺手。"],
-+    ["三档候选 · 把选择权还给你","高置信默认勾选，待确认与可能保留在列表里但不替你决定；未识别的片段单独列出，一点即可手动建卡。旧规则命中的任务保持原样，新增的开放层只负责把漏掉的捡回来。"],
-+    ["今天，生活有了守望者","Argus，希腊神话中永不闭目的百眼巨人。今天，阿耳戈斯 2.1 睁开更开放的生活之眼：不只守望讲台与班级，也守望宝宝的下一次疫苗、电车的下一次充电，以及一家人说走就走的出发。"],
-     ["一双眼，看见学校与生活的全部","学校通知、宝宝儿保、电车保养、出游订票、家庭缴费——曾经散落在聊天和记忆里的小事，如今都能被看见、被理解、被放回时间应在的位置。一个引擎，两个世界，一样清醒。"],
-     ["我们让它真正听懂中文","「奶粉快没了，明天下班带两罐」「明天，不对，后天去儿保」——它听得出哪句是背景，哪个才是动作；听得懂改口，也分得清出发日期与准备期限。不是机械寻找关键词，而是把人说的话，重新整理成人要做的事。"],
-     ["180 次发问，180 次回答","从 1.5 的 24.4%，到 2.0 的 100%：带娃 50、电车 35、出游 40、家庭 40、混合与干扰 15，全部通过。这不是对万能的承诺，而是一次有语料、有评分器、有失败清单的真实进化。"],
-@@ -1814,6 +2935,70 @@
+-    ["一双眼，看见学校与生活的全部","学校通知、宝宝儿保、电车保养、出游订票、家庭缴费——曾经散落在聊天和记忆里的小事，如今都能被看见、被理解、被放回时间应在的位置。一个引擎，两个世界，一样清醒。"],
+-    ["我们让它真正听懂中文","「奶粉快没了，明天下班带两罐」「明天，不对，后天去儿保」——它听得出哪句是背景，哪个才是动作；听得懂改口，也分得清出发日期与准备期限。不是机械寻找关键词，而是把人说的话，重新整理成人要做的事。"],
+-    ["180 次发问，180 次回答","从 1.5 的 24.4%，到 2.0 的 100%：带娃 50、电车 35、出游 40、家庭 40、混合与干扰 15，全部通过。这不是对万能的承诺，而是一次有语料、有评分器、有失败清单的真实进化。"],
+-    ["走向新生活，也没有忘记来路","学校主测试、多任务与 1.5 专项保持全绿，60 条公开挑战语核心指标与冻结基线一致。新的能力，不以牺牲旧的可靠为代价；每次动模型，全量回归缺一不可。"],
+-    ["零云端，是我们最骄傲的底气","不联网、不上传、不调用任何云端 AI。没有遥远的数据中心，没有隐藏的订阅费用，任务数据从不出你的手机。断网时，它依然清醒；沉默时，它依然可靠。"],
+-    ["三十三律 · 复杂，但绝不混沌","六阶段流水线、33 条登记规则，每条都有职责、守护语料与出生版本。百眼全视，不靠黑魔法；每一次判断都有来路，每一次成长都有据可查。"]
++    ["Argus 3.0 · 守卫 Guard × mini","正式给两位搭档命名：守卫 Guard 是规则解析引擎，负责识别、切分、标题清洗与全部后处理；mini 是端侧小模型，只补守卫漏掉的短片段，并记录两者的分歧。分工清楚，各守其位。"],
++    ["Argus 2.4 · 更大也更克制的 mini","mini 参数从 11 万扩到约 39 万（int8 约 383 KB），用通知、制度、接龙、称谓、菜单等硬负例重训；误补明显收敛，补位标题更干净，仍坚持“只补守卫漏掉的、待确认不默认勾选、可随时关闭”。"],
++    ["Argus 2.3 · mini 补位（有限接管）","mini 开始真正出手：仅对守卫未成卡的片段，高置信判为任务时生成“待确认”候选，不抢守卫已确认的卡片；可编辑、可关闭，权重缺席时自动退回纯守卫。"],
++    ["Argus 2.1 · 开放候选 + 个人学习","不再只靠“见过才识别”的封闭词表：未命中的子句也有一次成为候选的机会，再用过去/疑问/假设/否定等线索排除；未识别片段可一键手动建卡，并在本机记住你的说法。"]
+   ];
+   return sheetHead("阿耳戈斯 Argus "+ARGUS_VERSION+" · 模型档案")
+     +'<div class="version-hero"><div class="version-big">Argus</div><div class="version-sub">阿耳戈斯 '+ARGUS_VERSION+' · 为中文生活而生</div></div>'
      +logs.map(function(x){ return '<div class="version-log">'+icon("sparkle",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
      +'<div class="version-foot">不看云端，也能看见生活。<br>模型版本 '+ARGUS_VERSION+'，随应用 '+APP_VERSION+' 发布。长按版本号可查看应用更新详情。</div>';
  }
 +function shadowStatusText(){
 +  var mi=ArgusModel.info();
-+  if(!mi.ready) return "未加载模型权重"+(mi.err?("："+mi.err):"（缺少 argus-model.js 时规则解析照常工作）");
++  if(!mi.ready) return "未加载 mini 权重"+(mi.err?("："+mi.err):"（缺少 argus-model.js 时守卫 Guard 照常工作）");
 +  var st=argusShadowStats();
 +  var head="已加载 "+mi.version+" · "+Math.round(mi.params/1000)+"k 参数 · int8 "+Math.round(mi.qbytes/1024)+" KB";
-+  var assist=argusAssistOn()?"模型补位已开启（规则漏掉的片段会生成待确认卡片）":"模型补位已关闭（只保留影子观察）";
++  var assist=argusAssistOn()?"mini 补位已开启（守卫漏掉的片段会生成待确认卡片）":"mini 补位已关闭（只保留影子观察）";
 +  if(!st.clauses) return head+"；"+assist+"。解析一段文字后这里会出现比较结果。";
-+  return head+"；"+assist+"；影子已观察 "+st.clauses+" 个分句，任务判定一致 "+st.taskAgreeRate+"%，分歧记录 "+st.recordCount+" 条。";
++  return head+"；"+assist+"；影子已观察 "+st.clauses+" 个分句，守卫与 mini 任务判定一致 "+st.taskAgreeRate+"%，分歧记录 "+st.recordCount+" 条。";
 +}
 +function sheetShadow(){
 +  var d=argusShadowData(), st=argusShadowStats(), mi=ArgusModel.info();
 +  var recs=(d.records||[]).slice().reverse().slice(0,30).map(function(x){
 +    var rule=x.ruleTask?("任务"+(x.ruleTitle?"「"+x.ruleTitle+"」":"")):"非任务";
-+    var model="模型："+ARGUS_LABEL_ZH[x.modelLabel]+" "+Math.round((x.modelP||0)*100)+"%"
++    var model="mini："+ARGUS_LABEL_ZH[x.modelLabel]+" "+Math.round((x.modelP||0)*100)+"%"
 +      +(x.modelCore?(" · 核心「"+x.modelCore+"」"):"");
 +    var diff=shadowDiffTags(x);
 +    return '<div class="learn-item"><div class="learn-main"><div class="learn-title">'+esc(x.text)+'</div>'
-+      +'<div class="learn-sub">规则：'+esc(rule)+(x.ruleDate?" · "+esc(x.ruleDate):"")+(x.ruleTime?" "+esc(x.ruleTime):"")+(x.rulePlace?" · "+esc(x.rulePlace):"")+'</div>'
++      +'<div class="learn-sub">守卫：'+esc(rule)+(x.ruleDate?" · "+esc(x.ruleDate):"")+(x.ruleTime?" "+esc(x.ruleTime):"")+(x.rulePlace?" · "+esc(x.rulePlace):"")+'</div>'
 +      +'<div class="learn-sub">'+esc(model)+(x.modelDate?" · "+esc(x.modelDate):"")+(x.modelTime?" "+esc(x.modelTime):"")+(x.modelPlace?" · "+esc(x.modelPlace):"")+'</div>'
 +      +'<div class="learn-sub">差异：'+esc(diff)+'</div></div></div>';
 +  }).join("");
-+  return sheetHead("小模型 · 记录与分歧")
-+    +'<div class="trmeta" style="margin:8px 2px 10px">'+esc(mi.ready?("模型 "+mi.version+" 会为规则漏掉的片段做高置信补位（待确认、不默认勾选），并记录与规则的分歧；全部只在本机，不上传。"+(argusAssistOn()?"当前补位已开启。":"当前补位已关闭，仅观察。")):"模型未加载：请确认 argus-model.js 与 index.html 在同一目录。")+'</div>'
-+    +'<div class="trmeta" style="margin:0 2px 10px">已观察 '+st.clauses+' 个分句 · 任务判定一致 '+st.taskAgreeRate+'%（规则独判 '+st.taskRuleOnly+' / 模型独判 '+st.taskModelOnly+'）· 日期差异 '+st.dateDiff+' · 时间差异 '+st.timeDiff+' · 地点差异 '+st.placeDiff+' · 标题差异 '+st.titleDiff+'</div>'
-+    +(recs?'<div class="sect"><span>最近分歧</span><span>'+Math.min(30,st.recordCount)+' / '+st.recordCount+'</span></div>'+recs:'<div class="empty">还没有分歧记录<br>解析几段文字后，这里会列出规则与模型判断不同的分句</div>')
++  return sheetHead("mini · 记录与分歧")
++    +'<div class="trmeta" style="margin:8px 2px 10px">'+esc(mi.ready?("mini "+mi.version+" 会为守卫漏掉的片段做高置信补位（待确认、不默认勾选），并记录与守卫的分歧；全部只在本机，不上传。"+(argusAssistOn()?"当前补位已开启。":"当前补位已关闭，仅观察。")):"模型未加载：请确认 argus-model.js 与 index.html 在同一目录。")+'</div>'
++    +'<div class="trmeta" style="margin:0 2px 10px">已观察 '+st.clauses+' 个分句 · 任务判定一致 '+st.taskAgreeRate+'%（守卫独判 '+st.taskRuleOnly+' / mini 独判 '+st.taskModelOnly+'）· 日期差异 '+st.dateDiff+' · 时间差异 '+st.timeDiff+' · 地点差异 '+st.placeDiff+' · 标题差异 '+st.titleDiff+'</div>'
++    +(recs?'<div class="sect"><span>最近分歧</span><span>'+Math.min(30,st.recordCount)+' / '+st.recordCount+'</span></div>'+recs:'<div class="empty">还没有分歧记录<br>解析几段文字后，这里会列出守卫与 mini 判断不同的分句</div>')
 +    +'<div class="rowbtns"><button class="mini" data-act="copyShadow">'+icon("clipboard",16)+'复制摘要</button><button class="mini ghost" data-act="exportShadow">'+icon("upload",16)+'导出</button></div>'
 +    +'<div class="rowbtns"><button class="mini ghost" data-act="clearShadow">'+icon("trash",16)+'清空</button></div>';
 +}
@@ -1563,7 +1580,7 @@
 +    return '<div class="learn-item"><div class="learn-main"><div class="learn-title">'+esc(x.title)+'</div><div class="learn-sub">'+esc(String(x.clause||"").slice(0,42))+'</div></div><button class="learn-del" data-act="delEx" data-i="'+idx+'">删除</button></div>';
 +  }).join("");
 +  return sheetHead("我的学习记录")
-+    +'<div class="trmeta" style="margin:8px 2px 12px">'+esc(Personal.summary())+'。全部只存本机、不上传；删掉后内置规则照常工作。</div>'
++    +'<div class="trmeta" style="margin:8px 2px 12px">'+esc(Personal.summary())+'。全部只存本机、不上传；删掉后守卫 Guard 照常工作。</div>'
 +    +(lex?'<div class="sect"><span>学会的词</span><span>'+d.lexicon.length+'</span></div>'+lex:'')
 +    +(ex?'<div class="sect" style="margin-top:14px"><span>记住的说法</span><span>'+d.exemplars.length+'</span></div>'+ex:'')
 +    +(!lex&&!ex?'<div class="empty">还没有学习记录<br>手动建卡或改一次标题，这里就会出现记录</div>':'')
@@ -1572,7 +1589,7 @@
  function sheetPaste(){
    var d=state.drafts;
    var body='';
-@@ -1836,9 +3021,11 @@
+@@ -1836,9 +3014,11 @@
          +(t.reference?'<span class="chip grey">可能与你无关</span>':'')
          +'</div>'
          +'<div class="praw">'+esc(t.raw.slice(0,70))+'</div>'
@@ -1584,7 +1601,7 @@
        +'<div class="phint" id="draftHint">'+(selN?(d.length>1?'已选 '+selN+' 条，点下面按钮加入':'已选中，可直接点下面按钮加入'):(d.length>1?'点卡片空白处选中任务，可只选一条，也可两条都选':'点卡片空白处选中任务，再点下面按钮加入'))+'</div>'
        +'<div class="rowbtns"><button class="mini ghost" data-act="reparse">'+icon("rotate",16)+'重贴</button><button class="mini primary" id="addDraftsBtn" data-act="addDrafts"'+(selN?'':' disabled')+'>加入选中'+(selN?' · '+selN:'')+'</button></div>';
    }
-@@ -1994,14 +3181,16 @@
+@@ -1994,14 +3174,16 @@
    state.sheet={type:"paste"}; state.drafts=null; state.draftSel=[]; state.parseText=""; renderSheet();
    setTimeout(function(){ var ta=document.getElementById("pasteInput"); if(ta) ta.focus(); },80);
  }
@@ -1604,7 +1621,7 @@
    state.sheet={type:"manual"};
    renderSheet();
  }
-@@ -2030,22 +3219,36 @@
+@@ -2030,22 +3212,36 @@
    state.saving=true;
    try{
      if(!await putTask(task)) return;
@@ -1646,7 +1663,7 @@
  }
  function parseCheck(arr,text,base){
    base=base||TODAY;
-@@ -2074,6 +3277,7 @@
+@@ -2074,6 +3270,7 @@
    try{
      for(var j=0;j<picked.length;j++){
        var t=Object.assign({},list[picked[j]]);
@@ -1654,7 +1671,7 @@
        t.id=uid();
        if(!await putTask(t)){
          var afterFailure=list.filter(function(_,k){ return added.indexOf(k)<0; });
-@@ -2084,6 +3288,9 @@
+@@ -2084,6 +3281,9 @@
        added.push(picked[j]); state.tasks.push(t);
      }
      var n=added.length;
@@ -1664,7 +1681,7 @@
      var remain=list.filter(function(_,k){ return added.indexOf(k)<0; });
      if(remain.length){
        state.drafts=remain;
-@@ -2107,7 +3314,7 @@
+@@ -2107,7 +3307,7 @@
    }else{
      data=JSON.parse(JSON.stringify(state.drafts[ref]));
    }
@@ -1673,7 +1690,7 @@
    state.sheet={type:"editor"};
    renderSheet();
  }
-@@ -2133,7 +3340,12 @@
+@@ -2133,7 +3333,12 @@
    };
    patch.doneAt=patch.status==="done"?(e.data.doneAt||Date.now()):null;
    if(e.kind==="draft"){
@@ -1687,7 +1704,7 @@
      state.sheet=e.back||{type:"paste"};
      renderSheet();
      return;
-@@ -2152,14 +3364,21 @@
+@@ -2152,14 +3357,21 @@
      }
      var t=null;
      for(var i=0;i<state.tasks.length;i++){ if(state.tasks[i].id===e.ref){ t=state.tasks[i]; break; } }
@@ -1710,7 +1727,7 @@
    }finally{
      state.saving=false;
      if(btn&&btn.isConnected) btn.disabled=false;
-@@ -2558,6 +3777,42 @@
+@@ -2558,6 +3770,42 @@
    var el=ev.target.closest("[data-act]");
    if(!el) return;
    var act=el.dataset.act;
@@ -1728,7 +1745,7 @@
 +  if(act==="openLearn"){ state.sheet={type:"learn"}; renderSheet(); return; }
 +  if(act==="openShadow"){ state.sheet={type:"shadow"}; renderSheet(); return; }
 +  if(act==="copyShadow"){
-+    if(!ArgusModel.isReady()){ toast("模型未加载，暂无摘要可复制"); return; }
++    if(!ArgusModel.isReady()){ toast("mini 未加载，暂无摘要可复制"); return; }
 +    var summary=argusShadowSummaryText();
 +    if(navigator.clipboard && navigator.clipboard.writeText){
 +      navigator.clipboard.writeText(summary).then(function(){ toast("摘要已复制，直接粘贴发给开发者即可"); }, function(){ copyShadowFallback(summary); });
@@ -1739,21 +1756,21 @@
 +    var assistNow=!argusAssistOn();
 +    argusAssistSet(assistNow);
 +    if(state.sheet && state.sheet.type==="shadow") renderSheet(); else render();
-+    toast(assistNow?"模型补位已开启：规则漏掉的片段会生成待确认卡片":"模型补位已关闭：只保留影子观察");
++    toast(assistNow?"mini 补位已开启：守卫漏掉的片段会生成待确认卡片":"mini 补位已关闭：只保留影子观察");
 +    return;
 +  }
 +  if(act==="exportShadow"){
-+    if(!ArgusModel.isReady()){ toast("模型未加载，暂无影子记录可导出"); return; }
++    if(!ArgusModel.isReady()){ toast("mini 未加载，暂无影子记录可导出"); return; }
 +    downloadShadowFile(); toast("影子记录已导出（只在本机生成文件）"); return;
 +  }
-+  if(act==="clearShadow"){ if(!confirm("清空本机全部影子记录？规则与学习记录不受影响。")) return; argusShadowClear(); renderSheet(); toast("已清空影子记录"); return; }
++  if(act==="clearShadow"){ if(!confirm("清空本机全部影子记录？守卫与学习记录不受影响。")) return; argusShadowClear(); renderSheet(); toast("已清空影子记录"); return; }
 +  if(act==="delLex"){ Personal.forgetLex(+el.dataset.i); renderSheet(); return; }
 +  if(act==="delEx"){ Personal.forgetEx(+el.dataset.i); renderSheet(); return; }
-+  if(act==="clearLearn"){ if(!confirm("清空全部学习记录？内置规则不受影响。")) return; Personal.reset(); renderSheet(); toast("已清空学习记录"); return; }
++  if(act==="clearLearn"){ if(!confirm("清空全部学习记录？守卫 Guard 不受影响。")) return; Personal.reset(); renderSheet(); toast("已清空学习记录"); return; }
    if(act==="versionPress"){ toast("长按版本号查看更新内容"); return; }
    if(act==="argusPress"){ toast("长按徽标查看模型档案"); return; }
    if(act==="openQuickMenu"){ state.quickMenu=!state.quickMenu; renderQuickMenu(); return; }
-@@ -2591,13 +3846,14 @@
+@@ -2591,13 +3839,14 @@
      state.parseText=txt;
      var arr=parseCurrent(txt);
      var chk=parseCheck(arr,txt);
@@ -1769,7 +1786,7 @@
      return;
    }
    if(act==="reparse"){ state.drafts=null; state.draftSel=[]; renderSheet(); return; }
-@@ -2848,6 +4104,7 @@
+@@ -2848,6 +4097,7 @@
        else{ state.tasks.push(t); result.added++; }
      }
      sanitizeImportedSettings(data.settings); saveSettings();
@@ -1777,7 +1794,7 @@
      var msg=result.failed?"导入中断：已写入 "+(result.added+result.updated)+" 条，请重试":"导入完成：新增 "+result.added+" 条，更新 "+result.updated+" 条";
      var skipped=result.invalid+result.older+result.deleted;
      if(skipped) msg+="，跳过 "+skipped+" 条";
-@@ -2896,7 +4153,7 @@
+@@ -2896,7 +4146,7 @@
    if(typeof raw.semesterName==="string") state.settings.semesterName=raw.semesterName.slice(0,40);
    if(Number.isFinite(+raw.lastExport)) state.settings.lastExport=+raw.lastExport;
  }
@@ -1786,11 +1803,11 @@
  function copyText(str,ok,fail){
    if(navigator.clipboard&&navigator.clipboard.writeText){
      navigator.clipboard.writeText(str).then(ok,fail);
-@@ -3003,6 +4260,18 @@
+@@ -3003,6 +4253,18 @@
  setInterval(refreshToday, 60000);
  document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
  window.addEventListener("focus", refreshToday);
-+/* 2.2 端侧小模型：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯规则 */
++/* 2.2 端侧小模型 mini：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯守卫 */
 +function argusModelBoot(){
 +  try{
 +    if(window.RIGE_ARGUS_MODEL && !ArgusModel.isReady()){
@@ -1805,7 +1822,7 @@
  /* PWA：HTTPS/localhost 下注册 Service Worker；file:// 直接打开时不影响原有用法 */
  if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
    window.addEventListener("load", function(){
-@@ -3011,5 +4280,6 @@
+@@ -3011,5 +4273,6 @@
  }
  /* ================= UI END ================= */
  </script>
@@ -1813,13 +1830,13 @@
  </body>
  </html>
 --- /tmp/rige-base/sw.js	2026-12-16 20:06:53.713690000 +0800
-+++ sw.js	2026-12-16 22:48:54.461777000 +0800
++++ sw.js	2026-12-16 22:58:28.857777000 +0800
 @@ -2,10 +2,11 @@
   * 部署新版本时：改 CACHE_NAME 里的版本号（例如 v13-1），再发布。
   * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
   */
 -const CACHE_NAME = "rige-pwa-v2-0-5";
-+const CACHE_NAME = "rige-pwa-v2-4-0";
++const CACHE_NAME = "rige-pwa-v3-0-0";
  const APP_SHELL = [
    "./index.html",
    "./manifest.webmanifest",

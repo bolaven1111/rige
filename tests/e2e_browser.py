@@ -47,7 +47,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V2.4.0" in body and "2.4.0" in body, "设置页显示 V2.4.0 / 阿耳戈斯 2.4.0", body[:120])
+        check("V3.0.0" in body and "3.0.0" in body and "mini" in body, "设置页显示 V3.0.0 / 阿耳戈斯 3.0.0 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -77,13 +77,13 @@ def main():
         pg.locator('.sclose[data-act="closeSheet"]').first.click()
         pg.wait_for_timeout(120)
 
-        # 2.5) 模型补位：默认开启，规则漏掉的短句生成待确认卡；可关闭
+        # 2.5) mini 补位：默认开启，守卫漏掉的短句生成待确认卡；可关闭
         open_parse("去洗车")
         as_cards = pg.locator("#draftCards .pcard .ptitle").all_text_contents()
-        check(as_cards == ["洗车"], "模型补位为规则漏掉的短句生成候选", as_cards)
-        check(pg.locator("#draftCards .pcard.sel").count() == 0, "模型补位候选不默认勾选")
+        check(as_cards == ["洗车"], "mini 补位为守卫漏掉的短句生成候选", as_cards)
+        check(pg.locator("#draftCards .pcard.sel").count() == 0, "mini 补位候选不默认勾选")
         as_why = pg.locator("#draftCards .pwhy").all_text_contents()
-        check(any("模型补位" in w for w in as_why), "模型补位候选标注依据", as_why)
+        check(any("mini 补位" in w for w in as_why), "mini 补位候选标注依据", as_why)
         pg.locator('.sclose[data-act="closeSheet"]').first.click()
         pg.wait_for_timeout(120)
         pg.locator('[data-act="openQuickMenu"]').first.click()
@@ -91,20 +91,20 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(180)
         st_body = pg.locator("#app").inner_text()
-        check("模型补位：已开启" in st_body, "设置页显示模型补位默认开启", st_body[-200:])
+        check("mini 补位：已开启" in st_body, "设置页显示 mini 补位默认开启", st_body[-200:])
         pg.locator('[data-act="toggleAssist"]').first.click()
         pg.wait_for_timeout(150)
-        check("模型补位：已关闭" in pg.locator("#app").inner_text(), "设置页可关闭模型补位")
+        check("mini 补位：已关闭" in pg.locator("#app").inner_text(), "设置页可关闭 mini 补位")
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
         open_parse("小蓝本放书包里，明天下午社团活动")
         lo_after_off = pg.locator(".unknown-box .cand").all_text_contents()
         check(pg.locator("#draftCards .pcard").count() >= 1 and any("小蓝本" in x for x in lo_after_off),
-              "关闭模型补位后规则漏掉的片段仍进未识别区",
+              "关闭 mini 补位后守卫漏掉的片段仍进未识别区",
               (pg.locator("#draftCards .pcard .ptitle").all_text_contents(), lo_after_off))
         pg.wait_for_timeout(100)
 
-        # 3) 未识别片段 → 手动建卡 → 学习 → 下次自动识别（保持模型补位关闭，保证片段留在未识别区）
+        # 3) 未识别片段 → 手动建卡 → 学习 → 下次自动识别（保持 mini 补位关闭，保证片段留在未识别区）
         pg.locator('[data-act="reparse"]').click()
         pg.wait_for_timeout(100)
         pg.fill("#pasteInput", "小蓝本放书包里，明天下午社团活动")
@@ -171,13 +171,13 @@ def main():
         bj = json.loads(payload)
         check("personal" in bj and "tasks" in bj, "备份载荷包含学习数据")
 
-        # 5.5) 小模型补位与影子：已加载、有观察、可复制摘要、可导出、可清空
+        # 5.5) mini 补位与影子：已加载、有观察、可复制摘要、可导出、可清空
         st_text = pg.locator("#app").inner_text()
-        check("已加载 argus-mini-0.2" in st_text and "模型补位" in st_text, "设置页显示小模型已加载与补位状态", st_text[-200:])
-        check("模型补位：已关闭" in st_text, "步骤3关闭的模型补位状态保持")
+        check("已加载 argus-mini-0.2" in st_text and "mini 补位" in st_text, "设置页显示 mini 已加载与补位状态", st_text[-200:])
+        check("mini 补位：已关闭" in st_text, "步骤3关闭的 mini 补位状态保持")
         pg.locator('[data-act="toggleAssist"]').first.click()
         pg.wait_for_timeout(150)
-        check("模型补位：已开启" in pg.locator("#app").inner_text(), "设置页可重新开启模型补位")
+        check("mini 补位：已开启" in pg.locator("#app").inner_text(), "设置页可重新开启 mini 补位")
         sh_stats = pg.evaluate("argusShadowStats()")
         check(sh_stats["clauses"] > 0, "解析后影子模式已观察分句", sh_stats)
         sh_raw = pg.evaluate("localStorage.getItem('rige_model_shadow_v1')")
@@ -186,7 +186,7 @@ def main():
         pg.locator('[data-act="openShadow"]').first.click()
         pg.wait_for_timeout(200)
         sh_sheet = pg.locator("#sheet-root").inner_text()
-        check("小模型" in sh_sheet and ("规则：" in sh_sheet or "还没有分歧记录" in sh_sheet), "分歧记录面板可查看", sh_sheet[:160])
+        check("mini · 记录与分歧" in sh_sheet and ("守卫：" in sh_sheet or "还没有分歧记录" in sh_sheet), "分歧记录面板可查看", sh_sheet[:160])
         check(pg.locator('#sheet-root [data-act="copyShadow"]').count() == 1, "分歧面板提供复制摘要按钮")
         pg.locator('#sheet-root [data-act="copyShadow"]').click()
         pg.wait_for_timeout(300)
