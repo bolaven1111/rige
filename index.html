@@ -761,6 +761,12 @@ function titleOf(s, opts){
   var pbest=Personal.findObj(psrc);
   if(pbest && (!best || pbest[0].length>=best[0].length)){ best=pbest; bestPersonal=true; }
   if(best && best[1]==="研修" && objSrc.indexOf("教研")>=0) best=["教研","教研"];
+  /* 3.1：“完成+线上教研/培训”类补全标题，避免把“完成”硬缩成“出”得到“出教研”。 */
+  if(best && /^(?:教研|培训|研修|研训|听课|公开课|观摩|研讨|学习)$/.test(best[1]) && objSrc.indexOf("完成")>=0){
+    var ci=objSrc.lastIndexOf("完成");
+    var tail=objSrc.slice(ci+2).replace(/(?:学习通|钉钉|腾讯会议|班级小管家|晓黑板|微信群?|QQ群?|安全教育平台|智慧教育平台|继续教育平台)/g,"").replace(/[，,。；;：:\s]/g,"").replace(/^(?:的|一个)/,"");
+    if(tail.length>=2 && tail.length<=10) return ("完成"+tail).slice(0,12);
+  }
   if(best){
     var idx=objSrc.indexOf(best[0]);
     var verb=null, vpos=-1, vlen=0;
@@ -859,6 +865,10 @@ function isTaskishLegacy(s, base){
   if(/(?:发烧|发热|咳嗽|流鼻涕|拉肚子|不舒服|生病|感冒)了?$/.test(s) && !/(?:药|医院|挂号|吃药|看医生|退烧贴|体温|量体温)/.test(s)) return false;
   if(/(不用|无需|不必|不到校|已经结束|已结束|取消|停课|放假|调休|保暖|添衣|感冒|不再集中|不再举行|不再召开|去尝尝|别错过|接在后面)/.test(s)) return false;
   if(/食堂[^，,。；]*(?:换了新菜|有包子)/.test(s)) return false;
+  /* 3.1：描述“有……环节/流程”的活动介绍不算待办；“等你消息给我打电话就行”是客套安排。 */
+  if(!parseDate(s,base).date && /^[^，,。；;]{1,14}有[^，,。；;]{2,30}(?:环节|流程|议程|板块|部分)[。！]?$/.test(s) &&
+     !/(?:请|记得|别忘|需要|务必|提醒|完成|参加|准备|组织|要)/.test(s)) return false;
+  if(/^我?等[^，,。；;]{0,10}(?:消息|电话|通知|回复)[^，,。；;]{0,16}(?:就行|就可以|再联系|再说|再讲)[。！]?$/.test(s)) return false;
   // “另行通知/等通知”只在整句没有可执行内容时才是否定；
   // “本周五前完成听课记录，提交方式另行通知”仍应留下主任务。
   if(/(另行通知|等通知|待定)/.test(s) && !/(请于|之前|以前|截止|完成|提交|上交|报名|缴费|准备|收齐)/.test(s)) return false;
@@ -1348,6 +1358,7 @@ function smartTitleOf(s, opts){
   var sh=openShape(t);
   t=sh.rest;
   t=stripTimeText(t);
+  t=t.replace(/学习通(?=(?:网上|线上)?(?:教研|培训|学习|课程|研修|听课|观摩))/,"");
   t=t.replace(/(?:出门|上班|下班|放学|出发|睡觉|起床)前/g,"");
   t=t.replace(/^(?:是|就是)[，,：:]?\s*/,"");
   t=t.replace(/^(?:之前|以前|前|截止|务必|按时|准时|请|麻烦|辛苦)[，,：:]?\s*/,"");
@@ -1390,6 +1401,13 @@ function recordLeftover(s){
   if(isSymptomClause(c)) return;
   if(OPEN_WEATHER.test(c)) return;
   if(OPEN_NEG.test(c) && !OPEN_POS_NEG.test(c)) return;
+  /* 3.1：时长/路程度量与客套安排不进“未识别片段”，避免噪声打扰。 */
+  if(/^(?:时长|耗时|用时|路程|距离)/.test(c) && /\d/.test(c)) return;
+  if(/^(?:会议|活动|路程|距离|时长|耗时|用时)?(?:大约|大概|约|共|总共|需要|持续)?\s*\d+(?:\.\d+)?\s*(?:分钟|小时|秒钟?|公里|米)(?:左右|以内|以上|不到)?$/.test(c)) return;
+  if(/^我?等[^，,。；;]{0,10}(?:消息|电话|通知|回复)[^，,。；;]{0,16}(?:就行|就可以|再联系|再说|再讲)[。！]?$/.test(c)) return;
+  if(/(接龙|接在后面|直接接|想去的|要去的)/.test(c)) return;
+  if(/^(?:还是|或者|就)?(?:在)?[^，,]{1,15}(?:医院|保健院|卫生院|诊所|学校|幼儿园|中心|办公室|会议室|老师处|地方)$/.test(c)) return;
+  if(/^[^，,。；;]{1,14}有[^，,。；;]{2,30}(?:环节|流程|议程|板块|部分)[。！]?$/.test(c) && !/(?:请|记得|别忘|需要|务必|提醒|完成|参加|准备|组织|要)/.test(c)) return;
   var norm=c.replace(/\s/g,"");
   for(var i=0;i<_argusLeftovers.length;i++){ if(_argusLeftovers[i].replace(/\s/g,"")===norm) return; }
   _argusLeftovers.push(c);
@@ -1916,8 +1934,14 @@ function argusAssistSet(on){
 function argusAssistFilter(clause, m1, m2){
   if(!clause || clause.length<2 || clause.length>30) return null;
   if(!m1 || m1.label!=="task" || m1.pTask<0.85) return null;
+  /* 3.1 补位守门：纯时长/路程/数量描述不是待办。 */
+  if(/^(?:会议|活动|路程|距离|时长|耗时|用时)?(?:大约|大概|约|共|总共|需要|持续)?\s*\d+(?:\.\d+)?\s*(?:分钟|小时|秒钟?|公里|米|岁|元|块|块钱|天|周|个月|年)(?:左右|以内|以上|不到)?$/.test(clause)) return null;
+  if(/^(?:时长|耗时|用时|路程|距离)(?:约|大约|大概)?\d/.test(clause)) return null;
   /* 明显不是个人待办的公告/接龙/身份/过去叙述，直接挡在门外。 */
-  if(/(接龙|邮箱|@|群文件|称号|祝贺|恭喜|鼓掌|找到了|我是|我叫|这是|那是|扫码|回执|食堂|午餐|菜谱)/.test(clause)) return null;
+  if(/(接龙|接在后面|直接接|接上|想去的|要去的|邮箱|@|群文件|称号|祝贺|恭喜|鼓掌|找到了|我是|我叫|这是|那是|扫码|回执|食堂|午餐|菜谱)/.test(clause)) return null;
+  /* 3.1：无宾语的泛指令（你去一趟/你去听一下）与设施位置碎片不成卡。 */
+  if(/^(?:你|您)?(?:先|再|就|也|记得|待会|一会儿)?(?:去|来)(?:一趟|一下|听听|听一下|看看|看一下|问问|问一下|试试|试一下|了解下|了解|转转|走走)[吧啊呀哦了]?$/.test(clause)) return null;
+  if(/^(?:还是|或者|就)?(?:在)?[^，,]{1,15}(?:医院|保健院|卫生院|诊所|学校|幼儿园|中心|办公室|会议室|老师处|地方)$/.test(clause)) return null;
   if(/(根据|按照).{0,8}(规定|要求)|制度|每月.{0,4}(检查|抽查)|另行通知|抽查/.test(clause)) return null;
   if(/(?:已经|已)(?:整理|放|发|交|完成|做|吃|去|收)|^(?:完成了|交了|发了|买了|吃了|去了)/.test(clause)) return null;
   var hasTime=/(今天|明天|后天|大后天|昨天|周[一二三四五六日天]|星期[一二三四五六日天]|礼拜|下周|本周|这周|周末|月底|月初|\d{1,2}月|\d{1,2}[日号]|上午|下午|中午|晚上|早上|凌晨|今晚|明晚|元旦)/.test(clause);
@@ -1925,7 +1949,8 @@ function argusAssistFilter(clause, m1, m2){
   if(!hasTime && !hasAct) return null;
   var core=m2 && m2.spans && m2.spans.CORE ? m2.spans.CORE.join("") : "";
   var coreClean=core.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,"");
-  var badTail=/(?:处|室|科|办|老师|主任|校长|园长|师傅|阿姨|叔叔|同学)$/;
+  var badTail=/(?:处|室|科|办|老师|主任|校长|园长|师傅|阿姨|叔叔|同学|医院|保健院|卫生院|诊所|学校|幼儿园|中心|超市|药店|银行|公园|小区)$/;
+  if(/^(?:去|来)?(?:听|看|瞧|问|试|拿|取|接|送|弄|整|搞|做|办|处理|安排|确认|检查)(?:一下|一趟|一眼|一看)?$/.test(title)) return null;
   var title=argusAssistTitle(clause, coreClean);
   if(!title || badTail.test(title)) return null;
   return {title:title, core:coreClean};
@@ -1935,6 +1960,7 @@ function argusAssistCleanTitle(x){
   x=x.replace(/^(?:记得|别忘了|别忘记|麻烦|请|帮我|帮忙|顺手|顺便|务必|一定要|需要|应该|要|得|该|先|尽快|抓紧)[，,]?/,"");
   x=x.replace(/(?:拆下来|拿下来|收起来|放起来)$/,"");
   x=x.replace(/^帮[\u4e00-\u9fa5]{1,4}(?=[去来拿取买交送洗修做带])/,"");
+  x=x.replace(/^带[上着好](?=[\u4e00-\u9fa5]{2})/,"带");
   x=x.replace(/[啊吧哈呀哦呢啦，,。；;]+$/,"");
   return x;
 }
@@ -1948,7 +1974,9 @@ function argusAssistTitle(clause, coreClean){
   var bp=parseBaParts(clause);
   var bt=bp && bp.v && bp.obj ? argusAssistCleanTitle(bp.v+bp.obj) : "";
   var baOk=bt && bt.length>=2 && bt.length<=10 && bt.indexOf("，")<0;
-  if(stOk && ccOk && cc.length<=6 && st.length>cc.length && st.slice(st.length-cc.length)===cc) return cc;
+  var lead=st.slice(0,Math.max(0,st.length-cc.length));
+  var leadPure=/^(?:(?:今天|明天|后天|大后天|周末|这周末|下周|本周|下周[一二三四五六日天]|周[一二三四五六日天]|月底|月初|元旦|春节|\d{1,2}月\d{1,2}[日号]?|早上|上午|中午|下午|晚上|今晚|去|到|在|往|从|楼下|楼上|学校|公司|家里))*$/.test(lead);
+  if(stOk && ccOk && cc.length<=6 && st.length>cc.length && st.slice(st.length-cc.length)===cc && leadPure) return cc;
   if(stOk) return st;
   if(baOk) return bt;
   if(ccOk) return cc;
@@ -2074,10 +2102,12 @@ var ARGUS_RULES=[
   {id:"R076",stage:"S1",fn:"parseDate",what:"只写周次（上周/下周/上上周/下下周）落到该周周一",cases:"cases_open_v21.json",since:"2.1"},
   {id:"R077",stage:"S1/S2/S3",fn:"cleanTitleFallback/cleanPlace/decideAnchor/categoryOf",what:"2.1.1 语料修复：标题去时间/转述词、老师处地点裁剪、转出与回执锚点、材料/班务/进修类别边界",cases:"七套语料（corpus7）",since:"2.1.1"},
   {id:"R078",stage:"S3.5",fn:"openLayerExclude/OPEN_BOILER",what:"开放层套话/日程调整/停课/接龙/咨询排除；被动审核从句与待办状态边界",cases:"七套语料（corpus7）+ 种子集",since:"2.1.1"},
-  {id:"R079",stage:"S7",fn:"ArgusModel",what:"mini（端侧小模型 argus-mini-0.2，约 39 万参数）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
+  {id:"R079",stage:"S7",fn:"ArgusModel",what:"mini（端侧小模型 argus-mini-0.3，约 39 万参数）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
   {id:"R080",stage:"S7",fn:"argusShadowRecord/argusShadowStats",what:"影子模式：只比较守卫 Guard 与 mini 的分歧并本机记录，不改变任何解析结果与界面候选",cases:"tests/run_model_tests.js + E2E",since:"2.2"},
   {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"mini 补位：守卫 Guard 未成卡的片段，由 mini 高置信补为待确认候选（不默认勾选、可关闭、不覆盖守卫结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"},
-  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"mini 升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"}
+  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"mini 升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"},
+  {id:"R083",stage:"S2/S3",fn:"titleOf/isTaskishLegacy/recordLeftover",what:"3.1 守卫修正：完成+教研/培训标题补全为“完成网上教研”；描述性“有……环节”、客套安排“等你消息…就行”、纯时长度量不再成卡或进未识别区",cases:"tests/run_tests.js + tests/run_model_tests.js",since:"3.1"},
+  {id:"R084",stage:"S7",fn:"argusAssistFilter/ArgusModel",what:"mini 升级 argus-mini-0.3：补完成网上教研/社团评价表/外食计划正例，补时长/描述活动/客套安排硬负例，减少地点误标与标题分歧",cases:"tests/run_model_tests.js + 野生样例",since:"3.1"}
 ];
 /* ================= Argus Mini · 端侧小模型推理（补位 + 影子） =================
    权重由 argus-model.js 异步/延后加载，缺失时全部能力自动关闭，规则解析不受影响。
@@ -2134,7 +2164,7 @@ var ArgusModel=(function(){
   }
   function prepare(M){
     if(!M||!M.m1||!M.m2) throw new Error("模型结构不完整");
-    if(!/^argus-mini-0\.(1|2)$/.test(String(M.v||""))) throw new Error("不支持的模型版本："+M.v);
+    if(!/^argus-mini-0\.(1|2|3)$/.test(String(M.v||""))) throw new Error("不支持的模型版本："+M.v);
     var o1={
       emb:deq(M.m1.emb),
       convs:M.m1.convs.map(function(c){ return {k:c.k,in:c.in,out:c.out,w:deq(c.w),b:c.b.map(Number)}; }),
@@ -2562,8 +2592,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V3.0.0";
-var ARGUS_VERSION = "3.0.0";
+var APP_VERSION = "V3.1.0";
+var ARGUS_VERSION = "3.1.0";
 var state = {
   view:"home",
   quickMenu:false,
@@ -2892,6 +2922,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V3.1 · 标题更准，噪声更少","修复“周四完成学习通网上教研”被缩写为“出教研”的问题，现在标题是“完成网上教研”；“数学组有主题式教研案例展示交流环节”这类活动介绍、纯时长“时长约10分钟”和“我等你消息给我打电话就行”这类客套安排不再误成任务或未识别片段。mini 升到 0.3：补入“下周四完成社团学习评价表”“明天吃一顿费大厨”等正例与时长/描述活动硬负例，减少地点误标与标题分歧。"],
     ["V3.0 · 守卫 Guard 与 mini 正式就位","给两位搭档定下名字：规则解析引擎叫「守卫 Guard」，端侧小模型叫「mini」。守卫负责识别、切分与全部后处理；mini 只在守卫漏掉的片段上高置信补位，并持续记录两者的分歧。阿耳戈斯模型号随之升到 3.0。"],
     ["更大的眼睛 · 39 万参数 mini","mini 从约 11 万参数扩到 39 万（int8 约 383 KB）。重训数据补上通知、制度、接龙、称谓、祝贺、菜单等硬负例与短祈使正例，并修正语料弱标签把守卫漏句误当任务的问题；补位标题也更干净：食堂通知、接龙、制度说明不再误补，“去洗车”“元旦去泡温泉”仍能补成待确认卡。"],
     ["mini 补位 · 让没见过的小事也有卡","mini 不再只旁路观察：守卫没认出的短片段，只要 mini 以高置信判为任务，就会生成一张“待确认”候选卡——不默认勾选、可编辑、可一键关闭，也不会改动守卫已确认的任务。通知、接龙、制度等噪声会被守门条件挡在外面；设置页新增“复制摘要”，可把分歧一键复制发给开发者。"],

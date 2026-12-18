@@ -2,8 +2,8 @@
  "model": {
   "ready": true,
   "err": "",
-  "version": "argus-mini-0.2",
-  "built": "2026-12-16",
+  "version": "argus-mini-0.3",
+  "built": "2026-12-18",
   "params": 391649,
   "qbytes": 391649,
   "labels": [
@@ -18,13 +18,13 @@
   ]
  },
  "totals": {
-  "leftovers": 66,
-  "modelTask": 7,
+  "leftovers": 60,
+  "modelTask": 6,
   "byThreshold": {
    "0.7": 3,
-   "0.8": 2,
-   "0.85": 2,
-   "0.9": 1,
+   "0.8": 3,
+   "0.85": 3,
+   "0.9": 2,
    "0.95": 1
   },
   "passedFilter": 2
@@ -35,7 +35,7 @@
    "suite": 4,
    "id": "TR07",
    "label": "task",
-   "p": 0.88,
+   "p": 0.9,
    "core": "泡温泉",
    "passed": true,
    "title": "泡温泉"
@@ -45,20 +45,41 @@
    "suite": 6,
    "id": "MT17",
    "label": "task",
-   "p": 0.95,
+   "p": 0.96,
    "core": "洗车",
    "passed": true,
    "title": "洗车"
   }
  ],
- "modelTaskHighNotPassed": [],
+ "modelTaskHighNotPassed": [
+  {
+   "text": "原定11月25日下午的数学教研活动因故调整到下周，具体时间另行通知",
+   "suite": 1,
+   "id": "C163",
+   "label": "task",
+   "p": 0.88,
+   "core": "",
+   "passed": false,
+   "title": ""
+  }
+ ],
  "examples": [
+  {
+   "text": "原定11月25日下午的数学教研活动因故调整到下周，具体时间另行通知",
+   "suite": 1,
+   "id": "C163",
+   "label": "task",
+   "p": 0.88,
+   "core": "",
+   "passed": false,
+   "title": ""
+  },
   {
    "text": "元旦去泡温泉",
    "suite": 4,
    "id": "TR07",
    "label": "task",
-   "p": 0.88,
+   "p": 0.9,
    "core": "泡温泉",
    "passed": true,
    "title": "泡温泉"
@@ -68,7 +89,7 @@
    "suite": 6,
    "id": "MT17",
    "label": "task",
-   "p": 0.95,
+   "p": 0.96,
    "core": "洗车",
    "passed": true,
    "title": "洗车"

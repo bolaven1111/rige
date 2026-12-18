@@ -294,18 +294,39 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
   ok(o.length===0 && pd2.leftovers.some(function(x){return x.indexOf("疫苗本")>=0;}),"未识别片段：疫苗本放书包里进入 leftovers",JSON.stringify(pd2.leftovers));
 })();
 
+/* ============ 5.5 3.1 标题与噪声边界（用户反馈六条分歧） ============ */
+(function(){
+  var a=parse("周末完成学习通网上教研");
+  ok(a.tasks.length===1 && a.tasks[0].title==="完成网上教研" && a.tasks[0].date==="2026-12-19",
+     "3.1 标题：完成学习通网上教研→完成网上教研",JSON.stringify(a.tasks.map(function(t){return [t.title,t.date];})));
+  var b=parse("周四完成学习通网上教研");
+  ok(b.tasks.length===1 && b.tasks[0].title==="完成网上教研" && b.tasks[0].date==="2026-12-17",
+     "3.1 标题：周四完成学习通网上教研→完成网上教研",JSON.stringify(b.tasks.map(function(t){return [t.title,t.date];})));
+  var c=parse("下周四完成社团学习评价表");
+  ok(c.tasks.length===1 && c.tasks[0].title==="社团学习评价表" && c.tasks[0].date==="2026-12-24" && c.tasks[0].place==="",
+     "3.1 复合名词：社团学习评价表不把社团误作地点",JSON.stringify(c.tasks.map(function(t){return [t.title,t.date,t.place];})));
+  var d=parse("数学组有主题式教研案例展示交流环节");
+  ok(d.tasks.length===0 && d.leftovers.length===0,"3.1 排除：描述性“有……环节”不成卡也不进未识别",JSON.stringify(d));
+  var e=parse("我等你消息给我打电话就行");
+  ok(e.tasks.length===0 && e.leftovers.length===0,"3.1 排除：客套安排“等你消息…就行”不成卡",JSON.stringify(e));
+  var f=parse("时长约10分钟");
+  ok(f.tasks.length===0 && f.leftovers.length===0,"3.1 排除：纯时长度量不成卡也不进未识别",JSON.stringify(f));
+  var g=parse("明天吃一顿费大厨");
+  ok(g.tasks.length===1 && g.tasks[0].title==="吃一顿费大厨" && g.tasks[0].date==="2026-12-15","3.1 外食计划：明天吃一顿费大厨",JSON.stringify(g.tasks.map(function(t){return [t.title,t.date];})));
+})();
+
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V3.0.0"')>=0,"APP_VERSION=V3.0.0");
-  ok(html.indexOf('var ARGUS_VERSION = "3.0.0"')>=0,"ARGUS_VERSION=3.0.0");
+  ok(html.indexOf('var APP_VERSION = "V3.1.0"')>=0,"APP_VERSION=V3.1.0");
+  ok(html.indexOf('var ARGUS_VERSION = "3.1.0"')>=0,"ARGUS_VERSION=3.1.0");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v3-0-0")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v3-1-0")>=0,"sw.js 缓存版本升级");
   ok(html.indexOf("守卫 Guard")>=0 && html.indexOf("mini 补位")>=0,"3.0 命名：守卫 Guard / mini");
   ok(/<\/html>\s*$/.test(html.trim()),"index.html 结构完整");
 })();
 
 console.log("========================================");
-console.log("Argus 3.0 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 3.1 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){
   console.log("---- 失败项 ----");
   failures.forEach(function(f,i){ console.log((i+1)+". "+f); });

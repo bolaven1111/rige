@@ -2,8 +2,8 @@
  "model": {
   "ready": true,
   "err": "",
-  "version": "argus-mini-0.2",
-  "built": "2026-12-16",
+  "version": "argus-mini-0.3",
+  "built": "2026-12-18",
   "params": 391649,
   "qbytes": 391649,
   "labels": [
@@ -20,42 +20,42 @@
  "corpus": {
   "cases": 685,
   "clauses": 2139,
-  "diffs": 550,
-  "diffRate": 25.7
+  "diffs": 493,
+  "diffRate": 23
  },
  "stats": {
   "parses": 685,
   "clauses": 2124,
-  "taskAgree": 1973,
-  "taskRuleOnly": 102,
-  "taskModelOnly": 49,
-  "taskAgreeRate": 92.9,
-  "dateDiff": 211,
-  "timeDiff": 124,
-  "placeDiff": 147,
-  "titleDiff": 107,
+  "taskAgree": 1985,
+  "taskRuleOnly": 98,
+  "taskModelOnly": 41,
+  "taskAgreeRate": 93.5,
+  "dateDiff": 184,
+  "timeDiff": 108,
+  "placeDiff": 101,
+  "titleDiff": 96,
   "recordCount": 60,
-  "updatedAt": 1797432516427
+  "updatedAt": 1797566541109
  },
  "task": {
-  "agree": 1973,
-  "ruleOnly": 102,
-  "modelOnly": 49,
-  "agreeRate": 92.9
+  "agree": 1985,
+  "ruleOnly": 98,
+  "modelOnly": 41,
+  "agreeRate": 93.5
  },
  "slots": {
-  "dateDiff": 211,
-  "timeDiff": 124,
-  "placeDiff": 147,
-  "titleDiff": 107
+  "dateDiff": 184,
+  "timeDiff": 108,
+  "placeDiff": 101,
+  "titleDiff": 96
  },
  "diffsBySuite": {
-  "1": 122,
-  "2": 174,
-  "3": 14,
-  "4": 130,
-  "5": 94,
-  "6": 16
+  "1": 96,
+  "2": 153,
+  "3": 15,
+  "4": 128,
+  "5": 86,
+  "6": 15
  },
  "samples": {
   "ruleOnlyTask": [
@@ -63,245 +63,245 @@
     "t": "内容：参加区小学数学教研",
     "rule": "参加教研",
     "modelLabel": "info",
-    "modelP": 0.01,
-    "modelCore": ""
-   },
-   {
-    "t": "内容：参加新教材培训",
-    "rule": "参加培训",
-    "modelLabel": "info",
-    "modelP": 0.09,
-    "modelCore": ""
-   },
-   {
-    "t": "内容：观摩公开课",
-    "rule": "观摩公开课",
-    "modelLabel": "info",
-    "modelP": 0.1,
-    "modelCore": "开课"
+    "modelP": 0.02,
+    "modelCore": "学教研"
    },
    {
     "t": "地点：区教研室",
     "rule": "教研",
     "modelLabel": "info",
-    "modelP": 0.01,
+    "modelP": 0,
     "modelCore": ""
    },
    {
     "t": "内容：参加课题推进会",
     "rule": "参加课题",
     "modelLabel": "info",
-    "modelP": 0.09,
-    "modelCore": ""
+    "modelP": 0.13,
+    "modelCore": "课题推进会"
    },
    {
     "t": "内容：监考",
     "rule": "监考",
     "modelLabel": "info",
-    "modelP": 0.01,
+    "modelP": 0.06,
     "modelCore": ""
    },
    {
     "t": "内容：参加线上培训",
     "rule": "参加培训",
     "modelLabel": "info",
-    "modelP": 0.11,
-    "modelCore": ""
+    "modelP": 0.23,
+    "modelCore": "线上培训"
    },
    {
     "t": "内容：交PPT",
     "rule": "交课件",
     "modelLabel": "info",
-    "modelP": 0.06,
+    "modelP": 0.04,
     "modelCore": ""
-   },
-   {
-    "t": "内容：完成期中试卷命制并交教务处",
-    "rule": "出试卷",
-    "modelLabel": "question",
-    "modelP": 0.26,
-    "modelCore": "交"
    },
    {
     "t": "内容：交活动方案",
     "rule": "交方案",
     "modelLabel": "info",
-    "modelP": 0.2,
+    "modelP": 0.03,
     "modelCore": ""
    },
    {
     "t": "@所有人 提醒一下：明天下午4:30前交Word版总结",
     "rule": "交总结",
     "modelLabel": "info",
-    "modelP": 0.36,
-    "modelCore": "交Wor"
+    "modelP": 0.28,
+    "modelCore": "交Wo"
    },
    {
     "t": "内容：交Word版总结",
     "rule": "交总结",
     "modelLabel": "info",
+    "modelP": 0.31,
+    "modelCore": ""
+   },
+   {
+    "t": "内容：填班级情况统计表",
+    "rule": "统计表",
+    "modelLabel": "info",
+    "modelP": 0.12,
+    "modelCore": ""
+   },
+   {
+    "t": "@所有人 提醒一下：12月10日前上传微课视频",
+    "rule": "提醒前上传微课视频",
+    "modelLabel": "info",
     "modelP": 0.28,
-    "modelCore": "Wor"
+    "modelCore": "上传微课视频"
+   },
+   {
+    "t": "内容：上传微课视频",
+    "rule": "内容上传微课视频",
+    "modelLabel": "info",
+    "modelP": 0.04,
+    "modelCore": "课视频"
    }
   ],
   "modelOnlyTask": [
    {
-    "t": "各学科教研组长别忘了",
+    "t": "【Word总结上交】",
     "rule": "非任务",
     "modelLabel": "task",
-    "modelP": 0.75,
+    "modelP": 0.67,
+    "modelCore": "交】"
+   },
+   {
+    "t": "谢谢啦",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.32,
     "modelCore": ""
-   },
-   {
-    "t": "【医保回执收取】",
-    "rule": "非任务",
-    "modelLabel": "task",
-    "modelP": 0.51,
-    "modelCore": ""
-   },
-   {
-    "t": "【买菜】",
-    "rule": "非任务",
-    "modelLabel": "task",
-    "modelP": 0.36,
-    "modelCore": "买菜"
-   },
-   {
-    "t": "【取快递】",
-    "rule": "非任务",
-    "modelLabel": "task",
-    "modelP": 0.59,
-    "modelCore": "取快递】"
-   },
-   {
-    "t": "要去的直接接在后面",
-    "rule": "非任务",
-    "modelLabel": "task",
-    "modelP": 0.66,
-    "modelCore": "接在后"
    },
    {
     "t": "你去听一下",
     "rule": "非任务",
     "modelLabel": "task",
-    "modelP": 0.96,
+    "modelP": 0.94,
     "modelCore": "听一下"
    },
    {
-    "t": "你那个时间段去",
+    "t": "隔尿垫买大号的",
     "rule": "非任务",
     "modelLabel": "task",
     "modelP": 0.5,
     "modelCore": ""
    },
    {
-    "t": "还是上次那个社区医院",
-    "rule": "非任务",
-    "modelLabel": "task",
-    "modelP": 0.6,
-    "modelCore": ""
-   },
-   {
-    "t": "还是在妇幼保健院",
-    "rule": "非任务",
-    "modelLabel": "task",
-    "modelP": 0.86,
-    "modelCore": "幼保健院"
-   },
-   {
-    "t": "隔尿垫买大号的",
-    "rule": "非任务",
-    "modelLabel": "task",
-    "modelP": 0.58,
-    "modelCore": ""
-   },
-   {
     "t": "带上行驶证",
     "rule": "非任务",
     "modelLabel": "task",
-    "modelP": 0.77,
-    "modelCore": ""
+    "modelP": 0.78,
+    "modelCore": "行驶证"
    },
    {
     "t": "你去一趟",
     "rule": "非任务",
     "modelLabel": "task",
+    "modelP": 0.85,
+    "modelCore": "一趟"
+   },
+   {
+    "t": "元旦去泡温泉",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.9,
+    "modelCore": "泡温泉"
+   },
+   {
+    "t": "野餐垫带上",
+    "rule": "非任务",
+    "modelLabel": "task",
     "modelP": 0.88,
     "modelCore": ""
+   },
+   {
+    "t": "高铁票买靠过道的",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.56,
+    "modelCore": ""
+   },
+   {
+    "t": "顺便买收纳箱",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.95,
+    "modelCore": "买收纳箱"
+   },
+   {
+    "t": "比单买划算",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.83,
+    "modelCore": ""
+   },
+   {
+    "t": "羽绒服拿去干洗",
+    "rule": "非任务",
+    "modelLabel": "task",
+    "modelP": 0.88,
+    "modelCore": "羽绒干洗"
    }
   ],
   "slotDiffs": [
    {
-    "t": "明天上午9点到齐齐哈尔路第一小学参加区小学数学教研",
-    "rule": "参加教研 | 2026-11-25 | 09:00 | 齐齐哈尔路第一小学",
-    "model": " |  | 09:00 | 齐齐哈尔路第一小学",
-    "tags": "D"
-   },
-   {
     "t": "@所有人 提醒一下：明天上午9点到齐齐哈尔路第一小学参加区小学数学教研",
     "rule": "参加教研 | 2026-11-25 | 09:00 | 齐齐哈尔路第一小学",
-    "model": " |  | 09:00 | 齐齐哈尔路第一小学",
+    "model": "参加区学教研 |  | 09:00 | 齐齐哈尔路第一小学",
     "tags": "D"
    },
    {
-    "t": "明天上午9点到齐齐哈尔路第一小学参加区小学数学教研",
-    "rule": "参加教研 | 2026-11-25 | 09:00 | 齐齐哈尔路第一小学",
-    "model": " |  | 09:00 | 齐齐哈尔路第一小学",
-    "tags": "D"
-   },
-   {
-    "t": "@所有人 提醒一下：下周四上午9:30到实验小学观摩公开课",
-    "rule": "观摩公开课 | 2026-12-03 | 09:30 | 实验小学",
-    "model": "开课 |  | 09:30 | 实验小学",
-    "tags": "D"
-   },
-   {
-    "t": "本周五下午3点到教育局三楼会议室参加教研组长会议",
-    "rule": "到会议 | 2026-11-27 | 15:00 | 教育局三楼会议室",
-    "model": "参加教 | 2026-11-27 | 15:00 | 教育/会议室",
+    "t": "内容：参加新教材培训",
+    "rule": "参加培训 |  |  | ",
+    "model": "新教材培训 |  |  | ",
     "tags": "H"
    },
    {
     "t": "@所有人 提醒一下：本周五下午3点到教育局三楼会议室参加教研组长会议",
     "rule": "到会议 | 2026-11-27 | 15:00 | 教育局三楼会议室",
-    "model": "参加教 |  | 15:00 | 教育/会议室",
-    "tags": "DH"
+    "model": "参加教研组长会议 |  | 15:00 | 教育局三楼会议室",
+    "tags": "D"
    },
    {
-    "t": "本周五下午3点到教育局三楼会议室参加教研组长会议",
-    "rule": "到会议 | 2026-11-27 | 15:00 | 教育局三楼会议室",
-    "model": "参加教 | 2026-11-27 | 15:00 | 教育/会议室",
+    "t": "内容：参加教研组长会议",
+    "rule": "参加会议 |  |  | ",
+    "model": "教研组长会议 |  |  | ",
     "tags": "H"
    },
    {
-    "t": "下周一早上8:30到XX乡中心小学送教下乡",
-    "rule": "送教下乡 | 2026-11-30 | 08:30 | XX乡中心小学",
-    "model": "教下乡 | 2026-11-30 | 08:30 | ",
-    "tags": "P"
+    "t": "@所有人 提醒一下：下周五下午1点到教师发展中心参加教学展示活动",
+    "rule": "提醒到教师发展中心参加教 | 2026-12-04 | 13:00 | 教师发展中心",
+    "model": "参加教学展示活动 | 2026-12-04 | 13:00 | 教师发展中心",
+    "tags": "H"
    },
    {
-    "t": "@所有人 提醒一下：下周一早上8:30到XX乡中心小学送教下乡",
-    "rule": "提醒到XX乡中心小学送教 | 2026-11-30 | 08:30 | XX乡中心小学",
-    "model": "教下乡 | 2026-11-30 | 08:30 | ",
-    "tags": "P"
+    "t": "1. 12月4日 13:00到教师发展中心参加教学展示活动",
+    "rule": "参加教学展示 | 2026-12-04 | 13:00 | 教师发展中心",
+    "model": "参加教学展示活动 |  | 13:00 | 教师发展中心",
+    "tags": "D"
    },
    {
-    "t": "下周一早上8:30到XX乡中心小学送教下乡",
-    "rule": "送教下乡 | 2026-11-30 | 08:30 | XX乡中心小学",
-    "model": "教下乡 | 2026-11-30 | 08:30 | ",
-    "tags": "P"
+    "t": "2. 12月4日 16:30前交听课记录",
+    "rule": "听课记录 | 2026-12-04 | 16:30 | ",
+    "model": "交听课记录 |  | 16:30 | ",
+    "tags": "D"
    },
    {
-    "t": "后天晚上7点参加线上培训",
-    "rule": "参加培训 | 2026-11-26 | 19:00 | ",
-    "model": " | 2026-11-26 |  | ",
-    "tags": "T"
+    "t": "下周一前交PPT",
+    "rule": "交课件 | 2026-11-30 |  | ",
+    "model": "交PPT | 2026-11-30 |  | ",
+    "tags": "H"
    },
    {
-    "t": "@所有人 提醒一下：后天晚上7点参加线上培训",
-    "rule": "参加培训 | 2026-11-26 | 19:00 | ",
-    "model": " | 2026-11-26 |  | ",
-    "tags": "T"
+    "t": "@所有人 提醒一下：下周一前交PPT",
+    "rule": "交课件 | 2026-11-30 |  | ",
+    "model": "交PPT | 2026-11-30 |  | ",
+    "tags": "H"
+   },
+   {
+    "t": "下周一前交PPT",
+    "rule": "交课件 | 2026-11-30 |  | ",
+    "model": "交PPT | 2026-11-30 |  | ",
+    "tags": "H"
+   },
+   {
+    "t": "下周三前完成期中试卷命制并交教务处",
+    "rule": "出试卷 | 2026-12-02 |  | 教务处",
+    "model": "完成期中并交教务 | 2026-12-02 |  | ",
+    "tags": "PH"
+   },
+   {
+    "t": "@所有人 提醒一下：下周三前完成期中试卷命制并交教务处",
+    "rule": "出试卷 | 2026-12-02 |  | 教务处",
+    "model": "完成期中并交教务 | 2026-12-02 |  | ",
+    "tags": "PH"
    }
   ]
  }

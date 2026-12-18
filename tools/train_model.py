@@ -20,9 +20,9 @@ TAGS = ["O","B-DATE","I-DATE","B-TIME","I-TIME","B-PLACE","I-PLACE","B-CORE","I-
 EMB_ROWS = 2048
 PROFILES = {
     # 11 万参数基线规模（新数据重训）
-    "small": {"version":"argus-mini-0.2","dim1":24,"ch1":48,"fc1":64,"dim2":16,"ch2":48,"drop":0.15,"ls":0.03,"wd":3e-4,"epochs1":10,"epochs2":10},
+    "small": {"version":"argus-mini-0.3","dim1":24,"ch1":48,"fc1":64,"dim2":16,"ch2":48,"drop":0.15,"ls":0.03,"wd":3e-4,"epochs1":10,"epochs2":10},
     # 约 39 万参数（30-50 万目标）
-    "large": {"version":"argus-mini-0.2","dim1":48,"ch1":144,"fc1":176,"dim2":36,"ch2":144,"drop":0.30,"ls":0.03,"wd":3e-4,"epochs1":14,"epochs2":12},
+    "large": {"version":"argus-mini-0.3","dim1":48,"ch1":144,"fc1":176,"dim2":36,"ch2":144,"drop":0.30,"ls":0.03,"wd":3e-4,"epochs1":14,"epochs2":12},
 }
 CFG = dict(PROFILES["small"])
 SEED = 20261215

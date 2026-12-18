@@ -16,7 +16,7 @@ DATES = ["今天","明天","后天","大后天","本周一","周二","周三","�
 DATES_DUE = ["周五前","周三前","明天前","月底前","下周一前","12月20日前","今天下班前","明天中午前","明天下班前","周五下班前"]
 TIMES = ["上午九点","早上8:30","下午三点","下午三点半","下午2:30","中午12点","晚上七点","晚上八点半","九点","10:30","下午四点","上午十点","下午五点","早上8:50","下午1:30","上午10:15","晚上6:40","13:30","08:00","9:00"]
 TIMES_ANY = TIMES + ["下班前","上班前","放学前","午饭前","开会前"]
-PLACES = ["教务处","会议室","班级教室","学校门口","社区医院","物业","超市","菜市场","银行","菜鸟驿站","图书馆","少年宫","公司","社团活动室","打印店","加油站","药店","幼儿园","洗衣店","政务大厅","齐齐哈尔路第一小学","二师附小","区教育学院","实验中学","市图书馆","第一人民医院","区政务服务中心","社区服务中心","富春北校区人文楼"]
+PLACES = ["教务处","会议室","班级教室","学校门口","社区医院","物业","超市","菜市场","银行","菜鸟驿站","图书馆","少年宫","公司","社团活动室","打印店","加油站","药店","幼儿园","洗衣店","政务大厅","齐齐哈尔路第一小学","二师附小","区教育学院","实验中学","市图书馆","第一人民医院","区政务服务中心","社区服务中心","富春北校区人文楼","教育局三楼会议室","教师发展中心","区教研室","区教育局","区实验中学","实验小学","教师进修学校","大会议室","录播室","报告厅","教室","操场","本班教室","年级组办公室","物业办公室","体检中心","儿保科","儿童医院","牙科医院","4S店","不动产登记中心","虹桥机场","人民公园"]
 EVENTS = ["社团活动","钢琴课","舞蹈课","家长会","班会","教研活动","体检","打疫苗","考试","监考","值日","升旗仪式","开放日","运动会","面试","讲座","培训","亲子活动","读书会","家长开放日"]
 TASK_PAIRS = [
  ("交","教案"),("交","读书笔记"),("交","报销单"),("交","物业费"),("交","停车费"),("交","水费"),("交","电费"),("交","材料"),("交","申请表"),("交","作业"),("提交","总结"),
@@ -228,6 +228,8 @@ def i_jielong():
     b.add(pick(["1.张老师 2.李老师 3.王老师 4.赵老师","1.王老师 2.李老师 3.陈老师","1.张老师 2.刘老师 3.周老师"]))
     if maybe(.55): b.add(pick(["，想去的接上","，不重复不遗漏","，截止到周五"]))
     return b
+def i_jielong2():
+    b=B(); b.add(pick(["要去的直接接在后面","想去的接在后面","要参加的接在后面","报名直接接在后面","想去的接上","要去的接龙","参加的在后面接上"])); return b
 def i_congrats():
     b=B(); b.add(pick(["恭喜","祝贺"])+pick(["李老师","张老师","王老师","陈老师"]))
     b.add(pick(["获市教学能手","获得市教学能手称号","获评区优秀教师","荣获优秀班主任称号"]))
@@ -319,6 +321,9 @@ def d_hedge():
 def d_soft():
     b=B(); b.add(pick(["要不明年再说","这事不着急","先放一放吧","等有空再说","以后再说吧"]))
     return b
+def d_wait_call():
+    b=B(); b.add(pick(["我等你消息给我打电话就行","你到了给我发个微信就行","你忙完给我回个电话就行","等你电话就行","有消息了告诉我一声就行","你方便的时候给我打就行","到了跟我说一声就行"]))
+    return b
 
 # ---------- HYPOTHESIS ----------
 CONDS=["下雨","来不及","明天有空","堵车","太晚","孩子发烧","没时间","天气好","下雨天","加班"]
@@ -368,6 +373,24 @@ def i_bg():
     b=B(); d=pick(["下周六","周末","周三","明天"])
     b.add(d,"DATE"); b.add(pick(["的露营","的聚会","的教研","的会议"])); b.add(pick(["已经定好了","取消了","改期了","听说人很多","还在等通知"]))
     return b
+def i_duration():
+    b=B()
+    if maybe(.3): b.add(pick(["会议","活动","路程","课程","讲座","培训","这个"]),None)
+    b.add(pick(["时长","耗时","用时","大概","大约","约","预计","总共","一共"]))
+    b.add(pick(["约","大概","大约",""]))
+    b.add(pick(["5","8","10","15","20","25","30","40","45","60","90","1.5"])+pick(["分钟","小时"]))
+    if maybe(.45): b.add(pick(["左右","以内","以上","不到"]))
+    return b
+def i_desc_activity():
+    b=B()
+    b.add(pick(["数学组","语文组","英语组","六年级","教导处","学校","教研组","低年级组","综合组","三年级组"]))
+    b.add("有")
+    b.add(pick(["主题式教研案例展示交流","公开课展示","读书分享","教学经验交流","作业设计研讨","青年教师赛课","集体备课展示","课题成果交流","班会展示","社团成果展示"])+"环节")
+    return b
+def i_frag():
+    b=B(); b.add(pick(["还是在妇幼保健院","还是上次那个社区医院","就在学校旁边","还是老地方","在学校门口","在二楼会议室","还是那个诊所","还是妇幼保健院","还是原来的地方"])); return b
+def i_duration2():
+    b=B(); b.add(pick(["时长约10分钟","大约需要十分钟","预计20分钟","路程大概15分钟","会议时长1小时","用时约30分钟","大概半小时","全程约40分钟"])); return b
 
 GO_ACTIONS = ["洗车","学滑雪","泡温泉","理发","剪头发","做保养","换轮胎","洗牙","配眼镜","体检","年检","续保险","交电费","交水费","交物业费","取快递","寄快递","买猫粮","遛狗","接孩子","送孩子","取报告","拿发票","办护照","换驾照","看牙","修手机","修电脑","洗窗帘","晒被子","大扫除","开家长会","参加读书会","看房","搬家","买家具","取药","取菜","打疫苗","儿保","做核酸","逛超市"]
 GO_DATES = ["今天","明天","后天","周末","这周末","下周","下周三","月底","下午","晚上","早上","上午","元旦","春节"]
@@ -390,6 +413,47 @@ def t_bang_person():
     if maybe(.3): b.add(pick(["记得","别忘了","麻烦","帮我","顺手"]))
     b.add("帮"+pick(["邻居","同事","朋友","妈妈","爸爸","孩子","领导","王老师","楼下阿姨"]))
     b.add(pick(["收个快递","取个快递","带杯咖啡","带份早餐","交个话费","买瓶水","送个文件","拿个包裹","打印份材料","接一下孩子","带个东西"]),"CORE")
+    return add_extra(b)
+
+# 3.1 新增：完成线上教研/培训/评价表等（平台名、复合名词不误标地点；核心覆盖完成+对象）
+COMPLETE_OBJS=["网上教研","学习通网上教研","线上培训","社团学习评价表","教研活动记录","政治学习任务","听课记录","公开课观摩","继续教育课程","安全平台学习","班级读书活动记录表","教研案例交流","学习通线上培训","网络研修课程","新教材培训","课题材料"]
+def t_complete():
+    b=B()
+    if maybe(.9): b.add(pick(["今天","明天","后天","周四","下周四","本周五","周末","月底前","12月20日前"]),"DATE")
+    if maybe(.3): b.add(pick(TIMES),"TIME")
+    if maybe(.45): b.add(pick(["记得","别忘了","务必","请在","要","得","需要"]))
+    b.add("完成"+pick(COMPLETE_OBJS),"CORE")
+    if maybe(.25): b.add(pick(["并上传截图","并提交记录","并发群里"]),"CORE")
+    return add_extra(b)
+
+# 3.1 新增：外食/聚餐计划（“明天吃一顿费大厨”这类具体安排属于待办）
+EAT_PLACES=["费大厨","海底捞","麦当劳","肯德基","烧烤店","小馆子","火锅店","面馆","食堂二楼","公司楼下","那家川菜馆","楼下湘菜馆","新开的面馆"]
+def t_eat():
+    b=B()
+    if maybe(.8): b.add(pick(DATES),"DATE")
+    if maybe(.35): b.add(pick(TIMES),"TIME")
+    if maybe(.3): b.add(pick(["记得","打算","想","晚上","中午","下班后"]))
+    b.add(pick(["吃一顿","去吃","吃个","吃顿","吃一次","去吃一顿"])+pick(EAT_PLACES),"CORE")
+    return add_extra(b)
+
+def t_place_event():
+    b=B()
+    if maybe(.8): b.add(pick(DATES),"DATE")
+    if maybe(.8): b.add(pick(TIMES),"TIME")
+    if maybe(.25): b.add(pick(["记得","别忘了","请","务必"]))
+    b.add(pick(["到","去","前往"]))
+    b.add(pick(PLACES),"PLACE")
+    b.add(pick(["参加","出席","观摩","参加区","参加学校"]),"CORE")
+    b.add(pick(["数学教研","教研组长会议","新教材培训","公开课","教学展示活动","家长会","课题推进会","监考","开学典礼","运动会","听课","课题开题会","教学研讨"]),"CORE")
+    return add_extra(b)
+
+def t_bring():
+    b=B()
+    if maybe(.45): b.add(pick(DATES),"DATE")
+    if maybe(.25): b.add(pick(TIMES),"TIME")
+    if maybe(.5): b.add(pick(["记得","别忘了","出门前","早上","晚上","明天","务必"]))
+    b.add(pick(["带上","带着","带好","带"]))
+    b.add(pick(["行驶证","身份证","户口本","医保卡","疫苗本","门禁卡","钥匙","充电线","雨伞","水杯","银行卡","护照"]),"CORE")
     return add_extra(b)
 
 def t_ba_short():
@@ -428,14 +492,14 @@ def c_greet2():
     return b
 
 FAMILIES = {
- "task": [t_bare_vo,t_date_vo,t_place_vo,t_ba,t_ba_deliver,t_pending,t_event,t_quplace,t_gei,t_soft_req,t_speaker,t_due_prefix,t_due_time,t_weilai,t_ba_ready,t_go_action,t_go_ba,t_go_bare,t_ba_short,t_bang_person],
+ "task": [t_bare_vo,t_date_vo,t_place_vo,t_ba,t_ba_deliver,t_pending,t_event,t_quplace,t_gei,t_soft_req,t_speaker,t_due_prefix,t_due_time,t_weilai,t_ba_ready,t_go_action,t_go_ba,t_go_bare,t_ba_short,t_bang_person,t_complete,t_eat,t_place_event,t_bring],
  "chat": [c_ack,c_eval,c_small,c_greet,c_thanks2,c_agree,c_eval2,c_exclaim,c_greet2],
  "past": [p_complete,p_event_past,p_done,p_just,p_ba_past,p_narrate,p_found],
  "question": [q_whether,q_done,q_wh,q_ask,q_can,q_self],
- "discuss": [d_vague,d_date,d_hedge,d_soft,d_soft2],
+ "discuss": [d_vague,d_date,d_hedge,d_soft,d_soft2,d_wait_call],
  "hypothesis": [h_ruguo,h_yaoshi,h_dehua,h_wan],
  "negation": [n_bu,n_bie,n_no,n_cancel,n_soft2],
- "info": [i_boiler,i_adjust,i_status,i_desc,i_speaker,i_bg,i_boiler2,i_weather,i_cancel,i_notice,i_fields,i_headers,i_placeonly,i_at,i_rule_reg,i_jielong,i_congrats,i_identity_short,i_notice_inst,i_canteen,i_forward,i_meeting_notice,i_status3],
+ "info": [i_boiler,i_adjust,i_status,i_desc,i_speaker,i_bg,i_boiler2,i_weather,i_cancel,i_notice,i_fields,i_headers,i_placeonly,i_at,i_rule_reg,i_jielong,i_jielong2,i_congrats,i_identity_short,i_notice_inst,i_canteen,i_forward,i_meeting_notice,i_status3,i_duration,i_desc_activity,i_frag,i_duration2],
 }
 # 每个家族：先随机打乱，15% 进验证、15% 进测试，其余训练
 r2 = random.Random(SEED+7)

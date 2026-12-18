@@ -47,7 +47,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.0.0" in body and "3.0.0" in body and "mini" in body, "设置页显示 V3.0.0 / 阿耳戈斯 3.0.0 / mini", body[:160])
+        check("V3.1.0" in body and "3.1.0" in body and "mini" in body, "设置页显示 V3.1.0 / 阿耳戈斯 3.1.0 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -65,6 +65,13 @@ def main():
         check(pg.locator("#draftCards .pcard.sel").count() == 2, "高置信任务默认勾选")
         pg.locator('.sclose[data-act="closeSheet"]').first.click()
         pg.wait_for_timeout(150)
+
+        # 1.5) 3.1 标题修复：完成学习通网上教研 → 完成网上教研
+        open_parse("周末完成学习通网上教研")
+        fix_cards = pg.locator("#draftCards .pcard .ptitle").all_text_contents()
+        check(fix_cards == ["完成网上教研"], "守卫标题：周末完成学习通网上教研→完成网上教研", fix_cards)
+        pg.locator('.sclose[data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
 
         # 2) 待确认不默认勾选并显示依据
         open_parse("明天下午社团活动，奶粉快没了")
@@ -173,7 +180,7 @@ def main():
 
         # 5.5) mini 补位与影子：已加载、有观察、可复制摘要、可导出、可清空
         st_text = pg.locator("#app").inner_text()
-        check("已加载 argus-mini-0.2" in st_text and "mini 补位" in st_text, "设置页显示 mini 已加载与补位状态", st_text[-200:])
+        check("已加载 argus-mini-0.3" in st_text and "mini 补位" in st_text, "设置页显示 mini 已加载与补位状态", st_text[-200:])
         check("mini 补位：已关闭" in st_text, "步骤3关闭的 mini 补位状态保持")
         pg.locator('[data-act="toggleAssist"]').first.click()
         pg.wait_for_timeout(150)

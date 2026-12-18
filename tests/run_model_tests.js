@@ -32,13 +32,13 @@ var BASE=new Date(2026,11,14);
 (function(){
   var raw=fs.readFileSync(path.join(ROOT,"argus-model.js"),"utf8");
   ok(raw.length>20000 && raw.length<800*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB）",raw.length);
-  ok(MODEL.v==="argus-mini-0.2","模型版本 argus-mini-0.2",MODEL.v);
+  ok(MODEL.v==="argus-mini-0.3","模型版本 argus-mini-0.3",MODEL.v);
   ok(MODEL.m1 && MODEL.m2 && MODEL.labels.length===8 && MODEL.tags.length===9,"模型结构完整");
   ok(MODEL.params>=300000 && MODEL.params<=500000,"参数量在 30-50 万目标区间（"+MODEL.params+"）",MODEL.params);
   ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
   ok(/<script defer src="\.\/argus-model\.js"><\/script>/.test(html),"index.html 以 defer 引入权重文件");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v3-0-0")>=0,"Service Worker 预缓存权重并升版本");
+  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v3-1-0")>=0,"Service Worker 预缓存权重并升版本");
   var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"||r.id==="R082"; });
   ok(rules.length===4,"ARGUS_RULES 登记 R079-R082");
 })();
@@ -57,7 +57,7 @@ var BASE=new Date(2026,11,14);
 var env=makeEnv(), A=env.__api;
 ok(A.ArgusModel.load(MODEL)===true,"权重加载成功");
 ok(A.ArgusModel.isReady(),"加载后 isReady=true");
-ok(A.ArgusModel.info().version==="argus-mini-0.2","info 返回版本");
+ok(A.ArgusModel.info().version==="argus-mini-0.3","info 返回版本");
 (function(){
   var fx=JSON.parse(fs.readFileSync(path.join(ROOT,"tools","model_fixtures.json"),"utf8"));
   var labelOk=0, probMax=0, tagOk=0, tagTot=0, tagExact=0;
@@ -150,6 +150,29 @@ ok(A.ArgusModel.info().version==="argus-mini-0.2","info 返回版本");
   ok(/观察分句 /.test(sum) && /mini 补位/.test(sum) && /守卫独判/.test(sum) && /守卫：/.test(sum) && /差异：/.test(sum),"复制摘要包含统计、命名与补位状态",sum.slice(0,80));
 })();
 
+/* 5.6 3.1 用户反馈六条分歧与噪声守门 */
+(function(){
+  var q1=A.ArgusModel.predictM1("周四完成学习通网上教研"), s1=A.ArgusModel.predictM2("周四完成学习通网上教研");
+  ok(q1.label==="task" && q1.pTask>=0.85,"mini 0.3：完成网上教研判为任务（"+Math.round(q1.pTask*100)+"%）");
+  ok(s1.spans.DATE.indexOf("周四")>=0 && s1.spans.CORE.join("").indexOf("教研")>=0,"mini 0.3：日期与核心槽位覆盖教研",JSON.stringify(s1.spans));
+  var s2=A.ArgusModel.predictM2("下周四完成社团学习评价表");
+  ok(s2.spans.PLACE.length===0 && s2.spans.CORE.join("").indexOf("评价表")>=0,"mini 0.3：社团学习评价表不误标地点",JSON.stringify(s2.spans));
+  var q2=A.ArgusModel.predictM1("明天吃一顿费大厨");
+  ok(q2.label==="task" && q2.pTask>=0.85,"mini 0.3：外食计划判为任务（"+Math.round(q2.pTask*100)+"%）");
+  var q3=A.ArgusModel.predictM1("时长约10分钟");
+  ok(q3.label!=="task" && q3.pTask<0.5,"mini 0.3：时长约10分钟不判任务",q3.label+"/"+q3.pTask);
+  var q4=A.ArgusModel.predictM1("数学组有主题式教研案例展示交流环节");
+  ok(q4.label!=="task" && q4.pTask<0.5,"mini 0.3：描述性活动介绍不判任务",q4.label+"/"+q4.pTask);
+  var q5=A.ArgusModel.predictM1("我等你消息给我打电话就行");
+  ok(q5.label!=="task" && q5.pTask<0.5,"mini 0.3：客套安排不判任务",q5.label+"/"+q5.pTask);
+  var noise1=A.parseAllDetail("要去的直接接在后面",BASE,{});
+  ok(noise1.tasks.length===0 && noise1.leftovers.length===0,"3.1 守门：接龙尾巴不补位也不进未识别",JSON.stringify(noise1));
+  var noise2=A.parseAllDetail("还是在妇幼保健院",BASE,{});
+  ok(noise2.tasks.length===0 && noise2.leftovers.length===0,"3.1 守门：设施位置碎片不补位",JSON.stringify(noise2));
+  var noise3=A.parseAllDetail("你去一趟",BASE,{});
+  ok(noise3.tasks.length===0,"3.1 守门：无宾语泛指令“你去一趟”不补位",JSON.stringify(noise3));
+})();
+
 /* 6. 在七套语料上跑影子对照（只统计，不改回归结果） */
 (function(){
   A.argusShadowClear();
@@ -171,7 +194,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.2","info 返回版本");
 })();
 
 console.log("========================================");
-console.log("Argus 3.0 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 3.1 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
 else console.log("全部通过 ✓");
 process.exit(failed?1:0);
