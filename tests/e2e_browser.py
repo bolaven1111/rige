@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日格 Argus 2.1 浏览器端到端检查（Playwright + 无头 Chromium）。
+"""日格 Argus 3.3 浏览器端到端检查（Playwright + 无头 Chromium）。
 运行：python3 tests/e2e_browser.py
 说明：脚本自带本地静态服务器，不依赖外部网络；仅验证界面主流程，不写入用户数据。
 """
@@ -47,7 +47,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.2.0" in body and "3.2.0" in body and "mini" in body, "设置页显示 V3.2.0 / 阿耳戈斯 3.2.0 / mini", body[:160])
+        check("V3.3.0" in body and "3.3.0" in body and "mini" in body, "设置页显示 V3.3.0 / 阿耳戈斯 3.3.0 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -180,7 +180,7 @@ def main():
 
         # 5.5) mini 补位与影子：已加载、有观察、可复制摘要、可导出、可清空
         st_text = pg.locator("#app").inner_text()
-        check("已加载 argus-mini-0.3" in st_text and "mini 补位" in st_text, "设置页显示 mini 已加载与补位状态", st_text[-200:])
+        check("已加载 argus-mini-0.4" in st_text and "mini 补位" in st_text, "设置页显示 mini 已加载与补位状态", st_text[-200:])
         check("mini 补位：已关闭" in st_text, "步骤3关闭的 mini 补位状态保持")
         pg.locator('[data-act="toggleAssist"]').first.click()
         pg.wait_for_timeout(150)
@@ -194,6 +194,31 @@ def main():
         pg.wait_for_timeout(200)
         sh_sheet = pg.locator("#sheet-root").inner_text()
         check("mini · 记录与分歧" in sh_sheet and ("守卫：" in sh_sheet or "还没有分歧记录" in sh_sheet), "分歧记录面板可查看", sh_sheet[:160])
+        check("训练反馈：已收集" in sh_sheet, "分歧面板显示训练反馈计数", sh_sheet[-300:])
+        fb_raw = pg.evaluate("localStorage.getItem('rige_feedback_v1')")
+        fbd = json.loads(fb_raw) if fb_raw else {}
+        fb_items = fbd.get("items", [])
+        check(len(fb_items) >= 1 and any(x.get("label") == "task" for x in fb_items),
+              "手动建卡/改标题写入本地训练反馈", fb_items[:3])
+        check(pg.locator('#sheet-root [data-act="exportFeedback"]').count() == 1, "分歧面板提供导出训练反馈按钮")
+        with pg.expect_download() as fd_info:
+            pg.locator('#sheet-root [data-act="exportFeedback"]').click()
+        fd = fd_info.value
+        check(fd.suggested_filename.startswith("日格训练反馈-") and fd.suggested_filename.endswith(".jsonl"),
+              "训练反馈可导出为 JSONL 文件", fd.suggested_filename)
+        fb_lines = []
+        with open(fd.path(), encoding="utf-8") as _f:
+            for _line in _f:
+                if _line.strip():
+                    try:
+                        fb_lines.append(json.loads(_line))
+                    except Exception:
+                        pass
+        fb_kind_label = [x for x in fb_lines if x.get("kind") == "label"]
+        fb_kind_shadow = [x for x in fb_lines if x.get("kind") == "shadow"]
+        check(len(fb_kind_label) >= 1 and len(fb_kind_shadow) >= 1 and
+              all(x.get("label") in ("task", "not_task") for x in fb_kind_label),
+              "导出 JSONL 同时包含 label 与 shadow 行", (len(fb_kind_label), len(fb_kind_shadow)))
         check(pg.locator('#sheet-root [data-act="copyShadow"]').count() == 1, "分歧面板提供复制摘要按钮")
         pg.locator('#sheet-root [data-act="copyShadow"]').click()
         pg.wait_for_timeout(300)

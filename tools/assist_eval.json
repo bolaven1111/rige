@@ -2,10 +2,11 @@
  "model": {
   "ready": true,
   "err": "",
-  "version": "argus-mini-0.3",
+  "version": "argus-mini-0.4",
   "built": "2026-12-18",
-  "params": 391649,
-  "qbytes": 391649,
+  "params": 969474,
+  "qbytes": 967905,
+  "vocabSize": 1199,
   "labels": [
    "task",
    "chat",
@@ -19,13 +20,13 @@
  },
  "totals": {
   "leftovers": 55,
-  "modelTask": 4,
+  "modelTask": 3,
   "byThreshold": {
    "0.7": 2,
-   "0.8": 2,
-   "0.85": 2,
+   "0.8": 1,
+   "0.85": 1,
    "0.9": 1,
-   "0.95": 1
+   "0.95": 0
   },
   "passedFilter": 1
  },
@@ -35,41 +36,20 @@
    "suite": 6,
    "id": "MT17",
    "label": "task",
-   "p": 0.96,
+   "p": 0.92,
    "core": "洗车",
    "passed": true,
    "title": "洗车"
   }
  ],
- "modelTaskHighNotPassed": [
-  {
-   "text": "原定11月25日下午的数学教研活动因故调整到下周，具体时间另行通知",
-   "suite": 1,
-   "id": "C163",
-   "label": "task",
-   "p": 0.88,
-   "core": "",
-   "passed": false,
-   "title": ""
-  }
- ],
+ "modelTaskHighNotPassed": [],
  "examples": [
-  {
-   "text": "原定11月25日下午的数学教研活动因故调整到下周，具体时间另行通知",
-   "suite": 1,
-   "id": "C163",
-   "label": "task",
-   "p": 0.88,
-   "core": "",
-   "passed": false,
-   "title": ""
-  },
   {
    "text": "去洗车",
    "suite": 6,
    "id": "MT17",
    "label": "task",
-   "p": 0.96,
+   "p": 0.92,
    "core": "洗车",
    "passed": true,
    "title": "洗车"

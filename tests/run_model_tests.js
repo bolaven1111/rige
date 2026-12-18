@@ -1,4 +1,4 @@
-/* 日格 Argus 3.0 端侧小模型 mini + mini 补位测试（无依赖）
+/* 日格 Argus 3.3 端侧小模型 mini + mini 补位 + 反馈闭环测试（无依赖）
  * 运行：node tests/run_model_tests.js
  * 覆盖：权重文件规格、JS 推理与训练端一致性、槽位输出、影子只记录不改结果、缺失权重降级、静态接入检查。
  */
@@ -23,7 +23,7 @@ function makeEnv(){
     __store:store
   };
   vm.createContext(ctx);
-  vm.runInContext(parserSrc+";this.__api={ArgusModel:ArgusModel,parseAll:parseAll,parseAllDetail:parseAllDetail,argusShadowStats:argusShadowStats,argusShadowData:argusShadowData,argusShadowClear:argusShadowClear,argusAssistOn:argusAssistOn,argusAssistSet:argusAssistSet,argusShadowSummaryText:argusShadowSummaryText,ARGUS_RULES:ARGUS_RULES};",ctx);
+  vm.runInContext(parserSrc+";this.__api={ArgusModel:ArgusModel,parseAll:parseAll,parseAllDetail:parseAllDetail,argusShadowStats:argusShadowStats,argusShadowData:argusShadowData,argusShadowClear:argusShadowClear,argusAssistOn:argusAssistOn,argusAssistSet:argusAssistSet,argusShadowSummaryText:argusShadowSummaryText,ARGUS_RULES:ARGUS_RULES,feedbackRecord:feedbackRecord,feedbackRecordTask:feedbackRecordTask,feedbackRecordReject:feedbackRecordReject,feedbackStats:feedbackStats,feedbackExportJSONL:feedbackExportJSONL,Personal:Personal};",ctx);
   return ctx;
 }
 var BASE=new Date(2026,11,14);
@@ -31,16 +31,21 @@ var BASE=new Date(2026,11,14);
 /* 1. 权重文件规格与静态接入 */
 (function(){
   var raw=fs.readFileSync(path.join(ROOT,"argus-model.js"),"utf8");
-  ok(raw.length>20000 && raw.length<800*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB）",raw.length);
-  ok(MODEL.v==="argus-mini-0.3","模型版本 argus-mini-0.3",MODEL.v);
+  ok(raw.length>20000 && raw.length<1500*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB，1.5MB 内）",raw.length);
+  ok(MODEL.v==="argus-mini-0.4","模型版本 argus-mini-0.4",MODEL.v);
   ok(MODEL.m1 && MODEL.m2 && MODEL.labels.length===8 && MODEL.tags.length===9,"模型结构完整");
-  ok(MODEL.params>=300000 && MODEL.params<=500000,"参数量在 30-50 万目标区间（"+MODEL.params+"）",MODEL.params);
+  ok(!!MODEL.vocab && MODEL.vocab.length>1000 && MODEL.unk_rows>0,"0.4 模型带显式字符词表与 UNK 桶");
+  ok(MODEL.m1.pool==="maxmean" && MODEL.m1.convs && MODEL.m1.convs.length===3,"0.4 M1：maxmean 池化 + 三卷积核");
+  ok(MODEL.m2.convs && MODEL.m2.convs.length===3 && MODEL.m2.residual===true,"0.4 M2：三层空洞卷积 + 残差");
+  ok(MODEL.params>=300000 && MODEL.params<=1000000,"参数量在 100 万上限内（"+MODEL.params+"）",MODEL.params);
   ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
   ok(/<script defer src="\.\/argus-model\.js"><\/script>/.test(html),"index.html 以 defer 引入权重文件");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v3-2-0")>=0,"Service Worker 预缓存权重并升版本");
+  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v3-3-0")>=0,"Service Worker 预缓存权重并升版本");
   var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"||r.id==="R082"; });
   ok(rules.length===4,"ARGUS_RULES 登记 R079-R082");
+  var rules3=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R086"||r.id==="R087"; });
+  ok(rules3.length===2 && rules3[0].since==="3.3" && rules3[1].since==="3.3","ARGUS_RULES 登记 R086-R087（3.3）");
 })();
 
 /* 2. 缺失权重：自动降级，规则与影子记录都不受影响 */
@@ -57,7 +62,7 @@ var BASE=new Date(2026,11,14);
 var env=makeEnv(), A=env.__api;
 ok(A.ArgusModel.load(MODEL)===true,"权重加载成功");
 ok(A.ArgusModel.isReady(),"加载后 isReady=true");
-ok(A.ArgusModel.info().version==="argus-mini-0.3","info 返回版本");
+ok(A.ArgusModel.info().version==="argus-mini-0.4","info 返回版本");
 (function(){
   var fx=JSON.parse(fs.readFileSync(path.join(ROOT,"tools","model_fixtures.json"),"utf8"));
   var labelOk=0, probMax=0, tagOk=0, tagTot=0, tagExact=0;
@@ -173,6 +178,54 @@ ok(A.ArgusModel.info().version==="argus-mini-0.3","info 返回版本");
   ok(noise3.tasks.length===0,"3.1 守门：无宾语泛指令“你去一趟”不补位",JSON.stringify(noise3));
 })();
 
+/* 5.7 mini 0.4 真实任务句样例：任务意图与槽位 */
+(function(){
+  var t1=A.ArgusModel.predictM1("周末抽空在眼镜店验光配镜。");
+  ok(t1.label==="task","0.4 M1：真实任务句判为 task",t1.label+"/"+t1.pTask);
+  var s1=A.ArgusModel.predictM2("周末抽空在眼镜店验光配镜。");
+  ok(s1.spans.DATE.join("").indexOf("周末")>=0 && s1.spans.PLACE.indexOf("眼镜店")>=0 && s1.spans.CORE.join("").indexOf("验光配镜")>=0,
+     "0.4 M2：时间/地点/核心槽位对齐真实标注",JSON.stringify(s1.spans));
+  var t2=A.ArgusModel.predictM1("记一下，1月6号下午四点去学校自习室自习，别又忘了。");
+  ok(t2.label==="task" && t2.pTask>=0.85,"0.4 M1：复合口语句高置信判为 task",t2.label+"/"+t2.pTask);
+  var s2=A.ArgusModel.predictM2("记一下，1月6号下午四点去学校自习室自习，别又忘了。");
+  ok(s2.spans.DATE.indexOf("1月6号")>=0 && s2.spans.TIME.indexOf("下午四点")>=0 && s2.spans.CORE.length>0,
+     "0.4 M2：复合句日期/时间/核心槽位",JSON.stringify(s2.spans));
+  var t3=A.ArgusModel.predictM1("周末抽空在眼镜店验光配镜");
+  var s3=A.ArgusModel.predictM2("周末抽空在眼镜店验光配镜");
+  ok(s3.spans.DATE.length>0 && s3.spans.PLACE.indexOf("眼镜店")>=0 && t3.label==="task","0.4 无标点句同样稳定",t3.label+JSON.stringify(s3.spans));
+})();
+
+/* 5.8 反馈闭环：确认/改标题/拒绝写本地，去重，导出 JSONL（label + shadow） */
+(function(){
+  var fe=makeEnv(), F=fe.__api;
+  ok(F.ArgusModel.load(MODEL)===true,"反馈测试上下文加载 mini 权重");
+  F.feedbackRecordTask("明天下午到教务处交教案",{title:"交教案",date:"2026-12-15",time:"14:00",place:"教务处"},"manual");
+  var st=F.feedbackStats();
+  ok(st.items===1 && st.task===1 && st.reject===0,"反馈记录：确认任务写入本机",JSON.stringify(st));
+  F.feedbackRecordTask("明天下午到教务处交教案",{title:"交教案",date:"2026-12-15",time:"14:00",place:"教务处"},"edit");
+  st=F.feedbackStats();
+  ok(st.items===1 && fe.__store["rige_feedback_v1"].indexOf('"edit"')>=0,"同一句同一标签去重并更新来源",st.items);
+  F.feedbackRecordReject("今天食堂加了红烧肉");
+  F.feedbackRecordReject("今天食堂加了红烧肉");
+  st=F.feedbackStats();
+  ok(st.items===2 && st.task===1 && st.reject===1,"拒绝记录写入并去重",JSON.stringify(st));
+  ok(F.feedbackRecord({text:"x",label:"task"})===false,"过短文本不入反馈库");
+  ok(F.feedbackRecordTask("明天下午到教务处交教案",null)===false,"缺少任务对象不崩溃");
+  var jsonl=F.feedbackExportJSONL();
+  var lines=jsonl.trim().split("\n").map(function(x){return JSON.parse(x);});
+  var labels=lines.filter(function(x){return x.kind==="label";});
+  ok(labels.length===2,"导出 JSONL 含两条 label",labels.length);
+  ok(labels.some(function(x){return x.label==="task" && x.text==="明天下午到教务处交教案" && x.title==="交教案" && x.place==="教务处";}) &&
+     labels.some(function(x){return x.label==="not_task" && x.text==="今天食堂加了红烧肉" && x.source==="reject";}),
+     "导出字段可被训练脚本识别",JSON.stringify(labels));
+  F.argusShadowClear();
+  F.parseAllDetail("去洗车",BASE,{});
+  var jsonl2=F.feedbackExportJSONL();
+  var shadowLines=jsonl2.trim().split("\n").map(function(x){return JSON.parse(x);}).filter(function(x){return x.kind==="shadow";});
+  ok(shadowLines.length>=1 && typeof shadowLines[0].modelP==="number" && shadowLines[0].diff && typeof shadowLines[0].diff.task==="boolean",
+     "导出 JSONL 同时带影子分歧（只作 hard 样本）",shadowLines.length);
+})();
+
 /* 6. 在七套语料上跑影子对照（只统计，不改回归结果） */
 (function(){
   A.argusShadowClear();
@@ -194,7 +247,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.3","info 返回版本");
 })();
 
 console.log("========================================");
-console.log("Argus 3.2 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 3.3 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
 else console.log("全部通过 ✓");
 process.exit(failed?1:0);

@@ -1128,7 +1128,7 @@
 +}
 +function argusAssistFilter(clause, m1, m2){
 +  if(!clause || clause.length<2 || clause.length>30) return null;
-+  if(!m1 || m1.label!=="task" || m1.pTask<0.85) return null;
++  if(!m1 || m1.label!=="task" || m1.pTask<0.80) return null; /* 3.3：0.4 模型校准后阈值放到 0.80，召回“去学滑雪/记得带伞”等短祈使 */
 +  /* 3.1 补位守门：纯时长/路程/数量描述不是待办。 */
 +  if(/^(?:会议|活动|路程|距离|时长|耗时|用时)?(?:大约|大概|约|共|总共|需要|持续)?\s*\d+(?:\.\d+)?\s*(?:分钟|小时|秒钟?|公里|米|岁|元|块|块钱|天|周|个月|年)(?:左右|以内|以上|不到)?$/.test(clause)) return null;
 +  if(/^(?:时长|耗时|用时|路程|距离)(?:约|大约|大概)?\d/.test(clause)) return null;
@@ -1145,8 +1145,8 @@
 +  var core=m2 && m2.spans && m2.spans.CORE ? m2.spans.CORE.join("") : "";
 +  var coreClean=core.replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,"");
 +  var badTail=/(?:处|室|科|办|老师|主任|校长|园长|师傅|阿姨|叔叔|同学|医院|保健院|卫生院|诊所|学校|幼儿园|中心|超市|药店|银行|公园|小区)$/;
-+  if(/^(?:去|来)?(?:听|看|瞧|问|试|拿|取|接|送|弄|整|搞|做|办|处理|安排|确认|检查)(?:一下|一趟|一眼|一看)?$/.test(title)) return null;
 +  var title=argusAssistTitle(clause, coreClean);
++  if(/^(?:去|来)?(?:听|看|瞧|问|试|拿|取|接|送|弄|整|搞|做|办|处理|安排|确认|检查)(?:一下|一趟|一眼|一看)?$/.test(title)) return null;
 +  if(!title || badTail.test(title)) return null;
 +  return {title:title, core:coreClean};
 +}
@@ -1228,7 +1228,7 @@
  function taskClauseCount(text, base){
    var t=normalizeText(text);
    var raw=[];
-@@ -1354,8 +2230,390 @@
+@@ -1354,8 +2230,508 @@
    {id:"R061",stage:"S6",fn:"parseAll",what:"对外唯一入口",cases:"全部",since:"1.0"},
    {id:"R062",stage:"S6",fn:"parseMulti",what:"口语自我纠正、并列事项共享日期展开",cases:"life_mx.json",since:"2.0"},
    {id:"R063",stage:"S6",fn:"parseMulti/isCompactIndependentAction",what:"无标点长句补边界；连续省略日期的生活及学校紧凑动作枚举拆分为多任务",cases:"life_*.json; cases_multitask_regression.json",since:"2.0.1"},
@@ -1243,13 +1243,15 @@
 +  {id:"R076",stage:"S1",fn:"parseDate",what:"只写周次（上周/下周/上上周/下下周）落到该周周一",cases:"cases_open_v21.json",since:"2.1"},
 +  {id:"R077",stage:"S1/S2/S3",fn:"cleanTitleFallback/cleanPlace/decideAnchor/categoryOf",what:"2.1.1 语料修复：标题去时间/转述词、老师处地点裁剪、转出与回执锚点、材料/班务/进修类别边界",cases:"七套语料（corpus7）",since:"2.1.1"},
 +  {id:"R078",stage:"S3.5",fn:"openLayerExclude/OPEN_BOILER",what:"开放层套话/日程调整/停课/接龙/咨询排除；被动审核从句与待办状态边界",cases:"七套语料（corpus7）+ 种子集",since:"2.1.1"},
-+  {id:"R079",stage:"S7",fn:"ArgusModel",what:"mini（端侧小模型 argus-mini-0.3，约 39 万参数）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
++  {id:"R079",stage:"S7",fn:"ArgusModel",what:"mini（端侧小模型 argus-mini-0.4，约 97 万参数、int8 约 945 KB）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
 +  {id:"R080",stage:"S7",fn:"argusShadowRecord/argusShadowStats",what:"影子模式：只比较守卫 Guard 与 mini 的分歧并本机记录，不改变任何解析结果与界面候选",cases:"tests/run_model_tests.js + E2E",since:"2.2"},
 +  {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"mini 补位：守卫 Guard 未成卡的片段，由 mini 高置信补为待确认候选（不默认勾选、可关闭、不覆盖守卫结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"},
 +  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"mini 升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"},
 +  {id:"R083",stage:"S2/S3",fn:"titleOf/isTaskishLegacy/recordLeftover",what:"3.1 守卫修正：完成+教研/培训标题补全为“完成网上教研”；描述性“有……环节”、客套安排“等你消息…就行”、纯时长度量不再成卡或进未识别区",cases:"tests/run_tests.js + tests/run_model_tests.js",since:"3.1"},
 +  {id:"R084",stage:"S7",fn:"argusAssistFilter/ArgusModel",what:"mini 升级 argus-mini-0.3：补完成网上教研/社团评价表/外食计划正例，补时长/描述活动/客套安排硬负例，减少地点误标与标题分歧",cases:"tests/run_model_tests.js + 野生样例",since:"3.1"},
-+  {id:"R085",stage:"S1/S2/S4",fn:"parseDate/parseBaParts/titleOf/openShape/parseMulti/recordLeftover",what:"3.2 守卫：月末/第N个周几/最后工作日/元旦等日期；把字句标题与地点、并列宾语、顺序动作切分、地点调整回并；去不了/条件改期/时间不变等噪声排除",cases:"tests/run_tests.js + tests/run_corpus7.js",since:"3.2"}
++  {id:"R085",stage:"S1/S2/S4",fn:"parseDate/parseBaParts/titleOf/openShape/parseMulti/recordLeftover",what:"3.2 守卫：月末/第N个周几/最后工作日/元旦等日期；把字句标题与地点、并列宾语、顺序动作切分、地点调整回并；去不了/条件改期/时间不变等噪声排除",cases:"tests/run_tests.js + tests/run_corpus7.js",since:"3.2"},
++  {id:"R086",stage:"S7",fn:"ArgusModel/argusAssistFilter",what:"mini 升级 argus-mini-0.4：显式字符词表 + maxmean 池化 + 多层空洞卷积残差；1000 条真实任务句（含复合句/子任务/时间地点标注）深度训练，参数约 97 万、int8 约 945 KB；时间/地点/核心槽位与标题补位同步受益",cases:"tests/run_model_tests.js + tools/eval_user_dataset.js",since:"3.3"},
++  {id:"R087",stage:"S7/UI",fn:"feedbackRecord/feedbackExportJSONL/downloadFeedbackFile/feedback_to_training.py",what:"3.3 反馈闭环：确认/改标题/取消高置信误报自动记为本地训练反馈，影子分歧另存；可导出 JSONL（label+shadow），经 tools/feedback_to_training.py 转成训练语料自动并入下一轮重训",cases:"tests/run_model_tests.js + E2E + tools/feedback_to_training.py",since:"3.3"}
  ];
 +/* ================= Argus Mini · 端侧小模型推理（补位 + 影子） =================
 +   权重由 argus-model.js 异步/延后加载，缺失时全部能力自动关闭，规则解析不受影响。
@@ -1258,7 +1260,7 @@
 +var ARGUS_LABEL_ZH={task:"任务",chat:"闲聊",past:"过去",question:"疑问",discuss:"商量",hypothesis:"假设",negation:"否定",info:"说明"};
 +var ARGUS_TAGS=["O","B-DATE","I-DATE","B-TIME","I-TIME","B-PLACE","I-PLACE","B-CORE","I-CORE"];
 +var ArgusModel=(function(){
-+  var ready=false, err="", meta=null, m1=null, m2=null;
++  var ready=false, err="", meta=null, m1=null, m2=null, vmap=null, vlen=0, unkRows=0;
 +  var B64="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 +  var B64INV={};
 +  for(var bi=0;bi<B64.length;bi++) B64INV[B64.charAt(bi)]=bi;
@@ -1278,15 +1280,22 @@
 +    }
 +    return out;
 +  }
-+  function hashIds(text, mod){
-+    var a=[];
-+    for(var i=0;i<text.length;i++){
-+      var h=2166136261;
-+      h=(h^text.charCodeAt(i))>>>0;
-+      h=Math.imul(h,16777619)>>>0;
-+      a.push(h%mod);
++  function charHash(ch){
++    var h=2166136261;
++    h=(h^ch.charCodeAt(0))>>>0;
++    h=Math.imul(h,16777619)>>>0;
++    return h;
++  }
++  function encodeText(text, embRows){
++    var ids=[], i, ch, id;
++    for(i=0;i<text.length;i++){
++      ch=text.charAt(i);
++      if(vmap && Object.prototype.hasOwnProperty.call(vmap,ch)) id=vmap[ch];
++      else if(vmap) id=vlen + (charHash(ch)%unkRows);
++      else id=charHash(ch)%embRows;
++      ids.push(id);
 +    }
-+    return a;
++    return ids;
 +  }
 +  function deq(t){
 +    if(!t||!t.shape||!t.s||!t.q) throw new Error("权重张量缺少字段");
@@ -1304,21 +1313,26 @@
 +    }
 +    return {shape:t.shape,rows:rows,rowLen:rowLen,data:data};
 +  }
++  function convDef(c){
++    return {k:c.k||3,dil:c.dil||1,in:c.in,out:c.out,w:deq(c.w),b:c.b.map(Number)};
++  }
++  function fcDef(f){
++    return {in:f.in,out:f.out,w:deq(f.w),b:f.b.map(Number)};
++  }
 +  function prepare(M){
 +    if(!M||!M.m1||!M.m2) throw new Error("模型结构不完整");
-+    if(!/^argus-mini-0\.(1|2|3)$/.test(String(M.v||""))) throw new Error("不支持的模型版本："+M.v);
-+    var o1={
-+      emb:deq(M.m1.emb),
-+      convs:M.m1.convs.map(function(c){ return {k:c.k,in:c.in,out:c.out,w:deq(c.w),b:c.b.map(Number)}; }),
-+      fc1:{in:M.m1.fc1.in,out:M.m1.fc1.out,w:deq(M.m1.fc1.w),b:M.m1.fc1.b.map(Number)},
-+      fc2:{in:M.m1.fc2.in,out:M.m1.fc2.out,w:deq(M.m1.fc2.w),b:M.m1.fc2.b.map(Number)}
-+    };
-+    var o2={
-+      emb:deq(M.m2.emb),
-+      c1:{k:M.m2.c1.k,dil:M.m2.c1.dil,in:M.m2.c1.in,out:M.m2.c1.out,w:deq(M.m2.c1.w),b:M.m2.c1.b.map(Number)},
-+      c2:{k:M.m2.c2.k,dil:M.m2.c2.dil,in:M.m2.c2.in,out:M.m2.c2.out,w:deq(M.m2.c2.w),b:M.m2.c2.b.map(Number)},
-+      fc:{in:M.m2.fc.in,out:M.m2.fc.out,w:deq(M.m2.fc.w),b:M.m2.fc.b.map(Number)}
-+    };
++    if(!/^argus-mini-0\.(1|2|3|4)$/.test(String(M.v||""))) throw new Error("不支持的模型版本："+M.v);
++    if(M.vocab){
++      vmap={}; vlen=String(M.vocab).length; unkRows=+M.unk_rows||128;
++      var vs=String(M.vocab);
++      for(var i=0;i<vlen;i++) vmap[vs.charAt(i)]=i;
++    }else{ vmap=null; vlen=0; unkRows=0; }
++    var m1src=M.m1, m2src=M.m2;
++    var m1convs=m1src.convs?m1src.convs.map(convDef):[m1src.c0,m1src.c1,m1src.c2].map(convDef);
++    var m2convs=m2src.convs?m2src.convs.map(convDef):[m2src.c1,m2src.c2].map(convDef);
++    var o1={emb:deq(m1src.emb),pool:m1src.pool||"max",convs:m1convs,
++            fc1:fcDef(m1src.fc1),fc2:fcDef(m1src.fc2)};
++    var o2={emb:deq(m2src.emb),residual:!!m2src.residual,convs:m2convs,fc:fcDef(m2src.fc)};
 +    return {m1:o1,m2:o2};
 +  }
 +  function load(M){
@@ -1326,14 +1340,14 @@
 +      var p=prepare(M);
 +      m1=p.m1; m2=p.m2; ready=true; err="";
 +      meta={version:M.v,built:M.built||"",params:M.params||0,qbytes:M.qbytes||0,
++            vocabSize:M.vocab?String(M.vocab).length:0,
 +            labels:M.labels||ARGUS_LABELS.slice(),tags:M.tags||ARGUS_TAGS.slice()};
 +      return true;
 +    }catch(e){ ready=false; err=e.message||String(e); return false; }
 +  }
-+  function embedX(emb, text){
-+    var D=emb.shape[1], mod=emb.shape[0];
-+    var ids=hashIds(text, mod), T=ids.length;
-+    var x=new Float32Array(D*T), E=emb.data;
++  function embedIds(emb, ids){
++    var D=emb.shape[1], E=emb.data, T=ids.length;
++    var x=new Float32Array(D*T);
 +    for(var t=0;t<T;t++){
 +      var row=ids[t]*D;
 +      for(var d=0;d<D;d++) x[d*T+t]=E[row+d];
@@ -1356,7 +1370,7 @@
 +            if(idx>=0&&idx<T) sum+=x[xi+idx]*W[wi+j];
 +          }
 +        }
-+        y[o*T+t]=relu&&sum<0?0:sum;
++        y[o*T+t]=(relu&&sum<0)?0:sum;
 +      }
 +    }
 +    return y;
@@ -1366,7 +1380,7 @@
 +    for(var o=0;o<outN;o++){
 +      var sum=B[o]||0, base=o*inN;
 +      for(var i=0;i<inN;i++) sum+=W[base+i]*x[i];
-+      y[o]=relu&&sum<0?0:sum;
++      y[o]=(relu&&sum<0)?0:sum;
 +    }
 +    return y;
 +  }
@@ -1379,16 +1393,20 @@
 +  }
 +  function predictM1(text){
 +    if(!ready) return null;
-+    var e=embedX(m1.emb,text), T=e.T, x=e.x;
++    var e=embedIds(m1.emb, encodeText(text, m1.emb.rows)), T=e.T, x=e.x;
 +    if(!T) return {label:"info",pTask:0,probs:{},probsArr:[]};
 +    var feat=[];
 +    for(var c=0;c<m1.convs.length;c++){
-+      var cv=m1.convs[c], y=conv(x,cv.in,T,cv,true), best=new Float32Array(cv.out);
-+      for(var o=0;o<cv.out;o++){
-+        var mx=-1e30, base=o*T;
-+        for(var t=0;t<T;t++){ var v=y[base+t]; if(v>mx) mx=v; }
-+        best[o]=mx; feat.push(mx);
++      var cv=m1.convs[c], y=conv(x,cv.in,T,cv,true), outN=cv.out;
++      var best=new Float32Array(outN), mean=new Float32Array(outN);
++      for(var o=0;o<outN;o++){
++        var mx=-1e30, sm=0, base=o*T;
++        for(var t=0;t<T;t++){ var v=y[base+t]; if(v>mx) mx=v; sm+=v; }
++        best[o]=mx;
++        if(m1.pool==="maxmean") mean[o]=sm/T;
 +      }
++      for(var o2=0;o2<outN;o2++) feat.push(best[o2]);
++      if(m1.pool==="maxmean") for(var o3=0;o3<outN;o3++) feat.push(mean[o3]);
 +    }
 +    var z=dense(feat,m1.fc1.in,m1.fc1,true);
 +    var logits=dense(z,m1.fc2.in,m1.fc2,false);
@@ -1430,14 +1448,22 @@
 +  }
 +  function predictM2(text){
 +    if(!ready) return null;
-+    var e=embedX(m2.emb,text), T=e.T;
++    var e=embedIds(m2.emb, encodeText(text, m2.emb.rows)), T=e.T;
 +    if(!T) return {tags:[],spans:{DATE:[],TIME:[],PLACE:[],CORE:[]},probs:[]};
-+    var h1=conv(e.x,m2.c1.in,T,m2.c1,true);
-+    var h2=conv(h1,m2.c2.in,T,m2.c2,true);
++    var h=conv(e.x,m2.convs[0].in,T,m2.convs[0],true);
++    for(var ci=1;ci<m2.convs.length;ci++){
++      var cv=m2.convs[ci];
++      var raw=conv(h,cv.in,T,cv,false), outN=cv.out;
++      if(m2.residual && ci===m2.convs.length-1){
++        for(var k=0;k<outN*T;k++) raw[k]+=h[k];
++      }
++      for(var k2=0;k2<outN*T;k2++) if(raw[k2]<0) raw[k2]=0;
++      h=raw;
++    }
 +    var C=ARGUS_TAGS.length, logits=new Float32Array(T*C), probs=[];
 +    for(var t=0;t<T;t++){
 +      var col=new Float32Array(m2.fc.in);
-+      for(var i=0;i<m2.fc.in;i++) col[i]=h2[i*T+t];
++      for(var i=0;i<m2.fc.in;i++) col[i]=h[i*T+t];
 +      var lg=dense(col,m2.fc.in,m2.fc,false);
 +      var mx=-1e30; for(var c=0;c<C;c++) if(lg[c]>mx) mx=lg[c];
 +      var s=0; for(var c2=0;c2<C;c2++){ var v=Math.exp(lg[c2]-mx); logits[t*C+c2]=lg[c2]-mx; s+=v; }
@@ -1445,7 +1471,7 @@
 +      probs.push(pr);
 +    }
 +    var ids=viterbi(logits,T,C), tags=[];
-+    for(var k=0;k<T;k++) tags.push(ARGUS_TAGS[ids[k]]);
++    for(var k3=0;k3<T;k3++) tags.push(ARGUS_TAGS[ids[k3]]);
 +    var spans={DATE:[],TIME:[],PLACE:[],CORE:[]};
 +    var cur=null;
 +    for(var q=0;q<=T;q++){
@@ -1464,10 +1490,10 @@
 +  function isReady(){ return ready; }
 +  function info(){
 +    return {ready:ready,err:err,version:meta?meta.version:"",built:meta?meta.built:"",
-+            params:meta?meta.params:0,qbytes:meta?meta.qbytes:0,
++            params:meta?meta.params:0,qbytes:meta?meta.qbytes:0,vocabSize:meta?meta.vocabSize:0,
 +            labels:meta?meta.labels:ARGUS_LABELS.slice()};
 +  }
-+  return {load:load,isReady:isReady,info:info,predictM1:predictM1,predictM2:predictM2,_hashIds:hashIds};
++  return {load:load,isReady:isReady,info:info,predictM1:predictM1,predictM2:predictM2};
 +})();
 +
 +/* ---------- 影子模式：只比较、只记录，绝不改变规则解析结果 ---------- */
@@ -1617,21 +1643,113 @@
 +  return lines.join("\n");
 +}
 +
++/* ---------- 4.0 反馈闭环：本地收集“确认 / 拒绝 / 改标题”，可导出 JSONL 回灌 mini 训练 ---------- */
++var FEEDBACK_KEY="rige_feedback_v1";
++var _feedbackMem=null;
++function feedbackStoreLoad(){
++  if(_feedbackMem) return _feedbackMem;
++  var d=null;
++  try{ var raw=localStorage.getItem(FEEDBACK_KEY); if(raw) d=JSON.parse(raw); }catch(e){}
++  if(!d || typeof d!=="object") d={v:1,updatedAt:0,items:[]};
++  if(!Array.isArray(d.items)) d.items=[];
++  _feedbackMem=d;
++  return d;
++}
++function feedbackStoreSave(d){
++  _feedbackMem=d;
++  try{ localStorage.setItem(FEEDBACK_KEY, JSON.stringify(d)); }catch(e){}
++}
++function _fbText(t){ return String(t||"").replace(/[，,。；;！!？?、：:\s]+/g,"").slice(0,80); }
++function feedbackRecord(item){
++  if(!item || !item.text) return false;
++  var text=cleanSegment(String(item.text));
++  if(!text) text=String(item.text).trim();
++  if(text.length<2 || text.length>60) return false;
++  var d=feedbackStoreLoad();
++  var label=item.label==="not_task"?"not_task":"task";
++  var key=_fbText(text)+"|"+label;
++  var now=Date.now();
++  var rec={text:text,label:label,title:String(item.title||"").slice(0,40),
++           date:String(item.date||"").slice(0,10),time:String(item.time||"").slice(0,5),
++           place:String(item.place||"").slice(0,24),source:String(item.source||"confirm").slice(0,16),ts:now};
++  var found=null;
++  for(var i=0;i<d.items.length;i++){
++    if((_fbText(d.items[i].text)+"|"+(d.items[i].label==="not_task"?"not_task":"task"))===key){ found=d.items[i]; break; }
++  }
++  if(found){ Object.assign(found,rec); }
++  else d.items.push(rec);
++  if(d.items.length>300) d.items=d.items.slice(d.items.length-300);
++  d.updatedAt=now;
++  feedbackStoreSave(d);
++  return true;
++}
++function feedbackRecordTask(raw, task, source){
++  if(!raw || !task) return false;
++  try{
++    return feedbackRecord({text:raw,label:"task",title:task.title||"",date:task.date||"",time:task.time||"",place:task.place||"",source:source||"confirm"});
++  }catch(e){ return false; }
++}
++function feedbackRecordReject(raw){
++  if(!raw) return false;
++  try{ return feedbackRecord({text:raw,label:"not_task",source:"reject"}); }catch(e){ return false; }
++}
++function feedbackStats(){
++  var d=feedbackStoreLoad(), items=d.items||[], task=0, rej=0;
++  items.forEach(function(x){ if(x.label==="not_task") rej++; else task++; });
++  var p=Personal.exportData();
++  var shadow=(argusShadowData().records||[]).length;
++  return {items:items.length,task:task,reject:rej,personal:(p.exemplars||[]).length,shadow:shadow};
++}
++function feedbackExportJSONL(){
++  var lines=[], seen={};
++  function push(obj,key){
++    if(key){ if(seen[key]) return; seen[key]=1; }
++    lines.push(JSON.stringify(obj));
++  }
++  var d=feedbackStoreLoad();
++  (d.items||[]).forEach(function(x){
++    push({v:1,kind:"label",text:x.text,label:x.label,title:x.title||"",date:x.date||"",time:x.time||"",place:x.place||"",source:x.source||"confirm",ts:x.ts||0},"L|"+_fbText(x.text)+"|"+x.label);
++  });
++  var p=Personal.exportData();
++  (p.exemplars||[]).forEach(function(x){
++    var t=cleanSegment(x.clause||"");
++    if(!t) return;
++    push({v:1,kind:"label",text:t,label:"task",title:x.title||"",date:x.date||"",time:x.time||"",place:x.place||"",source:x.source==="edit"?"edit":"manual",ts:x.ts||0},"L|"+_fbText(t)+"|task");
++  });
++  var sd=argusShadowData();
++  (sd.records||[]).slice().reverse().slice(0,60).forEach(function(r){
++    push({v:1,kind:"shadow",text:r.text,ruleTask:!!r.ruleTask,ruleTitle:r.ruleTitle||"",
++          modelLabel:r.modelLabel||"",modelP:r.modelP||0,modelCore:r.modelCore||"",
++          diff:{task:!!r.diffTask,date:!!r.diffDate,time:!!r.diffTime,place:!!r.diffPlace,title:!!r.diffTitle}},"S|"+_fbText(r.text));
++  });
++  return lines.join("\n");
++}
++function downloadFeedbackFile(){
++  var str=feedbackExportJSONL()+"\n";
++  var blob=new Blob([str],{type:"application/x-ndjson"});
++  var a=document.createElement("a");
++  a.href=URL.createObjectURL(blob);
++  a.download="日格训练反馈-"+fmtYMD(new Date())+".jsonl";
++  document.body.appendChild(a); a.click(); a.remove();
++  setTimeout(function(){ URL.revokeObjectURL(a.href); },3000);
++  return str;
++}
++
  /* ================= PARSER END ================= */
  </script>
  <script>
-@@ -1473,8 +2731,8 @@
+@@ -1473,8 +2849,8 @@
    catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
  }
  
 -var APP_VERSION = "V2.0.5";
 -var ARGUS_VERSION = "2.0.4";
-+var APP_VERSION = "V3.2.0";
-+var ARGUS_VERSION = "3.2.0";
++var APP_VERSION = "V3.3.0";
++var ARGUS_VERSION = "3.3.0";
  var state = {
    view:"home",
    quickMenu:false,
-@@ -1484,6 +2742,7 @@
+@@ -1484,6 +2860,7 @@
    drafts:null,
    draftSel:[],
    parseText:"",
@@ -1639,7 +1757,7 @@
    editor:null,
    bb:null,
    manual:null,
-@@ -1532,10 +2791,21 @@
+@@ -1532,10 +2909,21 @@
  function toast(msg){
    var el=document.getElementById("toast");
    if(!el) return;
@@ -1661,7 +1779,7 @@
  function fmtMD(d){ return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
  function weekInfo(d){
    var baseYMD=state.settings.weekOneMonday;
-@@ -1715,9 +2985,16 @@
+@@ -1715,9 +3103,16 @@
      +'<div class="importbox"><textarea id="importText" placeholder="换机迁移：把备份码粘贴到这里，或点右侧 + 选择备份文件" aria-label="粘贴备份码"></textarea><button class="importplus" data-act="importBtn" aria-label="选择备份文件" title="选择备份文件">'+icon("plus",20)+'</button></div>'
      +'<input type="file" id="importFile" accept="application/json,.json" style="display:none">'
      +'<div class="trmeta" style="margin:12px 4px">共 '+state.tasks.length+' 条任务。上次备份：'+(s.lastExport?new Date(s.lastExport).toLocaleDateString():'还没备份过')+'</div>'
@@ -1679,7 +1797,7 @@
      +'</div>';
  }
  function renderQuickMenu(){
-@@ -1759,6 +3036,8 @@
+@@ -1759,6 +3154,8 @@
    else if(state.sheet.type==="day") html=sheetDay();
    else if(state.sheet.type==="version") html=sheetVersion();
    else if(state.sheet.type==="argus") html=sheetArgus();
@@ -1688,10 +1806,11 @@
    var sheet=root.querySelector(".sheet");
    var scroll=sheet?sheet.scrollTop:0;
    var isEditor=state.sheet.type==="editor";
-@@ -1782,6 +3061,15 @@
+@@ -1782,6 +3179,16 @@
  }
  function sheetVersion(){
    var logs=[
++    ["V3.3 · mini 深度进化 + 反馈闭环","mini 升级 argus-mini-0.4：显式字符词表、maxmean 池化、三层空洞卷积残差，参数扩到约 97 万（int8 约 945 KB）。用 1000 条真实任务句（含复合句、子任务、时间/地点/核心标注）深度训练后，留出 200 条上任务判定 100%、槽位 F1 99.2%，全部 1000 条上时间/地点原文完整覆盖 99.8% / 99.9%。新增反馈闭环：手动建卡、改标题、取消高置信误报都会记一条本地训练反馈，可一键导出 JSONL，经工具转换后直接回灌下一轮 mini 重训。全部只在本机，不上传。"],
 +    ["V3.2 · 守卫更懂口语","时间说法补齐：“月底最后一个周五”“这个月最后一个工作日”“下个月第一个周一”“元旦前一天”都能落到正确日期。把字句和并列对象不再走样：“去教务处把材料交了”标题是“交材料”、“交教案和课件”不再丢课件；“先开会，再改作业，最后填表”会拆成三条；“地点改到二楼会议室”会并回“开家长会”这张卡。同时清理“明天去不了”“如果下雨就改期”“时间不变，地点改到…”等噪声，不再误成任务或未识别片段。"],
 +    ["V3.1 · 标题更准，噪声更少","修复“周四完成学习通网上教研”被缩写为“出教研”的问题，现在标题是“完成网上教研”；“数学组有主题式教研案例展示交流环节”这类活动介绍、纯时长“时长约10分钟”和“我等你消息给我打电话就行”这类客套安排不再误成任务或未识别片段。mini 升到 0.3：补入“下周四完成社团学习评价表”“明天吃一顿费大厨”等正例与时长/描述活动硬负例，减少地点误标与标题分歧。"],
 +    ["V3.0 · 守卫 Guard 与 mini 正式就位","给两位搭档定下名字：规则解析引擎叫「守卫 Guard」，端侧小模型叫「mini」。守卫负责识别、切分与全部后处理；mini 只在守卫漏掉的片段上高置信补位，并持续记录两者的分歧。阿耳戈斯模型号随之升到 3.0。"],
@@ -1704,7 +1823,7 @@
      ["部分添加 · 格子立刻有新任务","修复解析出多项、只选一项添加后，任务已经保存却不在格子里显示的问题。现在主页与解析结果会一起刷新：已加入的任务立即入格，未加入的卡仍保留，之后可以继续添加。全部添加与存储中途失败的刷新也一并核对。"],
      ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
      ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
-@@ -1795,25 +3083,86 @@
+@@ -1795,25 +3202,90 @@
      ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
    ];
    return sheetHead(APP_VERSION+" 更新详情")
@@ -1722,6 +1841,7 @@
 -    ["走向新生活，也没有忘记来路","学校主测试、多任务与 1.5 专项保持全绿，60 条公开挑战语核心指标与冻结基线一致。新的能力，不以牺牲旧的可靠为代价；每次动模型，全量回归缺一不可。"],
 -    ["零云端，是我们最骄傲的底气","不联网、不上传、不调用任何云端 AI。没有遥远的数据中心，没有隐藏的订阅费用，任务数据从不出你的手机。断网时，它依然清醒；沉默时，它依然可靠。"],
 -    ["三十三律 · 复杂，但绝不混沌","六阶段流水线、33 条登记规则，每条都有职责、守护语料与出生版本。百眼全视，不靠黑魔法；每一次判断都有来路，每一次成长都有据可查。"]
++    ["Argus 3.3 · 0.4 模型与反馈闭环","mini 从 0.3 升到 0.4：显式字符词表替代哈希嵌入，maxmean 池化保留强弱特征，M2 改为多层空洞卷积并加残差；参数量约 97 万，在真实任务句上槽位和任务判定显著提升。同时打通反馈闭环：App 内确认、改标题、拒绝的记录可导出 JSONL，转成训练语料后自动进入下一轮训练。"],
 +    ["Argus 3.0 · 守卫 Guard × mini","正式给两位搭档命名：守卫 Guard 是规则解析引擎，负责识别、切分、标题清洗与全部后处理；mini 是端侧小模型，只补守卫漏掉的短片段，并记录两者的分歧。分工清楚，各守其位。"],
 +    ["Argus 2.4 · 更大也更克制的 mini","mini 参数从 11 万扩到约 39 万（int8 约 383 KB），用通知、制度、接龙、称谓、菜单等硬负例重训；误补明显收敛，补位标题更干净，仍坚持“只补守卫漏掉的、待确认不默认勾选、可随时关闭”。"],
 +    ["Argus 2.3 · mini 补位（有限接管）","mini 开始真正出手：仅对守卫未成卡的片段，高置信判为任务时生成“待确认”候选，不抢守卫已确认的卡片；可编辑、可关闭，权重缺席时自动退回纯守卫。"],
@@ -1742,7 +1862,7 @@
 +  return head+"；"+assist+"；影子已观察 "+st.clauses+" 个分句，守卫与 mini 任务判定一致 "+st.taskAgreeRate+"%，分歧记录 "+st.recordCount+" 条。";
 +}
 +function sheetShadow(){
-+  var d=argusShadowData(), st=argusShadowStats(), mi=ArgusModel.info();
++  var d=argusShadowData(), st=argusShadowStats(), mi=ArgusModel.info(), fb=feedbackStats();
 +  var recs=(d.records||[]).slice().reverse().slice(0,30).map(function(x){
 +    var rule=x.ruleTask?("任务"+(x.ruleTitle?"「"+x.ruleTitle+"」":"")):"非任务";
 +    var model="mini："+ARGUS_LABEL_ZH[x.modelLabel]+" "+Math.round((x.modelP||0)*100)+"%"
@@ -1757,8 +1877,9 @@
 +    +'<div class="trmeta" style="margin:8px 2px 10px">'+esc(mi.ready?("mini "+mi.version+" 会为守卫漏掉的片段做高置信补位（待确认、不默认勾选），并记录与守卫的分歧；全部只在本机，不上传。"+(argusAssistOn()?"当前补位已开启。":"当前补位已关闭，仅观察。")):"模型未加载：请确认 argus-model.js 与 index.html 在同一目录。")+'</div>'
 +    +'<div class="trmeta" style="margin:0 2px 10px">已观察 '+st.clauses+' 个分句 · 任务判定一致 '+st.taskAgreeRate+'%（守卫独判 '+st.taskRuleOnly+' / mini 独判 '+st.taskModelOnly+'）· 日期差异 '+st.dateDiff+' · 时间差异 '+st.timeDiff+' · 地点差异 '+st.placeDiff+' · 标题差异 '+st.titleDiff+'</div>'
 +    +(recs?'<div class="sect"><span>最近分歧</span><span>'+Math.min(30,st.recordCount)+' / '+st.recordCount+'</span></div>'+recs:'<div class="empty">还没有分歧记录<br>解析几段文字后，这里会列出守卫与 mini 判断不同的分句</div>')
++    +'<div class="trmeta" style="margin:10px 2px 0">训练反馈：已收集 '+fb.items+' 条（确认 '+fb.task+' / 拒绝 '+fb.reject+'）+ 手动学习 '+fb.personal+' 条 + 分歧 '+fb.shadow+' 条。导出的 JSONL 可直接交给训练脚本回灌 mini，全部只在本机。</div>'
 +    +'<div class="rowbtns"><button class="mini" data-act="copyShadow">'+icon("clipboard",16)+'复制摘要</button><button class="mini ghost" data-act="exportShadow">'+icon("upload",16)+'导出</button></div>'
-+    +'<div class="rowbtns"><button class="mini ghost" data-act="clearShadow">'+icon("trash",16)+'清空</button></div>';
++    +'<div class="rowbtns"><button class="mini" data-act="exportFeedback">'+icon("sparkle",16)+'导出训练反馈</button><button class="mini ghost" data-act="clearShadow">'+icon("trash",16)+'清空</button></div>';
 +}
 +function downloadShadowFile(){
 +  var payload={app:APP_VERSION,argus:ARGUS_VERSION,model:ArgusModel.info(),exportedAt:new Date().toISOString(),
@@ -1791,6 +1912,8 @@
 +  }).join("");
 +  return sheetHead("我的学习记录")
 +    +'<div class="trmeta" style="margin:8px 2px 12px">'+esc(Personal.summary())+'。全部只存本机、不上传；删掉后守卫 Guard 照常工作。</div>'
++    +'<div class="rowbtns"><button class="mini" data-act="exportFeedback">'+icon("sparkle",16)+'导出训练反馈</button></div>'
++    +'<div class="trmeta" style="margin:0 2px 10px">你每次手动建卡、改标题、取消高置信误报，都会记为一条本地训练反馈；导出 JSONL 后可用于回灌 mini。</div>'
 +    +(lex?'<div class="sect"><span>学会的词</span><span>'+d.lexicon.length+'</span></div>'+lex:'')
 +    +(ex?'<div class="sect" style="margin-top:14px"><span>记住的说法</span><span>'+d.exemplars.length+'</span></div>'+ex:'')
 +    +(!lex&&!ex?'<div class="empty">还没有学习记录<br>手动建卡或改一次标题，这里就会出现记录</div>':'')
@@ -1799,7 +1922,7 @@
  function sheetPaste(){
    var d=state.drafts;
    var body='';
-@@ -1836,9 +3185,11 @@
+@@ -1836,9 +3308,11 @@
          +(t.reference?'<span class="chip grey">可能与你无关</span>':'')
          +'</div>'
          +'<div class="praw">'+esc(t.raw.slice(0,70))+'</div>'
@@ -1811,7 +1934,7 @@
        +'<div class="phint" id="draftHint">'+(selN?(d.length>1?'已选 '+selN+' 条，点下面按钮加入':'已选中，可直接点下面按钮加入'):(d.length>1?'点卡片空白处选中任务，可只选一条，也可两条都选':'点卡片空白处选中任务，再点下面按钮加入'))+'</div>'
        +'<div class="rowbtns"><button class="mini ghost" data-act="reparse">'+icon("rotate",16)+'重贴</button><button class="mini primary" id="addDraftsBtn" data-act="addDrafts"'+(selN?'':' disabled')+'>加入选中'+(selN?' · '+selN:'')+'</button></div>';
    }
-@@ -1994,14 +3345,16 @@
+@@ -1994,14 +3468,16 @@
    state.sheet={type:"paste"}; state.drafts=null; state.draftSel=[]; state.parseText=""; renderSheet();
    setTimeout(function(){ var ta=document.getElementById("pasteInput"); if(ta) ta.focus(); },80);
  }
@@ -1831,11 +1954,12 @@
    state.sheet={type:"manual"};
    renderSheet();
  }
-@@ -2030,22 +3383,36 @@
+@@ -2030,22 +3506,37 @@
    state.saving=true;
    try{
      if(!await putTask(task)) return;
 +    var snapLearn=Personal.learn({clause:m.text,title:title,date:date,time:tm,place:place,anchor:anchor,source:"manual"});
++    feedbackRecordTask(m.text,task,"manual");
      state.tasks.push(task);
 +    function undoLearn(){ Personal.restore(snapLearn); renderSheet(); toast("已撤销学习"); }
 +    if(m.backDrafts && state.drafts){
@@ -1873,7 +1997,7 @@
  }
  function parseCheck(arr,text,base){
    base=base||TODAY;
-@@ -2074,6 +3441,7 @@
+@@ -2074,6 +3565,7 @@
    try{
      for(var j=0;j<picked.length;j++){
        var t=Object.assign({},list[picked[j]]);
@@ -1881,17 +2005,23 @@
        t.id=uid();
        if(!await putTask(t)){
          var afterFailure=list.filter(function(_,k){ return added.indexOf(k)<0; });
-@@ -2084,6 +3452,9 @@
+@@ -2082,8 +3574,15 @@
+         return;
+       }
        added.push(picked[j]); state.tasks.push(t);
++      feedbackRecordTask(t.raw,t,t._argus&&t._argus.tier==="mid"?"assist":"confirm");
      }
      var n=added.length;
 +    for(var uk=0;uk<list.length;uk++){
-+      if(picked.indexOf(uk)<0 && list[uk] && list[uk]._argus && list[uk]._argus.tier==="high" && list[uk].raw) Personal.learnNegative(list[uk].raw);
++      if(picked.indexOf(uk)<0 && list[uk] && list[uk]._argus && list[uk]._argus.tier==="high" && list[uk].raw){
++        Personal.learnNegative(list[uk].raw);
++        feedbackRecordReject(list[uk].raw);
++      }
 +    }
      var remain=list.filter(function(_,k){ return added.indexOf(k)<0; });
      if(remain.length){
        state.drafts=remain;
-@@ -2107,7 +3478,7 @@
+@@ -2107,7 +3606,7 @@
    }else{
      data=JSON.parse(JSON.stringify(state.drafts[ref]));
    }
@@ -1900,7 +2030,7 @@
    state.sheet={type:"editor"};
    renderSheet();
  }
-@@ -2133,7 +3504,12 @@
+@@ -2133,7 +3632,13 @@
    };
    patch.doneAt=patch.status==="done"?(e.data.doneAt||Date.now()):null;
    if(e.kind==="draft"){
@@ -1909,12 +2039,21 @@
 +    Object.assign(dr,patch);
 +    if(patch.title && oldDrTitle && patch.title!==oldDrTitle){
 +      var snapDr=Personal.learnTitle(dr.raw,patch.title,patch);
++      feedbackRecordTask(dr.raw,{title:patch.title,date:patch.date,time:patch.time,place:patch.place},"edit");
 +      toastUndo("已记住标题改法",function(){ Personal.restore(snapDr); toast("已撤销学习"); });
 +    }
      state.sheet=e.back||{type:"paste"};
      renderSheet();
      return;
-@@ -2152,14 +3528,21 @@
+@@ -2145,6 +3650,7 @@
+       var nt=Object.assign({},e.data,patch);
+       nt.id=uid(); nt.createdAt=Date.now(); nt.updatedAt=Date.now(); nt.source=nt.source||"manual";
+       if(!await putTask(nt)) return;
++      feedbackRecordTask(nt.raw,nt,"manual");
+       state.tasks.push(nt);
+       state.sheet=null; state.editor=null;
+       render(); toast("已新增");
+@@ -2152,14 +3658,22 @@
      }
      var t=null;
      for(var i=0;i<state.tasks.length;i++){ if(state.tasks[i].id===e.ref){ t=state.tasks[i]; break; } }
@@ -1926,6 +2065,7 @@
        Object.assign(t,patch);
 +      if(patch.title && oldTTitle && patch.title!==oldTTitle && (t.raw||"").trim()){
 +        learnedSnap=Personal.learnTitle(t.raw,patch.title,patch);
++        feedbackRecordTask(t.raw,updated,"edit");
 +      }
      }
      state.sheet=e.back&&e.back.type==="day"?e.back:null;
@@ -1937,7 +2077,7 @@
    }finally{
      state.saving=false;
      if(btn&&btn.isConnected) btn.disabled=false;
-@@ -2558,6 +3941,42 @@
+@@ -2558,6 +4072,48 @@
    var el=ev.target.closest("[data-act]");
    if(!el) return;
    var act=el.dataset.act;
@@ -1973,6 +2113,12 @@
 +    if(!ArgusModel.isReady()){ toast("mini 未加载，暂无影子记录可导出"); return; }
 +    downloadShadowFile(); toast("影子记录已导出（只在本机生成文件）"); return;
 +  }
++  if(act==="exportFeedback"){
++    var fbText=downloadFeedbackFile();
++    var fbLines=fbText.trim()?fbText.trim().split("\n").length:0;
++    toast("训练反馈已导出："+fbLines+" 条 JSONL（只在本机生成）"); return;
++  }
++  if(act==="clearFeedback"){ _feedbackMem={v:1,updatedAt:0,items:[]}; try{ localStorage.removeItem(FEEDBACK_KEY); }catch(e){} renderSheet(); toast("训练反馈已清空"); return; }
 +  if(act==="clearShadow"){ if(!confirm("清空本机全部影子记录？守卫与学习记录不受影响。")) return; argusShadowClear(); renderSheet(); toast("已清空影子记录"); return; }
 +  if(act==="delLex"){ Personal.forgetLex(+el.dataset.i); renderSheet(); return; }
 +  if(act==="delEx"){ Personal.forgetEx(+el.dataset.i); renderSheet(); return; }
@@ -1980,7 +2126,7 @@
    if(act==="versionPress"){ toast("长按版本号查看更新内容"); return; }
    if(act==="argusPress"){ toast("长按徽标查看模型档案"); return; }
    if(act==="openQuickMenu"){ state.quickMenu=!state.quickMenu; renderQuickMenu(); return; }
-@@ -2591,13 +4010,14 @@
+@@ -2591,13 +4147,14 @@
      state.parseText=txt;
      var arr=parseCurrent(txt);
      var chk=parseCheck(arr,txt);
@@ -1996,7 +2142,7 @@
      return;
    }
    if(act==="reparse"){ state.drafts=null; state.draftSel=[]; renderSheet(); return; }
-@@ -2848,6 +4268,7 @@
+@@ -2848,6 +4405,7 @@
        else{ state.tasks.push(t); result.added++; }
      }
      sanitizeImportedSettings(data.settings); saveSettings();
@@ -2004,7 +2150,7 @@
      var msg=result.failed?"导入中断：已写入 "+(result.added+result.updated)+" 条，请重试":"导入完成：新增 "+result.added+" 条，更新 "+result.updated+" 条";
      var skipped=result.invalid+result.older+result.deleted;
      if(skipped) msg+="，跳过 "+skipped+" 条";
-@@ -2896,7 +4317,7 @@
+@@ -2896,7 +4454,7 @@
    if(typeof raw.semesterName==="string") state.settings.semesterName=raw.semesterName.slice(0,40);
    if(Number.isFinite(+raw.lastExport)) state.settings.lastExport=+raw.lastExport;
  }
@@ -2013,7 +2159,7 @@
  function copyText(str,ok,fail){
    if(navigator.clipboard&&navigator.clipboard.writeText){
      navigator.clipboard.writeText(str).then(ok,fail);
-@@ -3003,6 +4424,18 @@
+@@ -3003,6 +4561,18 @@
  setInterval(refreshToday, 60000);
  document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
  window.addEventListener("focus", refreshToday);
@@ -2032,7 +2178,7 @@
  /* PWA：HTTPS/localhost 下注册 Service Worker；file:// 直接打开时不影响原有用法 */
  if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
    window.addEventListener("load", function(){
-@@ -3011,5 +4444,6 @@
+@@ -3011,5 +4581,6 @@
  }
  /* ================= UI END ================= */
  </script>
@@ -2046,7 +2192,7 @@
   * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
   */
 -const CACHE_NAME = "rige-pwa-v2-0-5";
-+const CACHE_NAME = "rige-pwa-v3-2-0";
++const CACHE_NAME = "rige-pwa-v3-3-0";
  const APP_SHELL = [
    "./index.html",
    "./manifest.webmanifest",

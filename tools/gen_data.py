@@ -523,7 +523,7 @@ def to_bio(text, spans):
         last_end=e
     return tags
 
-TARGET = {"task":3800,"chat":750,"past":850,"question":750,"discuss":500,"hypothesis":500,"negation":700,"info":3200}
+TARGET = {"task":7000,"chat":1200,"past":1400,"question":1200,"discuss":800,"hypothesis":800,"negation":1100,"info":5600}
 
 def main():
     datasets={"train":[],"val":[],"test":[]}
