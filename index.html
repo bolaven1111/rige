@@ -360,7 +360,7 @@ var OBJ = [
 ];
 var VERB = [
 ["提交","交"],["上交","交"],["报送","交"],["上报","交"],["交","交"],
-["完成","出"],["命制","出"],["准备","备"],["整理","整"],
+["完成","完成"],["命制","出"],["准备","备"],["整理","整"],
 ["收齐","收"],["收集","收"],["收","收"],["批改","改"],["统计","统计"],
 ["参加","参加"],["出席","出席"],["前往","去"],["抵达","到"],["到","到"],["去","去"],["开会","开"],["打印","打印"],["复印","复印"],
 ["上传","传"],["审核","审"],["填报","填"],["检查","查"],["安排","排"],
@@ -417,6 +417,54 @@ function parseDate(str, base){
     var d2=new Date(base.getFullYear(),+m[1]-1,+m[2]);
     if(d2.getTime() < base.getTime()-180*864e5) d2.setFullYear(d2.getFullYear()+1);
     return {date:d2,text:m[0]};
+  }
+  /* 3.2：月末/月中第 N 个周几、最后一个工作日、公历节日（元旦等）。 */
+  var MOFIX=/(上上|下下|上|下|本|这)?个?月|月底|月末/;
+  m = str.match(/((?:上上|下下|上|下|本|这)?个?月|月底|月末)\s*最后(?:一)?个?(?:周|星期|礼拜)\s*([一二三四五六日天])/);
+  if(m){
+    var mo1=m[1], moff1=mo1.indexOf("下下")===0?2:mo1.indexOf("下")===0?1:mo1.indexOf("上上")===0?-2:mo1.indexOf("上")===0?-1:0;
+    var lw=new Date(base.getFullYear(), base.getMonth()+moff1+1, 0), wd1=WD_MAP[m[2]]%7;
+    while(lw.getDay()!==wd1) lw.setDate(lw.getDate()-1);
+    return {date:lw,text:m[0]};
+  }
+  m = str.match(/((?:上上|下下|上|下|本|这)?个?月|月底|月末)\s*最后(?:一)?个?工作日/);
+  if(m){
+    var mo2=m[1], moff2=mo2.indexOf("下下")===0?2:mo2.indexOf("下")===0?1:mo2.indexOf("上上")===0?-2:mo2.indexOf("上")===0?-1:0;
+    var lwd=new Date(base.getFullYear(), base.getMonth()+moff2+1, 0);
+    while(lwd.getDay()===0||lwd.getDay()===6) lwd.setDate(lwd.getDate()-1);
+    return {date:lwd,text:m[0]};
+  }
+  m = str.match(/((?:上上|下下|上|下|本|这)?个?月)\s*第\s*([一二三四五])\s*个?(?:周|星期|礼拜)\s*([一二三四五六日天])/);
+  if(m){
+    var mo3=m[1], moff3=mo3.indexOf("下下")===0?2:mo3.indexOf("下")===0?1:mo3.indexOf("上上")===0?-2:mo3.indexOf("上")===0?-1:0;
+    var wd3=WD_MAP[m[3]]%7, nth=cnNum(m[2]);
+    var fw=new Date(base.getFullYear(), base.getMonth()+moff3, 1);
+    while(fw.getDay()!==wd3) fw.setDate(fw.getDate()+1);
+    fw.setDate(fw.getDate()+(nth-1)*7);
+    return {date:fw,text:m[0]};
+  }
+  var FIXED_HOLIDAYS=[["元旦",1,1],["国庆节",10,1],["国庆",10,1],["劳动节",5,1],["五一",5,1],["教师节",9,10],["儿童节",6,1],["六一",6,1]];
+  for(var hi=0;hi<FIXED_HOLIDAYS.length;hi++){
+    var hname=FIXED_HOLIDAYS[hi][0];
+    var hm=str.match(new RegExp("("+hname+")(前一天|前1天|之前|以前|前)?"));
+    if(hm){
+      var ypre=str.slice(Math.max(0,hm.index-6),hm.index).match(/(\d{4})年\s*$/);
+      var hy=ypre?+ypre[1]:base.getFullYear();
+      var hd=new Date(hy, FIXED_HOLIDAYS[hi][1]-1, FIXED_HOLIDAYS[hi][2]);
+      if(!ypre && hd.getTime()<base.getTime()) hd.setFullYear(hy+1);
+      if(hm[2]) hd=dayAdd(hd,-1);
+      return {date:hd,text:hm[0]};
+    }
+  }
+  m = str.match(/((?:上上|下下|上|下|本|这)?个?月)\s*最后(?:一)?天/);
+  if(m){
+    var mo4=m[1], moff4=mo4.indexOf("下下")===0?2:mo4.indexOf("下")===0?1:mo4.indexOf("上上")===0?-2:mo4.indexOf("上")===0?-1:0;
+    return {date:new Date(base.getFullYear(), base.getMonth()+moff4+1, 0),text:m[0]};
+  }
+  m = str.match(/((?:上上|下下|上|下|本|这)?(?:个)?(?:周|星期|礼拜))\s*最后(?:一)?个?工作日/);
+  if(m){
+    var wpre=m[1].replace(/个/g,""), woff=wpre.indexOf("下下")===0?2:wpre.indexOf("下")===0?1:wpre.indexOf("上上")===0?-2:wpre.indexOf("上")===0?-1:0;
+    return {date:dayAdd(mondayOf(base),woff*7+4),text:m[0]};
   }
   m = str.match(/(上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)\s*([一二三四五六日天])/);
   if(m){
@@ -554,12 +602,14 @@ function cleanPlace(v){
   s=s.split(/(?:参加对象|参会人员|参加人员|主题|内容|议程|备注|费用)\s*:/)[0].trim();
   var par=s.match(/[（(]([^）)]*(?:楼|室|厅|馆|场|校区|学校)[^）)]*)[）)]/);
   if(par && par[1]) s=par[1].trim();
-  s=s.split(/(?:参加|出席|签到|开会|集中|领取|领书|上交|提交|报名|缴费|办理|请|扫|二维|买|卖|取|拿|送|吃|看|听)/)[0].trim();
+  s=s.split(/(?:把|将|参加|出席|签到|开会|集中|领取|领书|上交|提交|报名|缴费|办理|请|扫|二维|买|卖|取|拿|送|吃|看|听)/)[0].trim();
   s=s.replace(/^[，,。；;、\s]+/,"").replace(/[，,。；;、\s]+$/,"").trim();
   s=s.split(/(?:时间|备注|对象|内容)\s*:/)[0].trim();
   s=s.replace(/^(?:在|到|去|前往|抵达|赶到|达)/,"").trim();
   s=s.replace(/^(?:一下|一趟|一次|先|再)\s*/,"").trim();
   if(/^(?:登记表|材料|回执|报名表|表格|名单|记录|作业|教案|试卷|课件|证明|接龙|指定邮箱|系统|平台|问卷|班主任|老师)$/.test(s)) return "";
+  if(/^(?:不了|不成|不了吧|不下|没去|不去|不能去)$/.test(s)) return "";
+  if(/^(?:下周|本周|这周|上周|下下周|明天|今天|后天|大后天|月底|月初|下个月|下月|元旦|周一|周二|周三|周四|周五|周六|周日)$/.test(s)) return "";
   if(/登记表|指定邮箱|接龙|群里|问卷|@|\.com|\.cn|邮箱/.test(s)) return "";
   if(/^\d{1,2}月\d{1,2}[日号]|^\d{4}年|^\d{1,2}:\d{2}/.test(s)) return "";
   s=s.replace(/((?:办公室|教务处|教导处|德育处|总务处|处|室|楼|科|组|\d))[\u4e00-\u9fa5]{1,4}老师处$/,"$1").trim();
@@ -572,7 +622,7 @@ function cleanPlace(v){
   if(s.length<2) return "";
   if(/^[\d:：点半前后\s]+$/.test(s)) return "";
   if(/^(?:打(?:十三价|五联|流感|疫苗)|洗车|理发|办护照|把电充|将电充)/.test(s)) return "";
-  if(/^(买菜|做饭|吃饭|取药|取快递|买菜|健身|上班|下班|开会|值日|升旗|体检|复查|打印|复印|上传|提交|交材料|交教案|洗车|理发|打疫苗|游泳|野餐)$/.test(s)) return "";
+  if(/^(买菜|做饭|吃饭|取药|取快递|买菜|健身|上班|下班|开会|值日|升旗|体检|复查|打印|复印|上传|提交|交材料|交教案|洗车|理发|打疫苗|游泳|野餐|接孩子|送孩子|接娃|送娃|接人|取东西|拿快递|倒垃圾)$/.test(s)) return "";
   if(/^(试试|尝尝|看看|回复|后面|大家|自己|相关|全体|各班|老师|同学|家长|通知)$/.test(s)) return "";
   return s;
 }
@@ -673,12 +723,23 @@ function cleanTitleFallback(s,maxLen){
     .replace(/^(?:你|我|我们)?(?:记得|别忘了?|麻烦你|辛苦你)\s*/,"")
     .replace(/[，,]\s*(?:你)?(?:请半天假|请好假|看着安排|注意安全|安全第一|别迟到|别拖|别等天亮|别又忘了|别忘了|别忘)[^，,。；;]*$/,"")
     .replace(/^(?:宝妈|家长|业主|物业|班级)?群通知\s*[:：]?\s*/,"")
+    .replace(/[，,]\s*(?:还是|或者)?(?:上次那个|原来的|同一个|老地方|那家|照旧|照常|那里|那里吧|那边|这儿|这里)[^，,。；;]*$/,"")
+    .replace(/(?:上上|下下|上|下|本|这)?个?月\s*\d{1,2}\s*[日号]?/g,"")
+    .replace(/(?:上上|下下|上|下|本|这)?个?月\s*最后(?:一)?个?(?:工作日|一天|(?:周|星期|礼拜)[一二三四五六日天])/g,"")
+    .replace(/(?:上上|下下|上|下|本|这)?(?:个)?(?:周|星期|礼拜)\s*最后(?:一)?个?(?:工作日|一天)/g,"")
+    .replace(/(?:月底|月末)\s*最后(?:一)?个?(?:工作日|(?:周|星期|礼拜)[一二三四五六日天])/g,"")
+    .replace(/(?:提前|推迟)\s*(?:[一二三四五六七八九十\d]+)\s*(?:天|周|小时|分钟)/g,"")
+    .replace(/(?:元旦|国庆节?|劳动节?|教师节|儿童节|六一)(?:前一天|前1天|之前|以前|前)?/g,"")
     .replace(/^[^，,]{2,20}的话[，,]?(?:直接)?(?:去|前往)?/,"")
+    .replace(/^请?\s*于\s*(?:前|之前|以前)?\s*/,"")
     .replace(/^请/,"")
     .replace(/(\d{4}年)?\d{1,2}\s*月\s*\d{1,2}\s*[日号]/g,"")
     .replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g,"")
     .replace(/(上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)\s*(?:[一二三四五六日天]|末)/g,"")
     .replace(/(今天|明天|后天|大后天|昨天|前天|今晚|明早|明晚)/g,"")
+    .replace(/^(?:记得|别忘了?|别忘记|麻烦|辛苦|帮我|帮忙|务必|一定要)\s*/,"")
+    .replace(/^(?:从)?开始/,"")
+    .replace(/加个油|加点油|加满油/g,"加油")
     .replace(/(上午|早上|早晨|凌晨|下午|午后|中午|晚上|傍晚|夜里|夜间|白天)?\s*\d{1,2}\s*:\s*\d{2}/g,"")
     .replace(/(上午|早上|早晨|凌晨|下午|午后|中午|晚上|傍晚|夜里|夜间|白天|晚)?\s*(\d{1,2}|[一二两三四五六七八九十]{1,2})\s*点\s*(半|[一二两三四五六七八九十]{1,2}|\d{1,2}\s*分?)?/g,"")
     .replace(/(?:上上|下下|上|下|本|这)?个?月\s*(?:底|末|初|头)\s*前?/g,"")
@@ -687,6 +748,7 @@ function cleanTitleFallback(s,maxLen){
     .replace(/(之前|以前|截止|务必|准时|按时|完成|做好)/g,"")
     .replace(/(左右|然后|再去|然后再|一下)/g,"")
     .replace(/充满电/g,"充电").replace(/把电充(?:上|了|满)?/g,"充电").replace(/^电充上$/,"充电").replace(/把车洗(?:了|干净)?/g,"洗车").replace(/理个发/g,"理发")
+    .replace(/^(?:首先|然后|接着|随后|最后|最终)+/,"")
     .replace(/^(?:把|你|我们|先|再|要|得|该|需要|应该)+/,"")
     .replace(/^(?:是|就是)/,"")
     .replace(/^(在|前|后|到|去|前往)/,"")
@@ -767,6 +829,17 @@ function titleOf(s, opts){
     var tail=objSrc.slice(ci+2).replace(/(?:学习通|钉钉|腾讯会议|班级小管家|晓黑板|微信群?|QQ群?|安全教育平台|智慧教育平台|继续教育平台)/g,"").replace(/[，,。；;：:\s]/g,"").replace(/^(?:的|一个)/,"");
     if(tail.length>=2 && tail.length<=10) return ("完成"+tail).slice(0,12);
   }
+  /* 3.2：把字句直接从“把”后解析“动词+对象”，修复“去教务处把材料交了→交了”“回执单→回执”。 */
+  if(/[把将]/.test(objSrc)){
+    var bi=objSrc.search(/[把将]/);
+    if(bi>=0 && !/[，,。；;]/.test(objSrc.slice(0,bi))){
+      var bp=parseBaParts(stripTimeText(objSrc.slice(bi)));
+      if(bp && bp.v && bp.obj){
+        var bt=(bp.v+bp.obj).replace(/[，,。；;：:\s]/g,"");
+        if(bt.length>=2 && bt.length<=12) return bt;
+      }
+    }
+  }
   if(best){
     var idx=objSrc.indexOf(best[0]);
     var verb=null, vpos=-1, vlen=0;
@@ -785,6 +858,37 @@ function titleOf(s, opts){
       }
     }
     var tt=(verb && best[1].indexOf(verb)!==0 ? verb : "")+best[1];
+    /* 3.2：多对象枚举保留：“交教案、课件和回执单”不再只剩一个对象。 */
+    var objHits=[];
+    for(var oi=0;oi<OBJ.length;oi++){
+      var oterm=OBJ[oi][0], op=objSrc.indexOf(oterm);
+      while(op>=0){ if(objAllowed(oterm,objSrc,op)) objHits.push({p:op,len:oterm.length,canon:OBJ[oi][1]}); op=objSrc.indexOf(oterm,op+1); }
+    }
+    objHits.sort(function(a,b){ return a.p-b.p || b.len-a.len; });
+    var picked=[], lastEnd=-1;
+    for(var pi=0;pi<objHits.length;pi++){ if(objHits[pi].p>=lastEnd){ picked.push(objHits[pi]); lastEnd=objHits[pi].p+objHits[pi].len; } }
+    var uniq=[]; picked.forEach(function(x){ if(uniq.indexOf(x.canon)<0) uniq.push(x.canon); });
+    var sepOk=picked.length>=2;
+    for(var si=1;si<picked.length && sepOk;si++){
+      var between=objSrc.slice(picked[si-1].p+picked[si-1].len, picked[si].p).replace(/\s/g,"");
+      if(!/^(?:和|与|及|、|,|，|以及|还有|跟)$/.test(between)) sepOk=false;
+    }
+    if(sepOk && uniq.length>=2 && verb){
+      var joined=uniq.length===2?uniq.join("和"):uniq.slice(0,-1).join("、")+"和"+uniq[uniq.length-1];
+      var multi=(verb.indexOf(uniq[0])!==0?verb:"")+joined;
+      if(multi.length>12) multi=multi.slice(0,12);
+      if(multi.length>=2) return multi;
+    }
+    /* 3.2：并列宾语不可丢：“交教案和课件”不能只剩“交教案”。 */
+    var tailObj=objSrc.slice(idx+best[0].length);
+    var cm=tailObj.match(/^(?:和|与|及|还有|、)\s*([\s\S]{1,12})$/);
+    if(cm && tt.length<=12){
+      var second=findObj(cm[1]);
+      if(second && second[1]!==best[1]){
+        var cand=tt+"和"+second[1];
+        if(cand.length<=12) tt=cand;
+      }
+    }
     if(tt.length>12) tt=tt.slice(0,12);
     if(tt.length>=2) return tt;
   }
@@ -816,7 +920,7 @@ function cleanSegment(s){
 /* 2.0：口语任务不再要求先命中学校对象词典。动作词提供“可执行”信号，
    时间、第二人称、祈使语气提供“现在需要记下来”的意图信号；二者同时满足才放行，
    避免把“今天会翻身了”“随便你定”等聊天内容变成任务。 */
-var LIFE_ACTION=/(?:预约|放票|下单|订|抢|买|带|拿|取|送|接|修|换|装|洗|清理|整理|收拾|消毒|煮|剪|喂|观察|扫描|存|收藏|查|看|研究|续费|续保|续|缴费|交|充|格式化|设置|检测|检查|挪|停|收纳|开|预热|打(?:疫苗|气|电话|十三价|五联)|洗澡|体检|儿保|面试|随访|讲座|游泳|晒太阳|出发|入住|野餐|聚餐|年检|限号|停水|报修|寄|捐|记|列|扔|推(?=婴儿车|伞车|小车)|戴|穿|放出|放进|放入|洗出来|装起来|收起来|翻出来|打包|充满|装好|订好|约好|确认|操作|弄好|搞定)/;
+var LIFE_ACTION=/(?:预约|放票|下单|订|抢|买|带|拿|取|送|接|修|换|装|洗|清理|整理|收拾|消毒|煮|剪|喂|观察|扫描|存|收藏|查|看|研究|续费|续保|续|缴费|交|充|加油|加个油|加点油|加满油|格式化|设置|检测|检查|挪|停|收纳|开|预热|打(?:疫苗|气|电话|十三价|五联)|洗澡|体检|儿保|面试|随访|讲座|游泳|晒太阳|出发|入住|野餐|聚餐|年检|限号|停水|报修|寄|捐|记|列|扔|推(?=婴儿车|伞车|小车)|戴|穿|放出|放进|放入|洗出来|装起来|收起来|翻出来|打包|充满|装好|订好|约好|确认|操作|弄好|搞定)/;
 function hasLifeIntent(s){
   return /(?:你|您|请|记得|别忘|别又忘|需要|抓紧|提前|务必|把|一下|一趟|记得说|的话|那天|该|要|回来|下班|出门|之前|以前|哪天|有空)/.test(s);
 }
@@ -869,6 +973,11 @@ function isTaskishLegacy(s, base){
   if(!parseDate(s,base).date && /^[^，,。；;]{1,14}有[^，,。；;]{2,30}(?:环节|流程|议程|板块|部分)[。！]?$/.test(s) &&
      !/(?:请|记得|别忘|需要|务必|提醒|完成|参加|准备|组织|要)/.test(s)) return false;
   if(/^我?等[^，,。；;]{0,10}(?:消息|电话|通知|回复)[^，,。；;]{0,16}(?:就行|就可以|再联系|再说|再讲)[。！]?$/.test(s)) return false;
+  if(/(?:完成|做|去|交|办|弄|考)(?:不了|不完|不成|不好)\s*(?:就|也|那)?\s*算了/.test(s)) return false;
+  if(/^(?:明天|今天|后天|大后天|周[一二三四五六日天])?照常$/.test(s)) return false;
+  if(/(?:去|来|做|交|参加|办|弄|考|上课|开会)不了(?:了|吧)?[。！!]?$/.test(s)) return false;
+  if(/^(?:如果|要是|万一|假如|倘若)/.test(s) && /(?:就|那|则|改期|改到|推迟|取消|不去|不用|再|算)/.test(s)) return false;
+  if(/(?:加个油|加点油|加满油)/.test(s)) return true;
   // “另行通知/等通知”只在整句没有可执行内容时才是否定；
   // “本周五前完成听课记录，提交方式另行通知”仍应留下主任务。
   if(/(另行通知|等通知|待定)/.test(s) && !/(请于|之前|以前|截止|完成|提交|上交|报名|缴费|准备|收齐)/.test(s)) return false;
@@ -1164,12 +1273,19 @@ function openShape(s){
       }
     }
   }
+  if(/^(?:再|最后|首先|接着)(?=[\u4e00-\u9fa5])/.test(t) && !/^(?:再(?:聊|说|看|议|定|讲)|最后(?:一|几|两|三|遍|次|个))/.test(t)){ duty=true; strong=true; }
   return {rest:t, imperative:duty, strong:strong};
 }
 function stripTimeText(s){
   var t=normalizeText(s);
+  t=t.replace(/(?:上上|下下|上|下|本|这)?个?月\s*\d{1,2}\s*[日号]?/g,"");
+  t=t.replace(/(?:上上|下下|上|下|本|这)?个?月\s*(?:底|末|初|头)/g,"");
   t=t.replace(/(?:这个月|这月|本月|下个月|下月|上个月|上月)/g,"");
-  t=t.replace(/(?:上上|下下|上|下|本|这)?个?月\s*(?:底|末|初|头|\d{1,2}\s*[日号])/g,"")
+  t=t.replace(/(?:上上|下下|上|下|本|这)?个?月\s*最后(?:一)?个?(?:工作日|一天|(?:周|星期|礼拜)[一二三四五六日天])/g,"");
+  t=t.replace(/(?:上上|下下|上|下|本|这)?(?:个)?(?:周|星期|礼拜)\s*最后(?:一)?个?(?:工作日|一天)/g,"");
+  t=t.replace(/(?:月底|月末)\s*最后(?:一)?个?(?:工作日|(?:周|星期|礼拜)[一二三四五六日天])/g,"");
+  t=t.replace(/(?:提前|推迟)\s*(?:[一二三四五六七八九十\d]+)\s*(?:天|周|小时|分钟)/g,"");
+  t=t.replace(/(?:元旦|国庆节?|劳动节?|教师节|儿童节|六一)(?:前一天|前1天|之前|以前|前)?/g,"")
     .replace(/(\d{4}年)?\d{1,2}\s*月\s*\d{1,2}\s*[日号]?/g,"")
     .replace(/\d{4}[-/]\d{1,2}[-/]\d{1,2}/g,"")
     .replace(/(?:上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)\s*(?:[一二三四五六日天]|末)?/g,"")
@@ -1214,6 +1330,7 @@ function openLayerExclude(s, restCore, original){
   if(!restCore || restCore.length<2) return "无内容";
   if(/^(?:是|不是|好像|像|挺|太|很|真|真的)/.test(restCore) && !/(?:纪念日|生日|节日|婚礼|假期|考试|比赛|活动|会议|家长会)$/.test(restCore)) return "描述";
   if(/(?:看情况|到时候|再说|不一定|看时间|再看看|看着办)$/.test(restCore)) return "闲聊";
+  if(/(?:改期|改到|调整到|推迟到|提前到|时间改为)/.test(s) && /(?:下周|本周|下个月|另行|待定|稍后)/.test(s)) return "改期待定";
   if(/^再(?:聊|说|看|议|定|讲)/.test(restCore)) return "闲聊";
   if(/^(?:周末|工作日|星期|礼拜|今天|明天|后天|早上|上午|中午|下午|晚上|白天|夜里|节假日|假期|一周|几天)$/.test(restCore)) return "时间";
   if(restCore.length>24) return "过长"; // 交由模型/手动，不强行成卡
@@ -1242,7 +1359,7 @@ function parseBaParts(t){
     if(!v) continue;
     var idx=t.indexOf(v,1);
     while(idx>0){
-      var obj=t.slice(0,idx).replace(/^(?:我的|你的|娃的|孩子的|家里的)/,"").trim();
+      var obj=t.slice(0,idx).replace(/^(?:我的|你的|娃的|孩子的|家里的)/,"").replace(/^(?:今天|明天|后天|大后天|本周|这周|下周)[一二三四五六日天]?的/,"").replace(/^的+/,"").replace(/[也都就还再]+$/,"").trim();
       var after=t.slice(idx+v.length);
       var stripped=after.replace(/^(?:一下|一下子了?|了|啦|下|好|掉|走|起来|回去|出来|上)/,"");
       var ok=(stripped==="" || /^(?:到|给|往|去|回|在|至)/.test(stripped) ||
@@ -1357,16 +1474,24 @@ function smartTitleOf(s, opts){
   if(spk!==null) t=spk;
   var sh=openShape(t);
   t=sh.rest;
+  var mv=t.match(/^把([^，,]{1,10}?)(?:调到|改到|挪到|换到|改期到)/);
+  if(mv) return ("调"+mv[1].replace(/的/g,"").replace(/^(?:今天|明天|后天|大后天|本周|这周|下周|周[一二三四五六日天])/,"")).slice(0,12);
   t=stripTimeText(t);
   t=t.replace(/学习通(?=(?:网上|线上)?(?:教研|培训|学习|课程|研修|听课|观摩))/,"");
   t=t.replace(/(?:出门|上班|下班|放学|出发|睡觉|起床)前/g,"");
   t=t.replace(/^(?:是|就是)[，,：:]?\s*/,"");
+  t=t.replace(/^(?:首先|然后|接着|随后|再|最后|最终)[，,：:]?\s*/,"");
+  t=t.replace(/[，,]\s*(?:还是|或者)?(?:上次那个|原来的|同一个|老地方|那家|照旧|照常|那里|那里吧|那边|这儿|这里)[^，,]*$/,"");
+  t=t.replace(/^(?:从)?(?:开始)/,"");
+  t=t.replace(/加个油|加点油|加满油/g,"加油");
+  t=t.replace(/^请?\s*于\s*(?:前|之前|以前)?\s*/,"");
   t=t.replace(/^(?:之前|以前|前|截止|务必|按时|准时|请|麻烦|辛苦)[，,：:]?\s*/,"");
   t=t.replace(/(?:约|定|约定|安排|放)?在(?:今天|明天|后天|大后天|周[一二三四五六日天]|星期[一二三四五六日天])?$/,"");
   t=t.replace(/[，,。；;]+$/,"").trim();
   var m6=t.match(/^([\u4e00-\u9fa5A-Za-z0-9]{1,12}?)(?:该|得|需要|还没|没有|未)([^了啦]{1,3}?)(?:了|啦)?$/);
   if(m6 && !/^(?:今天|明天|后天|下周)/.test(m6[1])) return (m6[2]+m6[1]).slice(0,12);
   t=t.replace(/^(?:去|去一趟|到|再去)(?=(?:把|将))/,"");
+  t=t.replace(/^去[^，,]{1,12}?(?=[把将])/,"");
   t=t.replace(/^去[^，,]{1,10}?(?=(?:取|拿|买|办|交|送|接|领|寄|修|换|洗|做|看|问))/,"");
   t=t.replace(/^[^，,]{2,8}(?:店|站|馆|中心|处|物业|银行|超市|驿站|社区|医院|学校)(?=(?:取|拿|买|办|交|送|接|领|寄|修|换|洗|做|看|问))/,"");
   t=t.replace(/(取|拿)个(件|快递|东西)$/,"$1$2");
@@ -1407,6 +1532,15 @@ function recordLeftover(s){
   if(/^我?等[^，,。；;]{0,10}(?:消息|电话|通知|回复)[^，,。；;]{0,16}(?:就行|就可以|再联系|再说|再讲)[。！]?$/.test(c)) return;
   if(/(接龙|接在后面|直接接|想去的|要去的)/.test(c)) return;
   if(/^(?:还是|或者|就)?(?:在)?[^，,]{1,15}(?:医院|保健院|卫生院|诊所|学校|幼儿园|中心|办公室|会议室|老师处|地方)$/.test(c)) return;
+  if(/(?:算了|拉倒了?)\s*[。！]?$/.test(c)) return;
+  if(/(?:看情况|说不定|不一定|再说吧|到时候再说)/.test(c)) return;
+  if(/^(?:明天|今天|后天|大后天|周[一二三四五六日天])?照常$/.test(c)) return;
+  if(/(?:有空|有空儿)(?:就|再)(?:来|去|过来|过去|说|聊)/.test(c)) return;
+  if(/^(?:除非|如果|要是|万一).*(?:就|才|否则|不然|改|推迟|取消|算)/.test(c)) return;
+  if(/(?:去|来|做|交|参加|办|弄|考)不了[。！]?$/.test(c)) return;
+  if(/^(?:时间|地点)(?:不变|照旧).*(?:改到|调整|换成)/.test(c)) return;
+  if(/^(?:时间|地点)(?:不变|照旧|待定|有变|改了)$/.test(c)) return;
+  if(/(?:改期|改到|调整到|推迟到|提前到)/.test(c) && /(?:下周|本周|下个月|另行|待定|稍后)/.test(c) && !/\d{1,2}月/.test(c)) return;
   if(/^[^，,。；;]{1,14}有[^，,。；;]{2,30}(?:环节|流程|议程|板块|部分)[。！]?$/.test(c) && !/(?:请|记得|别忘|需要|务必|提醒|完成|参加|准备|组织|要)/.test(c)) return;
   var norm=c.replace(/\s/g,"");
   for(var i=0;i<_argusLeftovers.length;i++){ if(_argusLeftovers[i].replace(/\s/g,"")===norm) return; }
@@ -1705,6 +1839,10 @@ function parseMulti(t, base, settings, ctx){
   text=text.replace(/[^，,。；]{1,24}[，,]\s*不对[，,]\s*([^，,。；]+)/g,"$1");
   /* 两个并列预约事项共享日期：“疫苗和保养都约在后天”。 */
   text=text.replace(/([^，,。；]{0,12}(?:疫苗|儿保|保养|体检))和([^，,。；]{0,12}(?:疫苗|儿保|保养|体检))都?约在?(今天|明天|后天|大后天|(?:本|这|下)?周[一二三四五六日天])/g,"$1约在$3；$2约在$3");
+  /* 3.2 地点调整：“下周三开家长会，地点改到二楼会议室”把地点并回上一张卡。 */
+  text=text.replace(/[，,]\s*(?:会议|活动)?(?:地点|地址)\s*(?:改到|改为|调整到|调整成|换到|调整|改在|定在|设在)\s*/g,"；地点:");
+  /* 3.2 顺序动作：“先开会，再改作业，最后填表”按逗号+顺序词切开。 */
+  text=text.replace(/[，,]\s*(?=(?:再(?!说|看|聊|议|定|讲|联系|提醒|见|会)|接着|最后(?!一|几|两|三|四|五|遍|次|个))[^，,]{1,14})/g,"；");
   /* 无标点语音长句：完成的动作与下一时段之间补边界。 */
   if(!/[，,。；;\n]/.test(text) && text.length>30){
     text=text.replace(/((?:打完|开完|做完|吃完|买完)(?:以后|后))/g,"$1；");
@@ -2107,7 +2245,8 @@ var ARGUS_RULES=[
   {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"mini 补位：守卫 Guard 未成卡的片段，由 mini 高置信补为待确认候选（不默认勾选、可关闭、不覆盖守卫结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"},
   {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"mini 升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"},
   {id:"R083",stage:"S2/S3",fn:"titleOf/isTaskishLegacy/recordLeftover",what:"3.1 守卫修正：完成+教研/培训标题补全为“完成网上教研”；描述性“有……环节”、客套安排“等你消息…就行”、纯时长度量不再成卡或进未识别区",cases:"tests/run_tests.js + tests/run_model_tests.js",since:"3.1"},
-  {id:"R084",stage:"S7",fn:"argusAssistFilter/ArgusModel",what:"mini 升级 argus-mini-0.3：补完成网上教研/社团评价表/外食计划正例，补时长/描述活动/客套安排硬负例，减少地点误标与标题分歧",cases:"tests/run_model_tests.js + 野生样例",since:"3.1"}
+  {id:"R084",stage:"S7",fn:"argusAssistFilter/ArgusModel",what:"mini 升级 argus-mini-0.3：补完成网上教研/社团评价表/外食计划正例，补时长/描述活动/客套安排硬负例，减少地点误标与标题分歧",cases:"tests/run_model_tests.js + 野生样例",since:"3.1"},
+  {id:"R085",stage:"S1/S2/S4",fn:"parseDate/parseBaParts/titleOf/openShape/parseMulti/recordLeftover",what:"3.2 守卫：月末/第N个周几/最后工作日/元旦等日期；把字句标题与地点、并列宾语、顺序动作切分、地点调整回并；去不了/条件改期/时间不变等噪声排除",cases:"tests/run_tests.js + tests/run_corpus7.js",since:"3.2"}
 ];
 /* ================= Argus Mini · 端侧小模型推理（补位 + 影子） =================
    权重由 argus-model.js 异步/延后加载，缺失时全部能力自动关闭，规则解析不受影响。
@@ -2592,8 +2731,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V3.1.0";
-var ARGUS_VERSION = "3.1.0";
+var APP_VERSION = "V3.2.0";
+var ARGUS_VERSION = "3.2.0";
 var state = {
   view:"home",
   quickMenu:false,
@@ -2922,6 +3061,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V3.2 · 守卫更懂口语","时间说法补齐：“月底最后一个周五”“这个月最后一个工作日”“下个月第一个周一”“元旦前一天”都能落到正确日期。把字句和并列对象不再走样：“去教务处把材料交了”标题是“交材料”、“交教案和课件”不再丢课件；“先开会，再改作业，最后填表”会拆成三条；“地点改到二楼会议室”会并回“开家长会”这张卡。同时清理“明天去不了”“如果下雨就改期”“时间不变，地点改到…”等噪声，不再误成任务或未识别片段。"],
     ["V3.1 · 标题更准，噪声更少","修复“周四完成学习通网上教研”被缩写为“出教研”的问题，现在标题是“完成网上教研”；“数学组有主题式教研案例展示交流环节”这类活动介绍、纯时长“时长约10分钟”和“我等你消息给我打电话就行”这类客套安排不再误成任务或未识别片段。mini 升到 0.3：补入“下周四完成社团学习评价表”“明天吃一顿费大厨”等正例与时长/描述活动硬负例，减少地点误标与标题分歧。"],
     ["V3.0 · 守卫 Guard 与 mini 正式就位","给两位搭档定下名字：规则解析引擎叫「守卫 Guard」，端侧小模型叫「mini」。守卫负责识别、切分与全部后处理；mini 只在守卫漏掉的片段上高置信补位，并持续记录两者的分歧。阿耳戈斯模型号随之升到 3.0。"],
     ["更大的眼睛 · 39 万参数 mini","mini 从约 11 万参数扩到 39 万（int8 约 383 KB）。重训数据补上通知、制度、接龙、称谓、祝贺、菜单等硬负例与短祈使正例，并修正语料弱标签把守卫漏句误当任务的问题；补位标题也更干净：食堂通知、接龙、制度说明不再误补，“去洗车”“元旦去泡温泉”仍能补成待确认卡。"],

@@ -18,28 +18,18 @@
   ]
  },
  "totals": {
-  "leftovers": 60,
-  "modelTask": 6,
+  "leftovers": 55,
+  "modelTask": 4,
   "byThreshold": {
-   "0.7": 3,
-   "0.8": 3,
-   "0.85": 3,
-   "0.9": 2,
+   "0.7": 2,
+   "0.8": 2,
+   "0.85": 2,
+   "0.9": 1,
    "0.95": 1
   },
-  "passedFilter": 2
+  "passedFilter": 1
  },
  "passed": [
-  {
-   "text": "元旦去泡温泉",
-   "suite": 4,
-   "id": "TR07",
-   "label": "task",
-   "p": 0.9,
-   "core": "泡温泉",
-   "passed": true,
-   "title": "泡温泉"
-  },
   {
    "text": "去洗车",
    "suite": 6,
@@ -73,16 +63,6 @@
    "core": "",
    "passed": false,
    "title": ""
-  },
-  {
-   "text": "元旦去泡温泉",
-   "suite": 4,
-   "id": "TR07",
-   "label": "task",
-   "p": 0.9,
-   "core": "泡温泉",
-   "passed": true,
-   "title": "泡温泉"
   },
   {
    "text": "去洗车",

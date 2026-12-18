@@ -38,7 +38,7 @@ var BASE=new Date(2026,11,14);
   ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
   ok(/<script defer src="\.\/argus-model\.js"><\/script>/.test(html),"index.html 以 defer 引入权重文件");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v3-1-0")>=0,"Service Worker 预缓存权重并升版本");
+  ok(sw.indexOf("./argus-model.js")>=0 && sw.indexOf("rige-pwa-v3-2-0")>=0,"Service Worker 预缓存权重并升版本");
   var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"||r.id==="R082"; });
   ok(rules.length===4,"ARGUS_RULES 登记 R079-R082");
 })();
@@ -138,8 +138,8 @@ ok(A.ArgusModel.info().version==="argus-mini-0.3","info 返回版本");
   var canteen=A.parseAllDetail("今天食堂加了红烧肉，味道不错，大家可以去试试",BASE,{});
   ok(canteen.tasks.length===0,"守门条件挡住食堂通知类噪声");
   var nyear=A.parseAllDetail("元旦去泡温泉",BASE,{});
-  ok(nyear.tasks.length===1 && nyear.tasks[0].title==="泡温泉" && nyear.tasks[0]._argus.tier==="mid",
-     "mini 补位识别未见日期组合（元旦去泡温泉→泡温泉）",JSON.stringify(nyear.tasks.map(function(t){return [t.title,t._argus&&t._argus.tier];})));
+  ok(nyear.tasks.length===1 && nyear.tasks[0].title==="泡温泉" && nyear.tasks[0].date==="2027-01-01",
+     "守卫 3.2 识别节日日期（元旦去泡温泉→泡温泉，2027-01-01）",JSON.stringify(nyear.tasks.map(function(t){return [t.title,t.date,t._argus&&t._argus.tier];})));
   var junk=A.parseAllDetail("后勤处",BASE,{});
   ok(junk.tasks.length===0 && junk.leftovers.length===1,"守门条件挡住无动作碎片");
   A.argusAssistSet(false);
@@ -194,7 +194,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.3","info 返回版本");
 })();
 
 console.log("========================================");
-console.log("Argus 3.1 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 3.2 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
 else console.log("全部通过 ✓");
 process.exit(failed?1:0);

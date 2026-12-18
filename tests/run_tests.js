@@ -315,18 +315,79 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
   ok(g.tasks.length===1 && g.tasks[0].title==="吃一顿费大厨" && g.tasks[0].date==="2026-12-15","3.1 外食计划：明天吃一顿费大厨",JSON.stringify(g.tasks.map(function(t){return [t.title,t.date];})));
 })();
 
+/* ============ 5.6 守卫 3.2：时间边界 / 把字句 / 并列 / 顺序切分 / 噪声 ============ */
+(function(){
+  var a=tasks("月底最后一个周五交教案");
+  ok(a.length===1 && a[0].date==="2026-12-25" && a[0].title==="交教案","3.2 时间：月底最后一个周五=12-25",JSON.stringify(a.map(function(t){return [t.title,t.date];})));
+  var a2=tasks("12月最后一个周五交总结");
+  ok(a2.length===1 && a2[0].date==="2026-12-25","3.2 时间：12月最后一个周五=12-25",JSON.stringify(a2.map(function(t){return [t.title,t.date];})));
+  var a3=tasks("下个月第一个周一交计划");
+  ok(a3.length===1 && a3[0].date==="2027-01-04","3.2 时间：下个月第一个周一=2027-01-04",JSON.stringify(a3.map(function(t){return [t.title,t.date];})));
+  var a4=tasks("这个月最后一个工作日交表");
+  ok(a4.length===1 && a4[0].date==="2026-12-31","3.2 时间：这个月最后一个工作日=12-31",JSON.stringify(a4.map(function(t){return [t.title,t.date];})));
+  var a5=tasks("元旦前完成年度总结");
+  ok(a5.length===1 && a5[0].date==="2026-12-31" && a5[0].title==="完成总结","3.2 时间+标题：元旦前完成年度总结",JSON.stringify(a5.map(function(t){return [t.title,t.date];})));
+  var hol=API.parseDate("2026年元旦",BASE).date;
+  ok(hol && hol.getFullYear()===2026 && hol.getMonth()===0 && hol.getDate()===1,"3.2 时间：显式年份节日 2026年元旦");
+
+  var b=tasks("明天上午去教务处把材料交了");
+  ok(b.length===1 && b[0].title==="交材料" && b[0].place==="教务处","3.2 把字句：去教务处把材料交了→交材料/教务处",JSON.stringify(b.map(function(t){return [t.title,t.place];})));
+  var b2=tasks("提前一天把材料准备好");
+  ok(b2.length===1 && b2[0].title==="准备材料","3.2 把字句：提前一天把材料准备好→准备材料",JSON.stringify(b2.map(function(t){return t.title;})));
+  var b3=tasks("放学前把回执单交给班主任");
+  ok(b3.length===1 && b3[0].title==="交回执单" && b3[0].time==="16:30","3.2 把字句：放学前把回执单交给班主任",JSON.stringify(b3.map(function(t){return [t.title,t.time];})));
+  var b4=tasks("周五前务必把回执单交给班主任");
+  ok(b4.length===1 && b4[0].title==="交回执单" && b4[0].date==="2026-12-18","3.2 把字句：周五前务必把回执单交给班主任",JSON.stringify(b4.map(function(t){return [t.title,t.date];})));
+
+  var c=tasks("明天交教案和课件");
+  ok(c.length===1 && c[0].title==="交教案和课件","3.2 并列：明天交教案和课件不丢课件",JSON.stringify(c.map(function(t){return t.title;})));
+  var c2=tasks("明天把教案和课件都交了");
+  ok(c2.length===1 && c2[0].title==="交教案和课件","3.2 并列：把教案和课件都交了",JSON.stringify(c2.map(function(t){return t.title;})));
+  var c3=tasks("明天要交教案、课件和回执单");
+  ok(c3.length===1 && c3[0].title.indexOf("教案")>=0 && c3[0].title.indexOf("课件")>=0 && c3[0].title.indexOf("回执")>=0,"3.2 并列：交教案、课件和回执单",JSON.stringify(c3.map(function(t){return t.title;})));
+  var c4=tasks("明天交材料，顺便把教案也交了");
+  ok(c4.length===2 && has(c4.map(function(t){return t.title;}),"交教案"),"3.2 顺便+把字句：两条任务，交教案",JSON.stringify(c4.map(function(t){return t.title;})));
+
+  var d=tasks("先开会，再改作业，最后填表");
+  ok(d.length===3 && eq(d.map(function(t){return t.title;}),["开会","改作业","填表"]),"3.2 顺序切分：先开会，再改作业，最后填表",JSON.stringify(d.map(function(t){return t.title;})));
+
+  var e=tasks("下周三开家长会，地点改到二楼会议室");
+  ok(e.length===1 && e[0].title==="开家长会" && e[0].place==="二楼会议室" && e[0].date==="2026-12-23","3.2 地点调整：地点改到二楼会议室",JSON.stringify(e.map(function(t){return [t.title,t.place,t.date];})));
+  var e2=tasks("下午开会，然后去接孩子");
+  ok(e2.length===2 && e2[1].place==="","3.2 地点：接孩子不是地点",JSON.stringify(e2.map(function(t){return [t.title,t.place];})));
+  var e3=parse("明天去不了");
+  ok(e3.tasks.length===0 && e3.leftovers.length===0,"3.2 排除：明天去不了不成卡也不进未识别",JSON.stringify(e3));
+  var e4=parse("如果下雨，运动会改到下周");
+  ok(e4.tasks.length===0 && e4.leftovers.length===0,"3.2 排除：条件改期不成卡",JSON.stringify(e4));
+  var e5=parse("时间不变，地点改到行政楼302");
+  ok(e5.tasks.length===0 && e5.leftovers.length===0,"3.2 排除：时间不变+地点改到不进未识别",JSON.stringify(e5));
+
+  var f=tasks("请于周三前提交读后感");
+  ok(f.length===1 && f[0].title==="提交读后感" && f[0].date==="2026-12-16","3.2 标题：请于周三前提交读后感",JSON.stringify(f.map(function(t){return [t.title,t.date];})));
+  var f2=tasks("明天记得带水杯和雨伞");
+  ok(f2.length===1 && f2[0].title==="带水杯和雨伞","3.2 标题：记得带水杯和雨伞",JSON.stringify(f2.map(function(t){return t.title;})));
+  var f3=tasks("明天下午三点在社区医院打疫苗，还是那里");
+  ok(f3.length===1 && f3[0].title==="打疫苗" && f3[0].place==="社区医院","3.2 标题：指代补述不污染标题",JSON.stringify(f3.map(function(t){return [t.title,t.place];})));
+  var f4=tasks("明天把车洗了，顺便加个油");
+  ok(f4.length===2 && eq(f4.map(function(t){return t.title;}),["洗车","加油"]),"3.2 切分：洗车 + 加油两条任务",JSON.stringify(f4.map(function(t){return t.title;})));
+  var f5=tasks("把明天的课调到周五");
+  ok(f5.length===1 && f5[0].title==="调课" && f5[0].date==="2026-12-18","3.2 调课：把明天的课调到周五",JSON.stringify(f5.map(function(t){return [t.title,t.date];})));
+  var f6=parse("周五前完成不了就算了");
+  ok(f6.tasks.length===0 && f6.leftovers.length===0,"3.2 排除：完成不了就算了",JSON.stringify(f6));
+})();
+
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V3.1.0"')>=0,"APP_VERSION=V3.1.0");
-  ok(html.indexOf('var ARGUS_VERSION = "3.1.0"')>=0,"ARGUS_VERSION=3.1.0");
+  ok(html.indexOf('var APP_VERSION = "V3.2.0"')>=0,"APP_VERSION=V3.2.0");
+  ok(html.indexOf('var ARGUS_VERSION = "3.2.0"')>=0,"ARGUS_VERSION=3.2.0");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v3-1-0")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v3-2-0")>=0,"sw.js 缓存版本升级");
   ok(html.indexOf("守卫 Guard")>=0 && html.indexOf("mini 补位")>=0,"3.0 命名：守卫 Guard / mini");
   ok(/<\/html>\s*$/.test(html.trim()),"index.html 结构完整");
 })();
 
 console.log("========================================");
-console.log("Argus 3.1 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 3.2 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){
   console.log("---- 失败项 ----");
   failures.forEach(function(f,i){ console.log((i+1)+". "+f); });
