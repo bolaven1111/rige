@@ -47,7 +47,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.3.0" in body and "3.3.0" in body and "mini" in body, "设置页显示 V3.3.0 / 阿耳戈斯 3.3.0 / mini", body[:160])
+        check("V3.3.1" in body and "3.3.1" in body and "mini" in body, "设置页显示 V3.3.1 / 阿耳戈斯 3.3.1 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 

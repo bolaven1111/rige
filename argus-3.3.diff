@@ -1744,8 +1744,8 @@
  
 -var APP_VERSION = "V2.0.5";
 -var ARGUS_VERSION = "2.0.4";
-+var APP_VERSION = "V3.3.0";
-+var ARGUS_VERSION = "3.3.0";
++var APP_VERSION = "V3.3.1";
++var ARGUS_VERSION = "3.3.1";
  var state = {
    view:"home",
    quickMenu:false,
@@ -1806,10 +1806,11 @@
    var sheet=root.querySelector(".sheet");
    var scroll=sheet?sheet.scrollTop:0;
    var isEditor=state.sheet.type==="editor";
-@@ -1782,6 +3179,16 @@
+@@ -1782,6 +3179,17 @@
  }
  function sheetVersion(){
    var logs=[
++    ["V3.3.1 · 修复模型缓存错配","修复更新到 V3.3.0 后设置页仍显示「已加载 argus-mini-0.3」的问题：模型脚本改为带版本号的地址，Service Worker 安装时强制绕过 HTTP 缓存预取全套文件，避免新旧版本缓存错配。现在应用版本与 mini 版本始终一致。"],
 +    ["V3.3 · mini 深度进化 + 反馈闭环","mini 升级 argus-mini-0.4：显式字符词表、maxmean 池化、三层空洞卷积残差，参数扩到约 97 万（int8 约 945 KB）。用 1000 条真实任务句（含复合句、子任务、时间/地点/核心标注）深度训练后，留出 200 条上任务判定 100%、槽位 F1 99.2%，全部 1000 条上时间/地点原文完整覆盖 99.8% / 99.9%。新增反馈闭环：手动建卡、改标题、取消高置信误报都会记一条本地训练反馈，可一键导出 JSONL，经工具转换后直接回灌下一轮 mini 重训。全部只在本机，不上传。"],
 +    ["V3.2 · 守卫更懂口语","时间说法补齐：“月底最后一个周五”“这个月最后一个工作日”“下个月第一个周一”“元旦前一天”都能落到正确日期。把字句和并列对象不再走样：“去教务处把材料交了”标题是“交材料”、“交教案和课件”不再丢课件；“先开会，再改作业，最后填表”会拆成三条；“地点改到二楼会议室”会并回“开家长会”这张卡。同时清理“明天去不了”“如果下雨就改期”“时间不变，地点改到…”等噪声，不再误成任务或未识别片段。"],
 +    ["V3.1 · 标题更准，噪声更少","修复“周四完成学习通网上教研”被缩写为“出教研”的问题，现在标题是“完成网上教研”；“数学组有主题式教研案例展示交流环节”这类活动介绍、纯时长“时长约10分钟”和“我等你消息给我打电话就行”这类客套安排不再误成任务或未识别片段。mini 升到 0.3：补入“下周四完成社团学习评价表”“明天吃一顿费大厨”等正例与时长/描述活动硬负例，减少地点误标与标题分歧。"],
@@ -1823,7 +1824,7 @@
      ["部分添加 · 格子立刻有新任务","修复解析出多项、只选一项添加后，任务已经保存却不在格子里显示的问题。现在主页与解析结果会一起刷新：已加入的任务立即入格，未加入的卡仍保留，之后可以继续添加。全部添加与存储中途失败的刷新也一并核对。"],
      ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
      ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
-@@ -1795,25 +3202,90 @@
+@@ -1795,25 +3203,91 @@
      ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
    ];
    return sheetHead(APP_VERSION+" 更新详情")
@@ -1841,6 +1842,7 @@
 -    ["走向新生活，也没有忘记来路","学校主测试、多任务与 1.5 专项保持全绿，60 条公开挑战语核心指标与冻结基线一致。新的能力，不以牺牲旧的可靠为代价；每次动模型，全量回归缺一不可。"],
 -    ["零云端，是我们最骄傲的底气","不联网、不上传、不调用任何云端 AI。没有遥远的数据中心，没有隐藏的订阅费用，任务数据从不出你的手机。断网时，它依然清醒；沉默时，它依然可靠。"],
 -    ["三十三律 · 复杂，但绝不混沌","六阶段流水线、33 条登记规则，每条都有职责、守护语料与出生版本。百眼全视，不靠黑魔法；每一次判断都有来路，每一次成长都有据可查。"]
++    ["Argus 3.3.1 · 缓存一致性修复","模型文件使用带版本号的地址，Service Worker 安装时强制刷新缓存，保证应用版本升级后 mini 权重同步更新，不再出现「应用 3.3 而模型仍是 0.3」的错配。"],
 +    ["Argus 3.3 · 0.4 模型与反馈闭环","mini 从 0.3 升到 0.4：显式字符词表替代哈希嵌入，maxmean 池化保留强弱特征，M2 改为多层空洞卷积并加残差；参数量约 97 万，在真实任务句上槽位和任务判定显著提升。同时打通反馈闭环：App 内确认、改标题、拒绝的记录可导出 JSONL，转成训练语料后自动进入下一轮训练。"],
 +    ["Argus 3.0 · 守卫 Guard × mini","正式给两位搭档命名：守卫 Guard 是规则解析引擎，负责识别、切分、标题清洗与全部后处理；mini 是端侧小模型，只补守卫漏掉的短片段，并记录两者的分歧。分工清楚，各守其位。"],
 +    ["Argus 2.4 · 更大也更克制的 mini","mini 参数从 11 万扩到约 39 万（int8 约 383 KB），用通知、制度、接龙、称谓、菜单等硬负例重训；误补明显收敛，补位标题更干净，仍坚持“只补守卫漏掉的、待确认不默认勾选、可随时关闭”。"],
@@ -1922,7 +1924,7 @@
  function sheetPaste(){
    var d=state.drafts;
    var body='';
-@@ -1836,9 +3308,11 @@
+@@ -1836,9 +3310,11 @@
          +(t.reference?'<span class="chip grey">可能与你无关</span>':'')
          +'</div>'
          +'<div class="praw">'+esc(t.raw.slice(0,70))+'</div>'
@@ -1934,7 +1936,7 @@
        +'<div class="phint" id="draftHint">'+(selN?(d.length>1?'已选 '+selN+' 条，点下面按钮加入':'已选中，可直接点下面按钮加入'):(d.length>1?'点卡片空白处选中任务，可只选一条，也可两条都选':'点卡片空白处选中任务，再点下面按钮加入'))+'</div>'
        +'<div class="rowbtns"><button class="mini ghost" data-act="reparse">'+icon("rotate",16)+'重贴</button><button class="mini primary" id="addDraftsBtn" data-act="addDrafts"'+(selN?'':' disabled')+'>加入选中'+(selN?' · '+selN:'')+'</button></div>';
    }
-@@ -1994,14 +3468,16 @@
+@@ -1994,14 +3470,16 @@
    state.sheet={type:"paste"}; state.drafts=null; state.draftSel=[]; state.parseText=""; renderSheet();
    setTimeout(function(){ var ta=document.getElementById("pasteInput"); if(ta) ta.focus(); },80);
  }
@@ -1954,7 +1956,7 @@
    state.sheet={type:"manual"};
    renderSheet();
  }
-@@ -2030,22 +3506,37 @@
+@@ -2030,22 +3508,37 @@
    state.saving=true;
    try{
      if(!await putTask(task)) return;
@@ -1997,7 +1999,7 @@
  }
  function parseCheck(arr,text,base){
    base=base||TODAY;
-@@ -2074,6 +3565,7 @@
+@@ -2074,6 +3567,7 @@
    try{
      for(var j=0;j<picked.length;j++){
        var t=Object.assign({},list[picked[j]]);
@@ -2005,7 +2007,7 @@
        t.id=uid();
        if(!await putTask(t)){
          var afterFailure=list.filter(function(_,k){ return added.indexOf(k)<0; });
-@@ -2082,8 +3574,15 @@
+@@ -2082,8 +3576,15 @@
          return;
        }
        added.push(picked[j]); state.tasks.push(t);
@@ -2021,7 +2023,7 @@
      var remain=list.filter(function(_,k){ return added.indexOf(k)<0; });
      if(remain.length){
        state.drafts=remain;
-@@ -2107,7 +3606,7 @@
+@@ -2107,7 +3608,7 @@
    }else{
      data=JSON.parse(JSON.stringify(state.drafts[ref]));
    }
@@ -2030,7 +2032,7 @@
    state.sheet={type:"editor"};
    renderSheet();
  }
-@@ -2133,7 +3632,13 @@
+@@ -2133,7 +3634,13 @@
    };
    patch.doneAt=patch.status==="done"?(e.data.doneAt||Date.now()):null;
    if(e.kind==="draft"){
@@ -2045,7 +2047,7 @@
      state.sheet=e.back||{type:"paste"};
      renderSheet();
      return;
-@@ -2145,6 +3650,7 @@
+@@ -2145,6 +3652,7 @@
        var nt=Object.assign({},e.data,patch);
        nt.id=uid(); nt.createdAt=Date.now(); nt.updatedAt=Date.now(); nt.source=nt.source||"manual";
        if(!await putTask(nt)) return;
@@ -2053,7 +2055,7 @@
        state.tasks.push(nt);
        state.sheet=null; state.editor=null;
        render(); toast("已新增");
-@@ -2152,14 +3658,22 @@
+@@ -2152,14 +3660,22 @@
      }
      var t=null;
      for(var i=0;i<state.tasks.length;i++){ if(state.tasks[i].id===e.ref){ t=state.tasks[i]; break; } }
@@ -2077,7 +2079,7 @@
    }finally{
      state.saving=false;
      if(btn&&btn.isConnected) btn.disabled=false;
-@@ -2558,6 +4072,48 @@
+@@ -2558,6 +4074,48 @@
    var el=ev.target.closest("[data-act]");
    if(!el) return;
    var act=el.dataset.act;
@@ -2126,7 +2128,7 @@
    if(act==="versionPress"){ toast("长按版本号查看更新内容"); return; }
    if(act==="argusPress"){ toast("长按徽标查看模型档案"); return; }
    if(act==="openQuickMenu"){ state.quickMenu=!state.quickMenu; renderQuickMenu(); return; }
-@@ -2591,13 +4147,14 @@
+@@ -2591,13 +4149,14 @@
      state.parseText=txt;
      var arr=parseCurrent(txt);
      var chk=parseCheck(arr,txt);
@@ -2142,7 +2144,7 @@
      return;
    }
    if(act==="reparse"){ state.drafts=null; state.draftSel=[]; renderSheet(); return; }
-@@ -2848,6 +4405,7 @@
+@@ -2848,6 +4407,7 @@
        else{ state.tasks.push(t); result.added++; }
      }
      sanitizeImportedSettings(data.settings); saveSettings();
@@ -2150,7 +2152,7 @@
      var msg=result.failed?"导入中断：已写入 "+(result.added+result.updated)+" 条，请重试":"导入完成：新增 "+result.added+" 条，更新 "+result.updated+" 条";
      var skipped=result.invalid+result.older+result.deleted;
      if(skipped) msg+="，跳过 "+skipped+" 条";
-@@ -2896,7 +4454,7 @@
+@@ -2896,7 +4456,7 @@
    if(typeof raw.semesterName==="string") state.settings.semesterName=raw.semesterName.slice(0,40);
    if(Number.isFinite(+raw.lastExport)) state.settings.lastExport=+raw.lastExport;
  }
@@ -2159,7 +2161,7 @@
  function copyText(str,ok,fail){
    if(navigator.clipboard&&navigator.clipboard.writeText){
      navigator.clipboard.writeText(str).then(ok,fail);
-@@ -3003,6 +4561,18 @@
+@@ -3003,6 +4563,18 @@
  setInterval(refreshToday, 60000);
  document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
  window.addEventListener("focus", refreshToday);
@@ -2178,11 +2180,11 @@
  /* PWA：HTTPS/localhost 下注册 Service Worker；file:// 直接打开时不影响原有用法 */
  if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
    window.addEventListener("load", function(){
-@@ -3011,5 +4581,6 @@
+@@ -3011,5 +4583,6 @@
  }
  /* ================= UI END ================= */
  </script>
-+<script defer src="./argus-model.js"></script>
++<script defer src="./argus-model.js?v=0.4.0"></script>
  </body>
  </html>
 --- /tmp/rige-base/sw.js
@@ -2192,11 +2194,21 @@
   * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
   */
 -const CACHE_NAME = "rige-pwa-v2-0-5";
-+const CACHE_NAME = "rige-pwa-v3-3-0";
++const CACHE_NAME = "rige-pwa-v3-3-1";
  const APP_SHELL = [
    "./index.html",
    "./manifest.webmanifest",
-+  "./argus-model.js",
++  "./argus-model.js?v=0.4.0",
    "./icons/icon-180.png",
    "./icons/icon-180-pink.png",
    "./icons/icon-192.png",
+@@ -17,7 +18,8 @@
+ self.addEventListener("install", (event) => {
+   event.waitUntil(
+     caches.open(CACHE_NAME)
+-      .then((cache) => cache.addAll(APP_SHELL))
++      // 安装时强制绕过浏览器 HTTP 缓存，避免同 URL 的旧模型/旧页面被预缓存
++      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" }))))
+       .then(() => self.skipWaiting())
+   );
+ });

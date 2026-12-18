@@ -1,6 +1,6 @@
 # 日格 Argus 3.3 优化交付报告
 
-> 版本：应用 **V3.3.0** / 解析引擎 **Argus 3.3.0** / 守卫 **Guard** / 端侧模型 **mini（argus-mini-0.4，969,474 参数）**
+> 版本：应用 **V3.3.1** / 解析引擎 **Argus 3.3.1** / 守卫 **Guard** / 端侧模型 **mini（argus-mini-0.4，969,474 参数）**
 > 交付时间：2026-12-18
 > 约束遵守：纯本地、零联网、零第三方运行时依赖、ES5 风格、无新增用户可见分类、既有任务字段与备份格式兼容
 
@@ -14,12 +14,25 @@
 
 ---
 
+## 1.5 V3.3.1 热修复：模型缓存错配
+
+V3.3.0 上线后，部分已安装 PWA 的设备出现“应用显示 V3.3.0，但设置页仍显示已加载 argus-mini-0.3”的现象。原因是旧 Service Worker 对同 URL 的 `argus-model.js` 走缓存优先，且浏览器 HTTP 缓存（GitHub Pages 静态资源 max-age=600）在 SW 安装预缓存时返回了旧权重。
+
+修复：
+- `index.html` 改为 `<script defer src="./argus-model.js?v=0.4.0">`，模型权重使用带版本号的独立 URL，彻底绕开旧缓存；
+- `sw.js` 缓存名升至 `rige-pwa-v3-3-1`，`APP_SHELL` 预缓存带版本号的模型地址，并在 `install` 阶段用 `cache: "reload"` 强制绕过 HTTP 缓存拉取新文件；
+- 版本号升至 V3.3.1 / Argus 3.3.1；模型本身未变，仍是 `argus-mini-0.4`。
+
+已安装旧版的设备：重开一次页面让新 Service Worker 接管，再刷新一次即可看到「已加载 argus-mini-0.4」。
+
+---
+
 ## 2. 交付物清单
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | 可直接部署的应用（V3.3.0 / Argus 3.3.0 / mini 0.4 / 反馈闭环） |
-| `sw.js` | 缓存版本 `rige-pwa-v3-3-0`，预缓存 `argus-model.js` |
+| `index.html` | 可直接部署的应用（V3.3.1 / Argus 3.3.1 / mini 0.4 / 反馈闭环） |
+| `sw.js` | 缓存版本 `rige-pwa-v3-3-1`，预缓存 `argus-model.js?v=0.4.0` |
 | `argus-model.js` | 端侧模型权重 `argus-mini-0.4`（约 1.32 MB，969,474 参数，int8 量化，零联网） |
 | `argus-3.3.diff` | 相对 V2.0.5 基线的完整补丁 |
 | `tools/prep_user_data.py` | 1000 条任务句 → 训练/留出/复合句/派生负例（含槽位 span 自动对齐） |

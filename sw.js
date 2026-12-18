@@ -2,11 +2,11 @@
  * 部署新版本时：改 CACHE_NAME 里的版本号（例如 v13-1），再发布。
  * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
  */
-const CACHE_NAME = "rige-pwa-v3-3-0";
+const CACHE_NAME = "rige-pwa-v3-3-1";
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",
-  "./argus-model.js",
+  "./argus-model.js?v=0.4.0",
   "./icons/icon-180.png",
   "./icons/icon-180-pink.png",
   "./icons/icon-192.png",
@@ -18,7 +18,8 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      // 安装时强制绕过浏览器 HTTP 缓存，避免同 URL 的旧模型/旧页面被预缓存
+      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });
