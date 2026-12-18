@@ -1738,18 +1738,19 @@
  /* ================= PARSER END ================= */
  </script>
  <script>
-@@ -1473,8 +2849,8 @@
+@@ -1473,8 +2849,9 @@
    catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
  }
  
 -var APP_VERSION = "V2.0.5";
 -var ARGUS_VERSION = "2.0.4";
-+var APP_VERSION = "V3.3.1";
-+var ARGUS_VERSION = "3.3.1";
++var APP_VERSION = "V3.3.2";
++var ARGUS_VERSION = "3.3.2";
++var ARGUS_MODEL_VERSION = "argus-mini-0.4";
  var state = {
    view:"home",
    quickMenu:false,
-@@ -1484,6 +2860,7 @@
+@@ -1484,6 +2861,7 @@
    drafts:null,
    draftSel:[],
    parseText:"",
@@ -1757,7 +1758,7 @@
    editor:null,
    bb:null,
    manual:null,
-@@ -1532,10 +2909,21 @@
+@@ -1532,10 +2910,21 @@
  function toast(msg){
    var el=document.getElementById("toast");
    if(!el) return;
@@ -1779,7 +1780,7 @@
  function fmtMD(d){ return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
  function weekInfo(d){
    var baseYMD=state.settings.weekOneMonday;
-@@ -1715,9 +3103,16 @@
+@@ -1715,9 +3104,16 @@
      +'<div class="importbox"><textarea id="importText" placeholder="换机迁移：把备份码粘贴到这里，或点右侧 + 选择备份文件" aria-label="粘贴备份码"></textarea><button class="importplus" data-act="importBtn" aria-label="选择备份文件" title="选择备份文件">'+icon("plus",20)+'</button></div>'
      +'<input type="file" id="importFile" accept="application/json,.json" style="display:none">'
      +'<div class="trmeta" style="margin:12px 4px">共 '+state.tasks.length+' 条任务。上次备份：'+(s.lastExport?new Date(s.lastExport).toLocaleDateString():'还没备份过')+'</div>'
@@ -1797,7 +1798,7 @@
      +'</div>';
  }
  function renderQuickMenu(){
-@@ -1759,6 +3154,8 @@
+@@ -1759,6 +3155,8 @@
    else if(state.sheet.type==="day") html=sheetDay();
    else if(state.sheet.type==="version") html=sheetVersion();
    else if(state.sheet.type==="argus") html=sheetArgus();
@@ -1806,10 +1807,11 @@
    var sheet=root.querySelector(".sheet");
    var scroll=sheet?sheet.scrollTop:0;
    var isEditor=state.sheet.type==="editor";
-@@ -1782,6 +3179,17 @@
+@@ -1782,6 +3180,18 @@
  }
  function sheetVersion(){
    var logs=[
++    ["V3.3.2 · 模型加载自愈","修复个别设备升级后出现「未加载 mini 权重」的问题：模型脚本加载失败或版本不匹配时，会自动带时间戳重试拉取最新权重；Service Worker 预缓存改为逐项容错，不再因单个资源失败导致新缓存装不上。mini 0.4 未改动。"],
 +    ["V3.3.1 · 修复模型缓存错配","修复更新到 V3.3.0 后设置页仍显示「已加载 argus-mini-0.3」的问题：模型脚本改为带版本号的地址，Service Worker 安装时强制绕过 HTTP 缓存预取全套文件，避免新旧版本缓存错配。现在应用版本与 mini 版本始终一致。"],
 +    ["V3.3 · mini 深度进化 + 反馈闭环","mini 升级 argus-mini-0.4：显式字符词表、maxmean 池化、三层空洞卷积残差，参数扩到约 97 万（int8 约 945 KB）。用 1000 条真实任务句（含复合句、子任务、时间/地点/核心标注）深度训练后，留出 200 条上任务判定 100%、槽位 F1 99.2%，全部 1000 条上时间/地点原文完整覆盖 99.8% / 99.9%。新增反馈闭环：手动建卡、改标题、取消高置信误报都会记一条本地训练反馈，可一键导出 JSONL，经工具转换后直接回灌下一轮 mini 重训。全部只在本机，不上传。"],
 +    ["V3.2 · 守卫更懂口语","时间说法补齐：“月底最后一个周五”“这个月最后一个工作日”“下个月第一个周一”“元旦前一天”都能落到正确日期。把字句和并列对象不再走样：“去教务处把材料交了”标题是“交材料”、“交教案和课件”不再丢课件；“先开会，再改作业，最后填表”会拆成三条；“地点改到二楼会议室”会并回“开家长会”这张卡。同时清理“明天去不了”“如果下雨就改期”“时间不变，地点改到…”等噪声，不再误成任务或未识别片段。"],
@@ -1824,7 +1826,7 @@
      ["部分添加 · 格子立刻有新任务","修复解析出多项、只选一项添加后，任务已经保存却不在格子里显示的问题。现在主页与解析结果会一起刷新：已加入的任务立即入格，未加入的卡仍保留，之后可以继续添加。全部添加与存储中途失败的刷新也一并核对。"],
      ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
      ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
-@@ -1795,25 +3203,91 @@
+@@ -1795,25 +3205,92 @@
      ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
    ];
    return sheetHead(APP_VERSION+" 更新详情")
@@ -1842,6 +1844,7 @@
 -    ["走向新生活，也没有忘记来路","学校主测试、多任务与 1.5 专项保持全绿，60 条公开挑战语核心指标与冻结基线一致。新的能力，不以牺牲旧的可靠为代价；每次动模型，全量回归缺一不可。"],
 -    ["零云端，是我们最骄傲的底气","不联网、不上传、不调用任何云端 AI。没有遥远的数据中心，没有隐藏的订阅费用，任务数据从不出你的手机。断网时，它依然清醒；沉默时，它依然可靠。"],
 -    ["三十三律 · 复杂，但绝不混沌","六阶段流水线、33 条登记规则，每条都有职责、守护语料与出生版本。百眼全视，不靠黑魔法；每一次判断都有来路，每一次成长都有据可查。"]
++    ["Argus 3.3.2 · 模型加载自愈","模型脚本加载失败或版本不匹配时自动绕过缓存重试，Service Worker 预缓存逐项容错，避免升级过渡期出现「未加载」。"],
 +    ["Argus 3.3.1 · 缓存一致性修复","模型文件使用带版本号的地址，Service Worker 安装时强制刷新缓存，保证应用版本升级后 mini 权重同步更新，不再出现「应用 3.3 而模型仍是 0.3」的错配。"],
 +    ["Argus 3.3 · 0.4 模型与反馈闭环","mini 从 0.3 升到 0.4：显式字符词表替代哈希嵌入，maxmean 池化保留强弱特征，M2 改为多层空洞卷积并加残差；参数量约 97 万，在真实任务句上槽位和任务判定显著提升。同时打通反馈闭环：App 内确认、改标题、拒绝的记录可导出 JSONL，转成训练语料后自动进入下一轮训练。"],
 +    ["Argus 3.0 · 守卫 Guard × mini","正式给两位搭档命名：守卫 Guard 是规则解析引擎，负责识别、切分、标题清洗与全部后处理；mini 是端侧小模型，只补守卫漏掉的短片段，并记录两者的分歧。分工清楚，各守其位。"],
@@ -1856,7 +1859,7 @@
  }
 +function shadowStatusText(){
 +  var mi=ArgusModel.info();
-+  if(!mi.ready) return "未加载 mini 权重"+(mi.err?("："+mi.err):"（缺少 argus-model.js 时守卫 Guard 照常工作）");
++  if(!mi.ready) return "未加载 mini 权重"+(mi.err?("："+mi.err):"（模型脚本未就绪或仍在校验缓存，守卫 Guard 照常工作）");
 +  var st=argusShadowStats();
 +  var head="已加载 "+mi.version+" · "+Math.round(mi.params/1000)+"k 参数 · int8 "+Math.round(mi.qbytes/1024)+" KB";
 +  var assist=argusAssistOn()?"mini 补位已开启（守卫漏掉的片段会生成待确认卡片）":"mini 补位已关闭（只保留影子观察）";
@@ -1924,7 +1927,7 @@
  function sheetPaste(){
    var d=state.drafts;
    var body='';
-@@ -1836,9 +3310,11 @@
+@@ -1836,9 +3313,11 @@
          +(t.reference?'<span class="chip grey">可能与你无关</span>':'')
          +'</div>'
          +'<div class="praw">'+esc(t.raw.slice(0,70))+'</div>'
@@ -1936,7 +1939,7 @@
        +'<div class="phint" id="draftHint">'+(selN?(d.length>1?'已选 '+selN+' 条，点下面按钮加入':'已选中，可直接点下面按钮加入'):(d.length>1?'点卡片空白处选中任务，可只选一条，也可两条都选':'点卡片空白处选中任务，再点下面按钮加入'))+'</div>'
        +'<div class="rowbtns"><button class="mini ghost" data-act="reparse">'+icon("rotate",16)+'重贴</button><button class="mini primary" id="addDraftsBtn" data-act="addDrafts"'+(selN?'':' disabled')+'>加入选中'+(selN?' · '+selN:'')+'</button></div>';
    }
-@@ -1994,14 +3470,16 @@
+@@ -1994,14 +3473,16 @@
    state.sheet={type:"paste"}; state.drafts=null; state.draftSel=[]; state.parseText=""; renderSheet();
    setTimeout(function(){ var ta=document.getElementById("pasteInput"); if(ta) ta.focus(); },80);
  }
@@ -1956,7 +1959,7 @@
    state.sheet={type:"manual"};
    renderSheet();
  }
-@@ -2030,22 +3508,37 @@
+@@ -2030,22 +3511,37 @@
    state.saving=true;
    try{
      if(!await putTask(task)) return;
@@ -1999,7 +2002,7 @@
  }
  function parseCheck(arr,text,base){
    base=base||TODAY;
-@@ -2074,6 +3567,7 @@
+@@ -2074,6 +3570,7 @@
    try{
      for(var j=0;j<picked.length;j++){
        var t=Object.assign({},list[picked[j]]);
@@ -2007,7 +2010,7 @@
        t.id=uid();
        if(!await putTask(t)){
          var afterFailure=list.filter(function(_,k){ return added.indexOf(k)<0; });
-@@ -2082,8 +3576,15 @@
+@@ -2082,8 +3579,15 @@
          return;
        }
        added.push(picked[j]); state.tasks.push(t);
@@ -2023,7 +2026,7 @@
      var remain=list.filter(function(_,k){ return added.indexOf(k)<0; });
      if(remain.length){
        state.drafts=remain;
-@@ -2107,7 +3608,7 @@
+@@ -2107,7 +3611,7 @@
    }else{
      data=JSON.parse(JSON.stringify(state.drafts[ref]));
    }
@@ -2032,7 +2035,7 @@
    state.sheet={type:"editor"};
    renderSheet();
  }
-@@ -2133,7 +3634,13 @@
+@@ -2133,7 +3637,13 @@
    };
    patch.doneAt=patch.status==="done"?(e.data.doneAt||Date.now()):null;
    if(e.kind==="draft"){
@@ -2047,7 +2050,7 @@
      state.sheet=e.back||{type:"paste"};
      renderSheet();
      return;
-@@ -2145,6 +3652,7 @@
+@@ -2145,6 +3655,7 @@
        var nt=Object.assign({},e.data,patch);
        nt.id=uid(); nt.createdAt=Date.now(); nt.updatedAt=Date.now(); nt.source=nt.source||"manual";
        if(!await putTask(nt)) return;
@@ -2055,7 +2058,7 @@
        state.tasks.push(nt);
        state.sheet=null; state.editor=null;
        render(); toast("已新增");
-@@ -2152,14 +3660,22 @@
+@@ -2152,14 +3663,22 @@
      }
      var t=null;
      for(var i=0;i<state.tasks.length;i++){ if(state.tasks[i].id===e.ref){ t=state.tasks[i]; break; } }
@@ -2079,7 +2082,7 @@
    }finally{
      state.saving=false;
      if(btn&&btn.isConnected) btn.disabled=false;
-@@ -2558,6 +4074,48 @@
+@@ -2558,6 +4077,48 @@
    var el=ev.target.closest("[data-act]");
    if(!el) return;
    var act=el.dataset.act;
@@ -2128,7 +2131,7 @@
    if(act==="versionPress"){ toast("长按版本号查看更新内容"); return; }
    if(act==="argusPress"){ toast("长按徽标查看模型档案"); return; }
    if(act==="openQuickMenu"){ state.quickMenu=!state.quickMenu; renderQuickMenu(); return; }
-@@ -2591,13 +4149,14 @@
+@@ -2591,13 +4152,14 @@
      state.parseText=txt;
      var arr=parseCurrent(txt);
      var chk=parseCheck(arr,txt);
@@ -2144,7 +2147,7 @@
      return;
    }
    if(act==="reparse"){ state.drafts=null; state.draftSel=[]; renderSheet(); return; }
-@@ -2848,6 +4407,7 @@
+@@ -2848,6 +4410,7 @@
        else{ state.tasks.push(t); result.added++; }
      }
      sanitizeImportedSettings(data.settings); saveSettings();
@@ -2152,7 +2155,7 @@
      var msg=result.failed?"导入中断：已写入 "+(result.added+result.updated)+" 条，请重试":"导入完成：新增 "+result.added+" 条，更新 "+result.updated+" 条";
      var skipped=result.invalid+result.older+result.deleted;
      if(skipped) msg+="，跳过 "+skipped+" 条";
-@@ -2896,7 +4456,7 @@
+@@ -2896,7 +4459,7 @@
    if(typeof raw.semesterName==="string") state.settings.semesterName=raw.semesterName.slice(0,40);
    if(Number.isFinite(+raw.lastExport)) state.settings.lastExport=+raw.lastExport;
  }
@@ -2161,26 +2164,44 @@
  function copyText(str,ok,fail){
    if(navigator.clipboard&&navigator.clipboard.writeText){
      navigator.clipboard.writeText(str).then(ok,fail);
-@@ -3003,6 +4563,18 @@
+@@ -3003,6 +4566,36 @@
  setInterval(refreshToday, 60000);
  document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
  window.addEventListener("focus", refreshToday);
-+/* 2.2 端侧小模型 mini：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯守卫 */
-+function argusModelBoot(){
++/* 2.2 端侧小模型 mini：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯守卫
++   3.3.2：加载失败或加载到旧版本时，自动带时间戳重试一次（绕过 HTTP/SW 缓存） */
++var ARGUS_MODEL_TRIES=0;
++function argusModelFetch(){
++  if(ARGUS_MODEL_TRIES>=2 || typeof document==="undefined") return;
++  ARGUS_MODEL_TRIES++;
++  var s=document.getElementById("argusModelRetry");
++  if(!s){ s=document.createElement("script"); s.id="argusModelRetry"; s.async=true; document.head.appendChild(s); }
++  s.onload=function(){ argusModelBoot(true); };
++  s.onerror=function(){ argusModelBoot(true); };
++  s.src="./argus-model.js?refresh="+ARGUS_MODEL_TRIES+"-"+Date.now();
++}
++function argusModelBoot(force){
 +  try{
-+    if(window.RIGE_ARGUS_MODEL && !ArgusModel.isReady()){
++    if(window.RIGE_ARGUS_MODEL && (force || !ArgusModel.isReady())){
 +      ArgusModel.load(window.RIGE_ARGUS_MODEL);
++    }
++    var mi=ArgusModel.info();
++    if(ArgusModel.isReady() && mi.version===ARGUS_MODEL_VERSION){
 +      if(state.view==="settings") render();
 +      else if(state.sheet && state.sheet.type==="shadow") renderSheet();
++      return;
 +    }
-+  }catch(e){}
++    if(ARGUS_MODEL_TRIES<2) argusModelFetch();
++  }catch(e){
++    if(ARGUS_MODEL_TRIES<2) argusModelFetch();
++  }
 +}
 +if(window.RIGE_ARGUS_MODEL) argusModelBoot();
-+window.addEventListener("load", argusModelBoot);
++window.addEventListener("load", function(){ argusModelBoot(); });
  /* PWA：HTTPS/localhost 下注册 Service Worker；file:// 直接打开时不影响原有用法 */
  if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
    window.addEventListener("load", function(){
-@@ -3011,5 +4583,6 @@
+@@ -3011,5 +4604,6 @@
  }
  /* ================= UI END ================= */
  </script>
@@ -2194,7 +2215,7 @@
   * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
   */
 -const CACHE_NAME = "rige-pwa-v2-0-5";
-+const CACHE_NAME = "rige-pwa-v3-3-1";
++const CACHE_NAME = "rige-pwa-v3-3-2";
  const APP_SHELL = [
    "./index.html",
    "./manifest.webmanifest",
@@ -2202,13 +2223,35 @@
    "./icons/icon-180.png",
    "./icons/icon-180-pink.png",
    "./icons/icon-192.png",
-@@ -17,7 +18,8 @@
+@@ -14,11 +15,28 @@
+   "./icons/favicon-32-pink.png"
+ ];
+ 
++function precacheOne(cache, url) {
++  // 优先强制绕过 HTTP 缓存；个别旧浏览器不支持 Request cache 选项时回退普通请求
++  function put(res) {
++    if (!res || !res.ok) throw new Error("precache failed: " + url);
++    return cache.put(url, res);
++  }
++  try {
++    return fetch(new Request(url, { cache: "reload" })).then(put).catch(function () {
++      return fetch(url, { cache: "reload" }).then(put);
++    });
++  } catch (e) {
++    return fetch(url).then(put);
++  }
++}
  self.addEventListener("install", (event) => {
    event.waitUntil(
-     caches.open(CACHE_NAME)
+-    caches.open(CACHE_NAME)
 -      .then((cache) => cache.addAll(APP_SHELL))
-+      // 安装时强制绕过浏览器 HTTP 缓存，避免同 URL 的旧模型/旧页面被预缓存
-+      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" }))))
-       .then(() => self.skipWaiting())
+-      .then(() => self.skipWaiting())
++    caches.open(CACHE_NAME).then(function (cache) {
++      // 逐项预缓存并各自容错：单个资源失败不会拖垮整个 Service Worker 安装
++      return Promise.all(APP_SHELL.map(function (url) {
++        return precacheOne(cache, url).catch(function () { return null; });
++      }));
++    }).then(() => self.skipWaiting())
    );
  });
+ 

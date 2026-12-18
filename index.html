@@ -2849,8 +2849,9 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V3.3.1";
-var ARGUS_VERSION = "3.3.1";
+var APP_VERSION = "V3.3.2";
+var ARGUS_VERSION = "3.3.2";
+var ARGUS_MODEL_VERSION = "argus-mini-0.4";
 var state = {
   view:"home",
   quickMenu:false,
@@ -3179,6 +3180,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V3.3.2 · 模型加载自愈","修复个别设备升级后出现「未加载 mini 权重」的问题：模型脚本加载失败或版本不匹配时，会自动带时间戳重试拉取最新权重；Service Worker 预缓存改为逐项容错，不再因单个资源失败导致新缓存装不上。mini 0.4 未改动。"],
     ["V3.3.1 · 修复模型缓存错配","修复更新到 V3.3.0 后设置页仍显示「已加载 argus-mini-0.3」的问题：模型脚本改为带版本号的地址，Service Worker 安装时强制绕过 HTTP 缓存预取全套文件，避免新旧版本缓存错配。现在应用版本与 mini 版本始终一致。"],
     ["V3.3 · mini 深度进化 + 反馈闭环","mini 升级 argus-mini-0.4：显式字符词表、maxmean 池化、三层空洞卷积残差，参数扩到约 97 万（int8 约 945 KB）。用 1000 条真实任务句（含复合句、子任务、时间/地点/核心标注）深度训练后，留出 200 条上任务判定 100%、槽位 F1 99.2%，全部 1000 条上时间/地点原文完整覆盖 99.8% / 99.9%。新增反馈闭环：手动建卡、改标题、取消高置信误报都会记一条本地训练反馈，可一键导出 JSONL，经工具转换后直接回灌下一轮 mini 重训。全部只在本机，不上传。"],
     ["V3.2 · 守卫更懂口语","时间说法补齐：“月底最后一个周五”“这个月最后一个工作日”“下个月第一个周一”“元旦前一天”都能落到正确日期。把字句和并列对象不再走样：“去教务处把材料交了”标题是“交材料”、“交教案和课件”不再丢课件；“先开会，再改作业，最后填表”会拆成三条；“地点改到二楼会议室”会并回“开家长会”这张卡。同时清理“明天去不了”“如果下雨就改期”“时间不变，地点改到…”等噪声，不再误成任务或未识别片段。"],
@@ -3209,6 +3211,7 @@ function sheetVersion(){
 }
 function sheetArgus(){
   var logs=[
+    ["Argus 3.3.2 · 模型加载自愈","模型脚本加载失败或版本不匹配时自动绕过缓存重试，Service Worker 预缓存逐项容错，避免升级过渡期出现「未加载」。"],
     ["Argus 3.3.1 · 缓存一致性修复","模型文件使用带版本号的地址，Service Worker 安装时强制刷新缓存，保证应用版本升级后 mini 权重同步更新，不再出现「应用 3.3 而模型仍是 0.3」的错配。"],
     ["Argus 3.3 · 0.4 模型与反馈闭环","mini 从 0.3 升到 0.4：显式字符词表替代哈希嵌入，maxmean 池化保留强弱特征，M2 改为多层空洞卷积并加残差；参数量约 97 万，在真实任务句上槽位和任务判定显著提升。同时打通反馈闭环：App 内确认、改标题、拒绝的记录可导出 JSONL，转成训练语料后自动进入下一轮训练。"],
     ["Argus 3.0 · 守卫 Guard × mini","正式给两位搭档命名：守卫 Guard 是规则解析引擎，负责识别、切分、标题清洗与全部后处理；mini 是端侧小模型，只补守卫漏掉的短片段，并记录两者的分歧。分工清楚，各守其位。"],
@@ -3223,7 +3226,7 @@ function sheetArgus(){
 }
 function shadowStatusText(){
   var mi=ArgusModel.info();
-  if(!mi.ready) return "未加载 mini 权重"+(mi.err?("："+mi.err):"（缺少 argus-model.js 时守卫 Guard 照常工作）");
+  if(!mi.ready) return "未加载 mini 权重"+(mi.err?("："+mi.err):"（模型脚本未就绪或仍在校验缓存，守卫 Guard 照常工作）");
   var st=argusShadowStats();
   var head="已加载 "+mi.version+" · "+Math.round(mi.params/1000)+"k 参数 · int8 "+Math.round(mi.qbytes/1024)+" KB";
   var assist=argusAssistOn()?"mini 补位已开启（守卫漏掉的片段会生成待确认卡片）":"mini 补位已关闭（只保留影子观察）";
@@ -4563,18 +4566,36 @@ if(typeof document!=="undefined" && document.getElementById) boot();
 setInterval(refreshToday, 60000);
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
 window.addEventListener("focus", refreshToday);
-/* 2.2 端侧小模型 mini：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯守卫 */
-function argusModelBoot(){
+/* 2.2 端侧小模型 mini：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯守卫
+   3.3.2：加载失败或加载到旧版本时，自动带时间戳重试一次（绕过 HTTP/SW 缓存） */
+var ARGUS_MODEL_TRIES=0;
+function argusModelFetch(){
+  if(ARGUS_MODEL_TRIES>=2 || typeof document==="undefined") return;
+  ARGUS_MODEL_TRIES++;
+  var s=document.getElementById("argusModelRetry");
+  if(!s){ s=document.createElement("script"); s.id="argusModelRetry"; s.async=true; document.head.appendChild(s); }
+  s.onload=function(){ argusModelBoot(true); };
+  s.onerror=function(){ argusModelBoot(true); };
+  s.src="./argus-model.js?refresh="+ARGUS_MODEL_TRIES+"-"+Date.now();
+}
+function argusModelBoot(force){
   try{
-    if(window.RIGE_ARGUS_MODEL && !ArgusModel.isReady()){
+    if(window.RIGE_ARGUS_MODEL && (force || !ArgusModel.isReady())){
       ArgusModel.load(window.RIGE_ARGUS_MODEL);
+    }
+    var mi=ArgusModel.info();
+    if(ArgusModel.isReady() && mi.version===ARGUS_MODEL_VERSION){
       if(state.view==="settings") render();
       else if(state.sheet && state.sheet.type==="shadow") renderSheet();
+      return;
     }
-  }catch(e){}
+    if(ARGUS_MODEL_TRIES<2) argusModelFetch();
+  }catch(e){
+    if(ARGUS_MODEL_TRIES<2) argusModelFetch();
+  }
 }
 if(window.RIGE_ARGUS_MODEL) argusModelBoot();
-window.addEventListener("load", argusModelBoot);
+window.addEventListener("load", function(){ argusModelBoot(); });
 /* PWA：HTTPS/localhost 下注册 Service Worker；file:// 直接打开时不影响原有用法 */
 if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener("load", function(){

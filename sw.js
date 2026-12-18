@@ -2,7 +2,7 @@
  * 部署新版本时：改 CACHE_NAME 里的版本号（例如 v13-1），再发布。
  * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
  */
-const CACHE_NAME = "rige-pwa-v3-3-1";
+const CACHE_NAME = "rige-pwa-v3-3-2";
 const APP_SHELL = [
   "./index.html",
   "./manifest.webmanifest",
@@ -15,12 +15,28 @@ const APP_SHELL = [
   "./icons/favicon-32-pink.png"
 ];
 
+function precacheOne(cache, url) {
+  // 优先强制绕过 HTTP 缓存；个别旧浏览器不支持 Request cache 选项时回退普通请求
+  function put(res) {
+    if (!res || !res.ok) throw new Error("precache failed: " + url);
+    return cache.put(url, res);
+  }
+  try {
+    return fetch(new Request(url, { cache: "reload" })).then(put).catch(function () {
+      return fetch(url, { cache: "reload" }).then(put);
+    });
+  } catch (e) {
+    return fetch(url).then(put);
+  }
+}
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      // 安装时强制绕过浏览器 HTTP 缓存，避免同 URL 的旧模型/旧页面被预缓存
-      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: "reload" }))))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(function (cache) {
+      // 逐项预缓存并各自容错：单个资源失败不会拖垮整个 Service Worker 安装
+      return Promise.all(APP_SHELL.map(function (url) {
+        return precacheOne(cache, url).catch(function () { return null; });
+      }));
+    }).then(() => self.skipWaiting())
   );
 });
 
