@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日格 Argus 3.4 浏览器端到端检查（Playwright + 无头 Chromium）。
+"""日格 Argus 3.5 浏览器端到端检查（Playwright + 无头 Chromium）。
 运行：python3 tests/e2e_browser.py
 说明：脚本自带本地静态服务器，不依赖外部网络；仅验证界面主流程，不写入用户数据。
 """
@@ -47,7 +47,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.4.0" in body and "3.4.0" in body and "mini" in body, "设置页显示 V3.4.0 / 阿耳戈斯 3.4.0 / mini", body[:160])
+        check("V3.5.0" in body and "3.5.0" in body and "mini" in body, "设置页显示 V3.5.0 / 阿耳戈斯 3.5.0 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -189,7 +189,18 @@ def main():
         check(sh_stats["clauses"] > 0, "解析后影子模式已观察分句", sh_stats)
         sh_raw = pg.evaluate("localStorage.getItem('rige_model_shadow_v1')")
         check(bool(sh_raw), "影子记录写入本机 localStorage")
-        check(pg.locator('[data-act="copyShadow"]').count() >= 1, "设置页提供复制摘要入口")
+        check(pg.locator('[data-act="toggleAssist"] .switch').count() == 1, "mini 补位已改为开关行")
+        check(pg.locator('[data-act="openShadow"]').count() == 1 and "诊断与导出" in pg.locator("#app").inner_text(), "设置页用诊断与导出入口收纳调试功能")
+        pg.locator('[data-act="openWeekDate"]').first.click()
+        pg.wait_for_timeout(180)
+        check(pg.locator("#sheet-root #s_week").count() == 1 and "2026年8月31日" in pg.locator("#app").inner_text(), "教学周日期行显示中文日期并可点开选择")
+        pg.locator('#sheet-root [data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
+        pg.locator('[data-act="pasteBackup"]').first.click()
+        pg.wait_for_timeout(180)
+        check(pg.locator("#sheet-root #importText").count() == 1, "粘贴备份码导入收进独立面板")
+        pg.locator('#sheet-root [data-act="closeSheet"]').first.click()
+        pg.wait_for_timeout(120)
         pg.locator('[data-act="openShadow"]').first.click()
         pg.wait_for_timeout(200)
         sh_sheet = pg.locator("#sheet-root").inner_text()
@@ -263,16 +274,26 @@ def main():
         first_cls = pg.locator("#todoList .todo-item").first.get_attribute("class")
         deco = pg.locator("#todoList .todo-text").first.evaluate("el => { var c = getComputedStyle(el); return {line: c.textDecorationLine, color: c.color}; }")
         check("done" in first_cls and "line-through" in deco["line"], "点击待办后变灰并加删除线", (first_cls, deco))
+        check_css = pg.locator("#todoList .todo-item.done .todo-circle").first.evaluate("el => getComputedStyle(el, '::after').borderRightWidth")
+        check(check_css != "0px" and check_css != "", "已完成项圆点出现对勾", check_css)
         undone_css = pg.locator("#todoList .todo-item").nth(1).locator(".todo-text").evaluate("el => getComputedStyle(el).textDecorationLine")
         check(undone_css == "none", "未点击的待办不受影响", undone_css)
         # 备份载荷包含待办
         bj2 = json.loads(pg.evaluate("JSON.stringify(backupPayload())"))
         check([x.get("text") for x in bj2.get("todos", [])] == ["买牛奶", "给娃买奶粉"] and bj2["todos"][0].get("done") is True,
               "备份载荷包含待办与完成状态", bj2.get("todos"))
-        # 删除第二条
-        pg.locator("#todoList .todo-item").nth(1).locator('[data-act="delTodo"]').click()
-        pg.wait_for_timeout(150)
-        check(pg.locator("#todoList .todo-text").all_text_contents() == ["买牛奶"], "待办可单条删除", pg.locator("#todoList .todo-text").all_text_contents())
+        # 左滑第二条露出删除，再点删除
+        sw2 = pg.locator("#todoList .todo-swipe").nth(1)
+        sbox = sw2.bounding_box()
+        pg.mouse.move(sbox["x"] + sbox["width"] * 0.7, sbox["y"] + sbox["height"] / 2)
+        pg.mouse.down()
+        pg.mouse.move(sbox["x"] + sbox["width"] * 0.7 - 88, sbox["y"] + sbox["height"] / 2, steps=8)
+        pg.mouse.up()
+        pg.wait_for_timeout(360)
+        check("open" in (sw2.get_attribute("class") or ""), "待办左滑露出删除按钮", sw2.get_attribute("class"))
+        sw2.locator('[data-act="delTodo"]').click()
+        pg.wait_for_timeout(180)
+        check(pg.locator("#todoList .todo-text").all_text_contents() == ["买牛奶"], "左滑删除待办生效", pg.locator("#todoList .todo-text").all_text_contents())
         # 早 8 点自动清理：把 doneAt 改到昨天上午 9 点（其后的 8 点已过），重新加载后应被清掉
         pg.evaluate("""() => {
             var d = JSON.parse(localStorage.getItem('rige_todos_v1'));
@@ -287,6 +308,7 @@ def main():
         pg.wait_for_timeout(200)
         after_prune = pg.locator("#todoList .todo-text").all_text_contents()
         check(after_prune == [], "过期的已划掉待办在下次早上 8 点后被自动清除", after_prune)
+        check(pg.locator("#todoList .todo-empty").count() == 1 and "暂无待办" in pg.locator("#app").inner_text(), "清空后显示带图标的空态与暂无待办", pg.locator("#app").inner_text()[-120:])
         # 清理时间点语义：7:59 完成 → 当天 8:00 清；8:01 完成 → 次日 8:00 清
         nt = pg.evaluate("""() => {
             var a = new Date(); a.setHours(7, 59, 0, 0);
