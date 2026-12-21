@@ -378,16 +378,16 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V3.3.2"')>=0,"APP_VERSION=V3.3.2");
-  ok(html.indexOf('var ARGUS_VERSION = "3.3.2"')>=0,"ARGUS_VERSION=3.3.2");
+  ok(html.indexOf('var APP_VERSION = "V3.4.0"')>=0,"APP_VERSION=V3.4.0");
+  ok(html.indexOf('var ARGUS_VERSION = "3.4.0"')>=0,"ARGUS_VERSION=3.4.0");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v3-3-2")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v3-4-0")>=0,"sw.js 缓存版本升级");
   ok(html.indexOf("守卫 Guard")>=0 && html.indexOf("mini 补位")>=0,"3.0 命名：守卫 Guard / mini");
   ok(/<\/html>\s*$/.test(html.trim()),"index.html 结构完整");
 })();
 
 console.log("========================================");
-console.log("Argus 3.3.2 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 3.4.0 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){
   console.log("---- 失败项 ----");
   failures.forEach(function(f,i){ console.log((i+1)+". "+f); });

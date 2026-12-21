@@ -189,6 +189,29 @@ button:focus-visible,[data-act]:focus-visible{outline:2px solid rgba(49,87,213,.
 .btn.composer{width:auto;min-width:0;padding:0 20px;height:50px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 4px 18px rgba(20,24,40,.10);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:550;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
 .btn.composer:active{transform:scale(.965);box-shadow:0 2px 8px rgba(20,24,40,.08)}
 .btn.composer>.ic{font-size:21px;color:#4A4A4F}
+.bottom{gap:10px;align-items:center}
+.btn.composer.todo-entry{padding:0 18px}
+/* ===== 待办清单 ===== */
+.todo-page{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:2px 16px 12px}
+.todo-inputbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.todo-input{flex:1 1 auto;min-width:0;height:44px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:0 13px;font-size:15px;color:var(--ink);font-family:inherit;outline:none;box-shadow:0 1px 2px rgba(20,24,40,.03)}
+.todo-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--accent-soft)}
+.todo-input::placeholder{color:#B0B0B5}
+.todo-add{height:44px;padding:0 16px;flex:0 0 auto}
+.todo-hint{font-size:11px;color:var(--muted);margin:0 3px 10px;line-height:1.5}
+.todo-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:20px}
+.todo-item{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 10px 13px 12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(20,24,40,.03);cursor:pointer;transition:background .15s ease,opacity .15s ease}
+.todo-item:active{background:#FAFAFC}
+.todo-circle{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.8px solid #B6B6BE;margin-top:0;box-sizing:border-box;position:relative;transition:border-color .15s ease,background .15s ease}
+.todo-text{flex:1 1 auto;min-width:0;font-size:15px;line-height:20px;color:var(--ink);word-break:break-word;transition:color .15s ease}
+.todo-x{flex:0 0 auto;width:28px;height:28px;margin:-4px -2px -4px 0;border:0;background:transparent;color:#C2C2C7;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.todo-x:active{background:#F2F2F6;color:#8E8E93}
+.todo-item.done{background:#F0F0F3;border-color:#ECECF0;box-shadow:none}
+.todo-item.done .todo-circle{border-color:#C2C2C7}
+.todo-item.done .todo-circle{border-color:#BDBDC4}
+.todo-item.done .todo-text{color:#9A9AA0;text-decoration:line-through;text-decoration-color:#8E8E93;text-decoration-thickness:1.5px}
+.todo-count{margin-left:auto;font-size:12px;color:var(--muted)}
+.todo-empty{text-align:center;padding:48px 10px;font-size:13px;line-height:1.8;background:transparent}
 
 .backdrop{background:rgba(0,0,0,.18)}
 .sheet{background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -10px 36px rgba(20,24,40,.10);padding:8px 16px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}
@@ -2849,8 +2872,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V3.3.2";
-var ARGUS_VERSION = "3.3.2";
+var APP_VERSION = "V3.4.0";
+var ARGUS_VERSION = "3.4.0";
 var ARGUS_MODEL_VERSION = "argus-mini-0.4";
 var state = {
   view:"home",
@@ -2903,7 +2926,8 @@ function icon(name,size){
     plus:'<path d="M12 5v14M5 12h14"></path>',
     rotate:'<path d="M4 4v6h6M5.5 15a7 7 0 1 0 .5-7L4 10"></path>',
     arrow:'<path d="M5 12h14M13 6l6 6-6 6"></path>',
-    today:'<circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>'
+    today:'<circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>',
+    todo:'<circle cx="12" cy="12" r="8.5"></circle><path d="M8.3 12.2l2.5 2.5 4.9-5.2"></path>'
   };
   return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="font-size:'+(size||20)+'px">'+(p[name]||p.more)+'</svg>';
 }
@@ -2973,6 +2997,121 @@ function isRestDay(ds){
   var d=new Date(ds+"T00:00:00");
   return d.getDay()===0 || d.getDay()===6;
 }
+/* ===== 待办清单（纯本机）：划掉的事项在下一个早上 08:00 自动清理 ===== */
+var TODO_KEY="rige_todos_v1";
+var _todoMem=null;
+function todoNextClearTs(ts){
+  var d=new Date(ts||Date.now());
+  var c=new Date(d.getFullYear(),d.getMonth(),d.getDate(),8,0,0,0);
+  if(c.getTime()<=d.getTime()) c.setDate(c.getDate()+1);
+  return c.getTime();
+}
+function todosLoad(){
+  var d=null;
+  try{ var raw=localStorage.getItem(TODO_KEY); if(raw) d=JSON.parse(raw); }catch(e){}
+  if(!d || typeof d!=="object" || !Array.isArray(d.items)) d={v:1,items:(_todoMem&&Array.isArray(_todoMem.items))?_todoMem.items:[]};
+  d.items=d.items.filter(function(x){ return x && typeof x.text==="string" && x.text.trim(); });
+  _todoMem=d;
+  return d;
+}
+function todosSave(d){
+  _todoMem=d;
+  try{ localStorage.setItem(TODO_KEY,JSON.stringify(d)); }catch(e){}
+}
+function todosPrune(){
+  var d=todosLoad(), now=Date.now(), keep=[], changed=false;
+  for(var i=0;i<d.items.length;i++){
+    var it=d.items[i];
+    if(it.done && todoNextClearTs(it.doneAt||it.createdAt||now)<=now){ changed=true; continue; }
+    keep.push(it);
+  }
+  if(changed){ d.items=keep; todosSave(d); }
+  return changed;
+}
+function todoAdd(text){
+  text=String(text||"").trim().slice(0,120);
+  if(!text) return null;
+  var d=todosLoad();
+  var it={id:"td_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6),text:text,done:false,doneAt:null,createdAt:Date.now()};
+  d.items.push(it); todosSave(d);
+  return it;
+}
+function todoToggle(id){
+  var d=todosLoad();
+  for(var i=0;i<d.items.length;i++){
+    if(d.items[i].id===id){
+      d.items[i].done=!d.items[i].done;
+      d.items[i].doneAt=d.items[i].done?Date.now():null;
+      todosSave(d);
+      return d.items[i];
+    }
+  }
+  return null;
+}
+function todoDelete(id){
+  var d=todosLoad(), keep=[], found=false;
+  for(var i=0;i<d.items.length;i++){
+    if(d.items[i].id===id){ found=true; continue; }
+    keep.push(d.items[i]);
+  }
+  if(found){ d.items=keep; todosSave(d); }
+  return found;
+}
+function todosExportData(){
+  var d=todosLoad(); todosPrune(); d=todosLoad();
+  return d.items.map(function(x){ return {id:x.id,text:x.text,done:!!x.done,doneAt:x.doneAt||null,createdAt:x.createdAt||Date.now()}; });
+}
+function todosImportData(arr){
+  if(!Array.isArray(arr)) return 0;
+  var d=todosLoad(), byId={}, added=0;
+  d.items.forEach(function(x){ byId[x.id]=x; });
+  arr.slice(0,500).forEach(function(raw){
+    if(!raw || typeof raw!=="object") return;
+    var text=String(raw.text||"").trim().slice(0,120);
+    if(!text) return;
+    var id=(typeof raw.id==="string"&&raw.id.trim())?raw.id.trim().slice(0,80):("td_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6));
+    if(byId[id]) return;
+    byId[id]={id:id,text:text,done:!!raw.done,doneAt:(raw.done&&Number.isFinite(+raw.doneAt))?+raw.doneAt:null,createdAt:Number.isFinite(+raw.createdAt)?+raw.createdAt:Date.now()};
+    d.items.push(byId[id]); added++;
+  });
+  if(added){ todosSave(d); todosPrune(); }
+  return added;
+}
+function renderTodos(){
+  todosPrune();
+  var items=todosLoad().items;
+  var active=items.filter(function(x){ return !x.done; }).length;
+  var body=items.length?items.map(function(it){
+    return '<div class="todo-item'+(it.done?" done":"")+'" data-act="toggleTodo" data-id="'+esc(it.id)+'" role="checkbox" aria-checked="'+(it.done?"true":"false")+'">'
+      +'<span class="todo-circle" aria-hidden="true"></span>'
+      +'<span class="todo-text">'+esc(it.text)+'</span>'
+      +'<button class="todo-x" data-act="delTodo" data-id="'+esc(it.id)+'" aria-label="删除待办" title="删除待办">'+icon("close",15)+'</button>'
+      +'</div>';
+  }).join(""):'<div class="empty todo-empty">还没有待办<br>在上面输入一件小事，回车就记下</div>';
+  return '<div class="nav"><button class="icon-btn back" data-act="backHome" aria-label="返回主页" title="返回主页">'+icon("back",25)+'</button><span class="nt">待办</span><span class="todo-count">'+(active?("未完成 "+active):"")+'</span></div>'
+    +'<div class="todo-page">'
+      +'<div class="todo-inputbar"><input id="todoInput" class="todo-input" type="text" maxlength="120" placeholder="输入待办事项，比如：买牛奶" autocomplete="off" enterkeyhint="done" aria-label="待办事项"><button class="mini primary todo-add" data-act="addTodo">添加</button></div>'
+      +'<div class="todo-hint">点一下事项会变灰并划掉；已划掉的事项每天早 8:00 自动消失。</div>'
+      +'<div class="todo-list" id="todoList">'+body+'</div>'
+    +'</div>';
+}
+function todoRerender(){
+  var list=document.getElementById("todoList");
+  var top=list?list.scrollTop:0;
+  render();
+  var nl=document.getElementById("todoList"); if(nl) nl.scrollTop=top;
+}
+function addTodoFromInput(){
+  var ta=document.getElementById("todoInput"); if(!ta) return false;
+  var txt=ta.value.trim();
+  if(!txt){ toast("先写点待办内容"); ta.focus(); return false; }
+  todoAdd(txt);
+  ta.value="";
+  render();
+  var nl=document.getElementById("todoList"); if(nl) nl.scrollTop=nl.scrollHeight;
+  var ni=document.getElementById("todoInput"); if(ni) ni.focus();
+  return true;
+}
 function renderHome(){
   var wi=weekInfo(TODAY);
   var todayItems=tasksOn(todayStr()).filter(function(t){return t.status!=="done";});
@@ -2996,6 +3135,7 @@ function renderHome(){
     +'</div>'
     +'<div class="mid"><div class="grid">'+cells+'</div></div>'
     +'<div class="bottom">'
+    +'<button class="btn composer todo-entry" data-act="openTodos" aria-label="待办" title="待办">'+icon("todo",20)+'<span>待办</span></button>'
     +'<button class="btn composer" data-act="openPaste" aria-label="输入" title="输入">'+icon("edit",21)+'<span>输入</span></button>'
     +'</div>';
 }
@@ -3133,7 +3273,8 @@ function render(){
   ensureToday();
   if(state.view==="home") removeEdgeUnderlay();
   var app=document.getElementById("app");
-  if(state.view==="inbox") app.innerHTML=renderInbox();
+  if(state.view==="todos") app.innerHTML=renderTodos();
+  else if(state.view==="inbox") app.innerHTML=renderInbox();
   else if(state.view==="settings") app.innerHTML=renderSettings();
   else if(state.view==="calendar"){ app.innerHTML=renderCalendar(); initCalendar(); }
   else { app.innerHTML=renderHome(); fitHomeCards(); }
@@ -3180,6 +3321,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V3.4 · 待办清单","主页输入左侧新增「待办」按钮：点开是一张轻量清单页，输入小事回车即记；每条前有空心圆点，点一下整条变灰并划掉；已划掉的事项会在下一个早上 8:00 自动消失（系统自动计时，无需手动清理）。待办只存本机，并随备份一起迁移。"],
     ["V3.3.2 · 模型加载自愈","修复个别设备升级后出现「未加载 mini 权重」的问题：模型脚本加载失败或版本不匹配时，会自动带时间戳重试拉取最新权重；Service Worker 预缓存改为逐项容错，不再因单个资源失败导致新缓存装不上。mini 0.4 未改动。"],
     ["V3.3.1 · 修复模型缓存错配","修复更新到 V3.3.0 后设置页仍显示「已加载 argus-mini-0.3」的问题：模型脚本改为带版本号的地址，Service Worker 安装时强制绕过 HTTP 缓存预取全套文件，避免新旧版本缓存错配。现在应用版本与 mini 版本始终一致。"],
     ["V3.3 · mini 深度进化 + 反馈闭环","mini 升级 argus-mini-0.4：显式字符词表、maxmean 池化、三层空洞卷积残差，参数扩到约 97 万（int8 约 945 KB）。用 1000 条真实任务句（含复合句、子任务、时间/地点/核心标注）深度训练后，留出 200 条上任务判定 100%、槽位 F1 99.2%，全部 1000 条上时间/地点原文完整覆盖 99.8% / 99.9%。新增反馈闭环：手动建卡、改标题、取消高置信误报都会记一条本地训练反馈，可一键导出 JSONL，经工具转换后直接回灌下一轮 mini 重训。全部只在本机，不上传。"],
@@ -3211,6 +3353,7 @@ function sheetVersion(){
 }
 function sheetArgus(){
   var logs=[
+    ["Argus 3.4 · 待办清单","在日格的日常任务之外加了一张更轻的待办页：随手记、点一下划掉、每天早 8:00 自动清理已完成项。localStorage 单独存放并纳入备份载荷。"],
     ["Argus 3.3.2 · 模型加载自愈","模型脚本加载失败或版本不匹配时自动绕过缓存重试，Service Worker 预缓存逐项容错，避免升级过渡期出现「未加载」。"],
     ["Argus 3.3.1 · 缓存一致性修复","模型文件使用带版本号的地址，Service Worker 安装时强制刷新缓存，保证应用版本升级后 mini 权重同步更新，不再出现「应用 3.3 而模型仍是 0.3」的错配。"],
     ["Argus 3.3 · 0.4 模型与反馈闭环","mini 从 0.3 升到 0.4：显式字符词表替代哈希嵌入，maxmean 池化保留强弱特征，M2 改为多层空洞卷积并加残差；参数量约 97 万，在真实任务句上槽位和任务判定显著提升。同时打通反馈闭环：App 内确认、改标题、拒绝的记录可导出 JSONL，转成训练语料后自动进入下一轮训练。"],
@@ -4125,6 +4268,18 @@ document.addEventListener("click", async function(ev){
   if(act==="closeQuickMenu"){ state.quickMenu=false; renderQuickMenu(); return; }
   if(act==="editorBack"){ goBack(); return; }
   if(act==="closeSheet"){ state.quickMenu=false; state.sheet=null; state.editor=null; state.bb=null; renderSheet(); return; }
+  if(act==="openTodos"){
+    state.sheet=null; state.quickMenu=false; state.view="todos"; todosPrune(); render();
+    setTimeout(function(){ var ti=document.getElementById("todoInput"); if(ti) ti.focus(); },80);
+    return;
+  }
+  if(act==="addTodo"){ addTodoFromInput(); return; }
+  if(act==="toggleTodo"){
+    todoToggle(el.dataset.id); todoRerender(); return;
+  }
+  if(act==="delTodo"){
+    todoDelete(el.dataset.id); todoRerender(); return;
+  }
   if(act==="openPaste"){
     openPaste(); return;
   }
@@ -4411,6 +4566,7 @@ async function importBackupData(data){
     }
     sanitizeImportedSettings(data.settings); saveSettings();
     if(data.personal) Personal.importData(data.personal);
+    if(Array.isArray(data.todos)) todosImportData(data.todos);
     var msg=result.failed?"导入中断：已写入 "+(result.added+result.updated)+" 条，请重试":"导入完成：新增 "+result.added+" 条，更新 "+result.updated+" 条";
     var skipped=result.invalid+result.older+result.deleted;
     if(skipped) msg+="，跳过 "+skipped+" 条";
@@ -4459,7 +4615,7 @@ function sanitizeImportedSettings(raw){
   if(typeof raw.semesterName==="string") state.settings.semesterName=raw.semesterName.slice(0,40);
   if(Number.isFinite(+raw.lastExport)) state.settings.lastExport=+raw.lastExport;
 }
-function backupPayload(){ return {version:2,priorityModel:2,appVersion:APP_VERSION,exportedAt:new Date().toISOString(),settings:state.settings,tasks:state.tasks,personal:Personal.exportData()}; }
+function backupPayload(){ return {version:2,priorityModel:2,appVersion:APP_VERSION,exportedAt:new Date().toISOString(),settings:state.settings,tasks:state.tasks,personal:Personal.exportData(),todos:todosExportData()}; }
 function copyText(str,ok,fail){
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(str).then(ok,fail);
@@ -4564,7 +4720,13 @@ async function boot(){
 }
 if(typeof document!=="undefined" && document.getElementById) boot();
 setInterval(refreshToday, 60000);
-document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
+setInterval(function(){
+  if(todosPrune() && state.view==="todos") todoRerender();
+}, 30000);
+document.addEventListener("keydown", function(ev){
+  if(ev.key==="Enter" && ev.target && ev.target.id==="todoInput"){ ev.preventDefault(); addTodoFromInput(); }
+});
+document.addEventListener("visibilitychange", function(){ if(!document.hidden){ refreshToday(); if(todosPrune() && state.view==="todos") todoRerender(); } });
 window.addEventListener("focus", refreshToday);
 /* 2.2 端侧小模型 mini：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯守卫
    3.3.2：加载失败或加载到旧版本时，自动带时间戳重试一次（绕过 HTTP/SW 缓存） */

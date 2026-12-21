@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日格 Argus 3.3 浏览器端到端检查（Playwright + 无头 Chromium）。
+"""日格 Argus 3.4 浏览器端到端检查（Playwright + 无头 Chromium）。
 运行：python3 tests/e2e_browser.py
 说明：脚本自带本地静态服务器，不依赖外部网络；仅验证界面主流程，不写入用户数据。
 """
@@ -47,7 +47,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.3.2" in body and "3.3.2" in body and "mini" in body, "设置页显示 V3.3.2 / 阿耳戈斯 3.3.2 / mini", body[:160])
+        check("V3.4.0" in body and "3.4.0" in body and "mini" in body, "设置页显示 V3.4.0 / 阿耳戈斯 3.4.0 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -235,6 +235,68 @@ def main():
         check(sh_after["clauses"] == 0, "清空影子记录生效", sh_after)
         pg.locator('.sclose[data-act="closeSheet"]').first.click()
         pg.wait_for_timeout(120)
+
+        # 5.8) 待办清单：入口在输入左侧、回车添加、空心圆点、点击变灰划掉、删除、备份携带、早 8 点清理
+        pg.locator('[data-act="backHome"]').first.click()
+        pg.wait_for_timeout(180)
+        bottom_acts = pg.evaluate("Array.from(document.querySelectorAll('.bottom [data-act]')).map(function(x){return x.getAttribute('data-act');})")
+        check(bottom_acts == ["openTodos", "openPaste"], "主页底部：待办按钮在输入左侧", bottom_acts)
+        pg.locator('[data-act="openTodos"]').first.click()
+        pg.wait_for_timeout(200)
+        check(pg.locator("#todoInput").count() == 1, "点击待办进入待办页面")
+        check(pg.locator("#todoInput").evaluate("el => document.activeElement === el"), "待办页自动聚焦输入框")
+        pg.fill("#todoInput", "买牛奶")
+        pg.keyboard.press("Enter")
+        pg.wait_for_timeout(150)
+        pg.fill("#todoInput", "给娃买奶粉")
+        pg.locator('[data-act="addTodo"]').click()
+        pg.wait_for_timeout(150)
+        todo_texts = pg.locator("#todoList .todo-text").all_text_contents()
+        check(todo_texts == ["买牛奶", "给娃买奶粉"], "待办：回车与添加按钮都能新增", todo_texts)
+        check(pg.locator("#todoList .todo-item").count() == 2 and pg.locator("#todoList .todo-circle").count() == 2, "每条待办前有空心圆点")
+        circle_css = pg.locator("#todoList .todo-circle").first.evaluate("el => { var c = getComputedStyle(el); return {r: c.borderRadius, bw: c.borderTopWidth, bg: c.backgroundColor}; }")
+        check(circle_css["r"] == "50%" and circle_css["bw"] != "0px" and circle_css["bg"] in ("rgba(0, 0, 0, 0)", "transparent"),
+              "圆点为空心（圆边框、无填充）", circle_css)
+        # 点击第一条：变灰并划掉
+        pg.locator("#todoList .todo-item").first.click()
+        pg.wait_for_timeout(150)
+        first_cls = pg.locator("#todoList .todo-item").first.get_attribute("class")
+        deco = pg.locator("#todoList .todo-text").first.evaluate("el => { var c = getComputedStyle(el); return {line: c.textDecorationLine, color: c.color}; }")
+        check("done" in first_cls and "line-through" in deco["line"], "点击待办后变灰并加删除线", (first_cls, deco))
+        undone_css = pg.locator("#todoList .todo-item").nth(1).locator(".todo-text").evaluate("el => getComputedStyle(el).textDecorationLine")
+        check(undone_css == "none", "未点击的待办不受影响", undone_css)
+        # 备份载荷包含待办
+        bj2 = json.loads(pg.evaluate("JSON.stringify(backupPayload())"))
+        check([x.get("text") for x in bj2.get("todos", [])] == ["买牛奶", "给娃买奶粉"] and bj2["todos"][0].get("done") is True,
+              "备份载荷包含待办与完成状态", bj2.get("todos"))
+        # 删除第二条
+        pg.locator("#todoList .todo-item").nth(1).locator('[data-act="delTodo"]').click()
+        pg.wait_for_timeout(150)
+        check(pg.locator("#todoList .todo-text").all_text_contents() == ["买牛奶"], "待办可单条删除", pg.locator("#todoList .todo-text").all_text_contents())
+        # 早 8 点自动清理：把 doneAt 改到昨天上午 9 点（其后的 8 点已过），重新加载后应被清掉
+        pg.evaluate("""() => {
+            var d = JSON.parse(localStorage.getItem('rige_todos_v1'));
+            var y = new Date(); y.setDate(y.getDate() - 2); y.setHours(9, 0, 0, 0);
+            d.items.forEach(function(x){ if(x.done){ x.doneAt = y.getTime(); } });
+            localStorage.setItem('rige_todos_v1', JSON.stringify(d));
+        }""")
+        pg.reload()
+        pg.wait_for_function("window.ArgusModel && ArgusModel.isReady()", timeout=5000)
+        pg.wait_for_timeout(300)
+        pg.locator('[data-act="openTodos"]').first.click()
+        pg.wait_for_timeout(200)
+        after_prune = pg.locator("#todoList .todo-text").all_text_contents()
+        check(after_prune == [], "过期的已划掉待办在下次早上 8 点后被自动清除", after_prune)
+        # 清理时间点语义：7:59 完成 → 当天 8:00 清；8:01 完成 → 次日 8:00 清
+        nt = pg.evaluate("""() => {
+            var a = new Date(); a.setHours(7, 59, 0, 0);
+            var b = new Date(); b.setHours(8, 1, 0, 0);
+            var ca = todoNextClearTs(a.getTime()), cb = todoNextClearTs(b.getTime());
+            return {a: new Date(ca).getHours(), b: new Date(cb).getHours(), bDay: new Date(cb).getDate() !== b.getDate()};
+        }""")
+        check(nt["a"] == 8 and nt["b"] == 8 and nt["bDay"], "清理时间语义：完成后的下一个早 8:00", nt)
+        pg.locator('[data-act="backHome"]').first.click()
+        pg.wait_for_timeout(150)
 
         # 6) 全流程无 JS 报错
         check(len(errs) == 0, "全流程无页面错误", errs[:3])

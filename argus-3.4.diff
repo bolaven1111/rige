@@ -1,6 +1,36 @@
 --- /tmp/rige-base/index.html
 +++ index.html
-@@ -312,6 +312,17 @@
+@@ -189,6 +189,29 @@
+ .btn.composer{width:auto;min-width:0;padding:0 20px;height:50px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 4px 18px rgba(20,24,40,.10);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:550;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+ .btn.composer:active{transform:scale(.965);box-shadow:0 2px 8px rgba(20,24,40,.08)}
+ .btn.composer>.ic{font-size:21px;color:#4A4A4F}
++.bottom{gap:10px;align-items:center}
++.btn.composer.todo-entry{padding:0 18px}
++/* ===== 待办清单 ===== */
++.todo-page{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:2px 16px 12px}
++.todo-inputbar{display:flex;gap:8px;align-items:center;margin-bottom:8px}
++.todo-input{flex:1 1 auto;min-width:0;height:44px;border:1px solid var(--line);border-radius:13px;background:#fff;padding:0 13px;font-size:15px;color:var(--ink);font-family:inherit;outline:none;box-shadow:0 1px 2px rgba(20,24,40,.03)}
++.todo-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--accent-soft)}
++.todo-input::placeholder{color:#B0B0B5}
++.todo-add{height:44px;padding:0 16px;flex:0 0 auto}
++.todo-hint{font-size:11px;color:var(--muted);margin:0 3px 10px;line-height:1.5}
++.todo-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:20px}
++.todo-item{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 10px 13px 12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(20,24,40,.03);cursor:pointer;transition:background .15s ease,opacity .15s ease}
++.todo-item:active{background:#FAFAFC}
++.todo-circle{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:1.8px solid #B6B6BE;margin-top:0;box-sizing:border-box;position:relative;transition:border-color .15s ease,background .15s ease}
++.todo-text{flex:1 1 auto;min-width:0;font-size:15px;line-height:20px;color:var(--ink);word-break:break-word;transition:color .15s ease}
++.todo-x{flex:0 0 auto;width:28px;height:28px;margin:-4px -2px -4px 0;border:0;background:transparent;color:#C2C2C7;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
++.todo-x:active{background:#F2F2F6;color:#8E8E93}
++.todo-item.done{background:#F0F0F3;border-color:#ECECF0;box-shadow:none}
++.todo-item.done .todo-circle{border-color:#C2C2C7}
++.todo-item.done .todo-circle{border-color:#BDBDC4}
++.todo-item.done .todo-text{color:#9A9AA0;text-decoration:line-through;text-decoration-color:#8E8E93;text-decoration-thickness:1.5px}
++.todo-count{margin-left:auto;font-size:12px;color:var(--muted)}
++.todo-empty{text-align:center;padding:48px 10px;font-size:13px;line-height:1.8;background:transparent}
+ 
+ .backdrop{background:rgba(0,0,0,.18)}
+ .sheet{background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -10px 36px rgba(20,24,40,.10);padding:8px 16px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}
+@@ -312,6 +335,17 @@
    .quick-menu{right:max(16px,calc(50% - 360px))}
    .calcell{min-height:64px}
  }
@@ -18,7 +48,7 @@
  </style>
  </head>
  <body>
-@@ -321,7 +332,7 @@
+@@ -321,7 +355,7 @@
  <div id="toast" class="toast"></div>
  <script>
  /* ================= PARSER START =================
@@ -27,7 +57,7 @@
       S0 规范化与通用工具   normalizeText / stripListNo / 日期与中文数字工具
       S1 要素抽取          parseDate / parseTime / parseTimeRange / parsePlace / categoryOf
       S2 标题提炼          findObj / objAllowed / titleOf / cleanSegment
-@@ -349,7 +360,7 @@
+@@ -349,7 +383,7 @@
  ];
  var VERB = [
  ["提交","交"],["上交","交"],["报送","交"],["上报","交"],["交","交"],
@@ -36,7 +66,7 @@
  ["收齐","收"],["收集","收"],["收","收"],["批改","改"],["统计","统计"],
  ["参加","参加"],["出席","出席"],["前往","去"],["抵达","到"],["到","到"],["去","去"],["开会","开"],["打印","打印"],["复印","复印"],
  ["上传","传"],["审核","审"],["填报","填"],["检查","查"],["安排","排"],
-@@ -407,6 +418,54 @@
+@@ -407,6 +441,54 @@
      if(d2.getTime() < base.getTime()-180*864e5) d2.setFullYear(d2.getFullYear()+1);
      return {date:d2,text:m[0]};
    }
@@ -91,7 +121,7 @@
    m = str.match(/(上上(?:个)?(?:周|星期|礼拜)|上(?:个)?(?:周|星期|礼拜)|下下(?:个)?(?:周|星期|礼拜)|下(?:个)?(?:周|星期|礼拜)|本(?:个)?(?:周|星期|礼拜)|这(?:个)?(?:周|星期|礼拜)|周|星期|礼拜)\s*([一二三四五六日天])/);
    if(m){
      var pre=m[1].replace(/个/g,""), ch=m[2];
-@@ -428,6 +487,12 @@
+@@ -428,6 +510,12 @@
      if(weekendOff===0 && base.getDay()===0) weekendTarget=dayAdd(weekendTarget,1);
      return {date:weekendTarget,text:m[0]};
    }
@@ -104,7 +134,7 @@
    m = str.match(/(下下个?月|上上个?月|下个?月|上个?月|本个?月|这个?月)\s*(月底|月末|月尾|底|末|尾|月初|月头|初|头)/);
    if(m){
      var moff = m[1].indexOf("下下")===0 ? 2 : (m[1].indexOf("上上")===0 ? -2 : (m[1].indexOf("下")===0 ? 1 : (m[1].indexOf("上")===0 ? -1 : 0)));
-@@ -537,14 +602,18 @@
+@@ -537,14 +625,18 @@
    s=s.split(/(?:参加对象|参会人员|参加人员|主题|内容|议程|备注|费用)\s*:/)[0].trim();
    var par=s.match(/[（(]([^）)]*(?:楼|室|厅|馆|场|校区|学校)[^）)]*)[）)]/);
    if(par && par[1]) s=par[1].trim();
@@ -125,7 +155,7 @@
    var cm=s.match(/(.{2,}?)(?:参加|出席|观摩|监考|开会|开教研会|开教研|开家长会|开班会|开年级家长会|开学|开展|组织|值日|上课|教研(?!中心|室|组|所|院|部)|培训(?!中心|学校|学院|基地|部|处)|活动(?!中心|室|厅|馆|场|基地|广场|营)|试讲|说课|朗读|阅读|读|念|讲|汇报|展示|执教|分享|发言|过一遍|过一下|过|交|提交|上交|做|写|复查|体检(?![中心医院])|洗牙|看牙|补牙|取药|买菜|吃饭|接孩子|取快递|保养|办房产证|办停车位|陪|送教|报到|集合|集中|出发|运动会|带队|听课|听[^，,。；;]{0,12}课|和朋友|和家人|玩|拿|打(?=疫苗|十三价|五联|流感)|洗澡|晒太阳|游泳|野餐|拍照|拍全家福|洗车|理发|办护照|推婴儿车)/);
    if(cm) s=cm[1].trim();
    s=s.split(/(?:早上|上午|中午|下午|晚上|傍晚|凌晨|今天|明天|后天|昨天|前天|周[一二三四五六日天]|星期[一二三四五六日天]|礼拜[一二三四五六日天]|\d{1,2}[:：]\d{2}|\d{1,2}\s*点|[一二两三四五六七八九十]{1,2}\s*点|之前|以前)/)[0].trim();
-@@ -553,7 +622,7 @@
+@@ -553,7 +645,7 @@
    if(s.length<2) return "";
    if(/^[\d:：点半前后\s]+$/.test(s)) return "";
    if(/^(?:打(?:十三价|五联|流感|疫苗)|洗车|理发|办护照|把电充|将电充)/.test(s)) return "";
@@ -134,7 +164,7 @@
    if(/^(试试|尝尝|看看|回复|后面|大家|自己|相关|全体|各班|老师|同学|家长|通知)$/.test(s)) return "";
    return s;
  }
-@@ -567,7 +636,7 @@
+@@ -567,7 +659,7 @@
    if(m){ var ps=cleanPlace(m[1]); if(ps) return ps; }
    m=str.match(/在([^，,。；;\n]{2,30}?)(?=开会|召开|举行|开教研会|开教研|开家长会|开班会|开年级家长会|开学|开展|组织|值日|参加|出席|集合|集中|进行|报到|上课|教研|培训|活动|升旗|体检|复查|试讲|说课|朗读|阅读|读|念|听|讲|汇报|展示|执教|分享|发言|过一遍|过一下|过|交|提交|做|写|取药|拿|听课|玩)/);
    if(m){ var p2=cleanPlace(m[1]); if(p2) return p2; }
@@ -143,7 +173,7 @@
    if(m){ var pEvent=cleanPlace(m[1]); if(pEvent) return pEvent; }
    m=str.match(/(?:到|去|前往|抵达|赶到)([^，,。；;\n]{2,30})/);
    if(m){ var p3=cleanPlace(m[1]); if(p3) return p3; }
-@@ -581,14 +650,16 @@
+@@ -581,14 +673,16 @@
    /* “还是在妇幼保健院”“在郊野公园”这类独立地点补述。 */
    m=str.match(/(?:还是(?:上次那个)?|还是在(?:上次那个)?|还在|在)\s*([^，,。；;\n]{2,20}?(?:医院|保健院|公园|中心|酒店|工作室|饭店|餐厅|校区|学校|车站|码头|地库))(?=\s*$|[，,。；;])/);
    if(m){ var pin=cleanPlace(m[1]); if(pin) return pin; }
@@ -162,7 +192,7 @@
    var duePre=/(之前|以前|截止|请于|务必在|放学前|下班前|课前|会前|前完成|前交|前上交|前提交|前上报|前报送|前收齐|前报到|前签到|前集合|前到达)/.test(str) ||
        /(?:\d{1,2}[:：]\d{2}|\d{1,2}\s*点|\d{1,2}月\d{1,2}[日号]?|今天|明天|后天|本周[一二三四五六日天]|下周[一二三四五六日天]|周[一二三四五六日天])\s*前/.test(str);
    var arrivalDeadline=/(前报到|前签到|前集合|前到达)/.test(str);
-@@ -623,8 +694,8 @@
+@@ -623,8 +717,8 @@
  }
  function categoryOf(s){
    s=String(s||"");
@@ -173,7 +203,7 @@
    var study=/(教研|研训|研修|培训|进修|听课|听[^，,。；;]{0,10}课|观摩|公开课|课题|磨课|评课|集体备课|研讨|论坛|讲座|外出学习|业务学习|政治学习|参观|访学|送教|支教|监考|研究课)/;
    var offsite=/(外校|其他学校|兄弟学校|教育学院|教师发展中心|教师进修学校|区教育局|教育局|教研室|教研中心|会场|礼堂|报告厅|少年宫)/;
    var goSchool=/(到|去|前往|抵达|赶到)[^，,。；;]{0,12}(小学|中学|幼儿园|学院|校区)/;
-@@ -634,8 +705,8 @@
+@@ -634,8 +728,8 @@
    if(/(教材|教辅).*(征订|订购)/.test(s)) return "材料";
    if(/(?:发送到[^，,。；;]{0,30}邮箱|报送至)/.test(s) && /(报名表|材料|表格|登记表|名单)/.test(s)) return "材料";
    if(personalStrong.test(s) && !/(家长会|班级|学生|学校|班主任|教研|培训|研学)/.test(s)) return "个人";
@@ -184,7 +214,7 @@
    var studyStrong=/(教研|研训|培训|进修|听课|观摩|公开课|课题|磨课|评课|研讨|论坛|讲座|送教|支教|监考|研究课|政治学习)/;
    if(classStrong.test(s) && !studyStrong.test(s)) return "班务";
    if(study.test(s) || offsite.test(s) || goSchool.test(s)) return "进修";
-@@ -648,23 +719,40 @@
+@@ -648,23 +742,40 @@
    var t=cleanSegment(s).replace(/@所有人|@全体成员/g,"")
      .replace(/^(?:对了[，,]?\s*)?(?:老婆|老公)(?:提醒我|说)?\s*[:：,，]?\s*/,"")
      .replace(/^(?:对了|那个那个|那个|嗯|啊)[，,：:]?\s*/,"")
@@ -229,7 +259,7 @@
      .replace(/[，,。；;：:、\s“”"'（）()《》【】]/g,"");
    if(t.length>(maxLen||12)) t=t.slice(0,maxLen||12);
    return t;
-@@ -724,10 +812,34 @@
+@@ -724,10 +835,34 @@
      return t||"通知";
    }
    var titleSrc=spokenTitleSource(s);
@@ -265,7 +295,7 @@
    if(best){
      var idx=objSrc.indexOf(best[0]);
      var verb=null, vpos=-1, vlen=0;
-@@ -739,7 +851,44 @@
+@@ -739,7 +874,44 @@
        if(term.length===1 && /[获到集成拾]/.test(objSrc.charAt(p+1))) continue;
        if(p>vpos || (p===vpos && term.length>vlen)){ vpos=p; vlen=term.length; verb=VERB[j][1]; }
      }
@@ -310,7 +340,7 @@
      if(tt.length>12) tt=tt.slice(0,12);
      if(tt.length>=2) return tt;
    }
-@@ -754,12 +903,14 @@
+@@ -754,12 +926,14 @@
    s=stripListNo(s);
    s=s.replace(/@所有人|@全体成员/g," ");
    s=s.replace(/^(?:提醒一下|通知一下|通知|提醒)\s*[:：,，]\s*/,"");
@@ -328,7 +358,7 @@
    s=s.replace(/[，,]\s*(?:收到请回复|请回复|收到回复|谢谢配合|谢谢大家|谢谢)[。；;]?.*$/,"");
    s=s.replace(/[。；;]\s*(?:收到请回复|请回复|收到回复|谢谢配合|谢谢大家|谢谢)[。；;]?.*$/,"");
    s=s.replace(/^[，,。；;、\s]+/,"").replace(/[，,。；;、\s]+$/,"").trim();
-@@ -769,7 +920,7 @@
+@@ -769,7 +943,7 @@
  /* 2.0：口语任务不再要求先命中学校对象词典。动作词提供“可执行”信号，
     时间、第二人称、祈使语气提供“现在需要记下来”的意图信号；二者同时满足才放行，
     避免把“今天会翻身了”“随便你定”等聊天内容变成任务。 */
@@ -337,7 +367,7 @@
  function hasLifeIntent(s){
    return /(?:你|您|请|记得|别忘|别又忘|需要|抓紧|提前|务必|把|一下|一趟|记得说|的话|那天|该|要|回来|下班|出门|之前|以前|哪天|有空)/.test(s);
  }
-@@ -801,11 +952,32 @@
+@@ -801,11 +975,32 @@
    }
    return parseDate(s,base);
  }
@@ -371,7 +401,7 @@
    // “另行通知/等通知”只在整句没有可执行内容时才是否定；
    // “本周五前完成听课记录，提交方式另行通知”仍应留下主任务。
    if(/(另行通知|等通知|待定)/.test(s) && !/(请于|之前|以前|截止|完成|提交|上交|报名|缴费|准备|收齐)/.test(s)) return false;
-@@ -847,6 +1019,534 @@
+@@ -847,6 +1042,534 @@
    if(/(开会|集中|报到|值日|监考|体检|复查|买菜|接孩子|取快递|保养车|办房产证|看班|看操)/.test(s)) return true;
    return false;
  }
@@ -906,7 +936,7 @@
  function isNotice(t){
    t=normalizeText(t);
    var labels=["会议时间","活动时间","时间","地点","对象","内容","议程","备注","参会人员","参加人员","主题","主持人","会议地点"];
-@@ -904,6 +1604,9 @@
+@@ -904,6 +1627,9 @@
    }
    var cat=categoryOf(rawTitle+" "+content+" "+t);
    var title=titleOf("",{noticeTitle:rawTitle});
@@ -916,7 +946,7 @@
    var anchor=decideAnchor((rawTitle||"")+" "+(content||"")+" "+(timeLine||""),{place:place,time:tm});
    var noteParts=[];
    if(contentLines.length) noteParts.push("内容：\n"+contentLines.join("\n"));
-@@ -1014,6 +1717,10 @@
+@@ -1014,6 +1740,10 @@
    if(!prev || !x) return false;
    var s=String(x.raw||"").replace(/\s/g,"");
    var datesCompatible=!prev.date || !x.date || prev.date===x.date;
@@ -927,7 +957,7 @@
    if((/聚餐/.test(prev.raw)&&/订.*包间/.test(x.raw)) || (/停车场预约/.test(prev.raw)&&/操作/.test(x.raw)) || (/放票/.test(prev.raw)&&/抢/.test(x.raw))) return true;
    if(/^(?:地点|地址|会议地点|活动地点)\s*:/.test(s)) return datesCompatible;
    if(isPrevTaskCompanion(s) && datesCompatible) return true;
-@@ -1030,7 +1737,11 @@
+@@ -1030,7 +1760,11 @@
    var arr=[];
    for(var i=0;i<res.length;i++){
      if(isLeadToNextTask(res[i].raw) && i+1<res.length){
@@ -939,7 +969,7 @@
        continue;
      }
      arr.push(res[i]);
-@@ -1108,6 +1819,9 @@
+@@ -1108,6 +1842,9 @@
      if(t.date && buf.length){
        var pre=buf.map(function(b){return b.raw;}).join("；");
        t.note=t.note?pre+"；"+t.note:pre;
@@ -949,7 +979,7 @@
        buf=[];
      }
      out2.push(t);
-@@ -1124,7 +1838,11 @@
+@@ -1124,7 +1861,11 @@
    text=text.replace(/(?:那个)+[^，,。；]{0,12}[，,]\s*不对[，,]\s*/,"");
    text=text.replace(/[^，,。；]{1,24}[，,]\s*不对[，,]\s*([^，,。；]+)/g,"$1");
    /* 两个并列预约事项共享日期：“疫苗和保养都约在后天”。 */
@@ -962,7 +992,7 @@
    /* 无标点语音长句：完成的动作与下一时段之间补边界。 */
    if(!/[，,。；;\n]/.test(text) && text.length>30){
      text=text.replace(/((?:打完|开完|做完|吃完|买完)(?:以后|后))/g,"$1；");
-@@ -1141,8 +1859,8 @@
+@@ -1141,8 +1882,8 @@
    rawSegs.forEach(function(seg){
      seg=seg.trim(); if(!seg) return;
      var hasWhen=!!(parseDate(seg,base).date || parseTime(seg));
@@ -973,7 +1003,7 @@
      if(whenOnly || (pending && placeOnly)){
        pending = pending ? pending+"，"+seg : seg;
        return;
-@@ -1165,7 +1883,7 @@
+@@ -1165,7 +1906,7 @@
      s.split(/；|;/).forEach(function(part){
        part.split(/(?:另外|还有|顺便|同时|此外|然后|接着|随后|之后再)/).forEach(function(x){
          var v=x.replace(/^[，,、\s]+/,"").trim();
@@ -982,7 +1012,7 @@
          if(v && conjPending){ v=conjPending+"，"+v; conjPending=""; }
          if(v && v!==part && v.length<=20 && /^(?:买|订|预约|取|拿|带|交|提交|准备|整理|充电)/.test(v) && LIFE_ACTION.test(v) && !hasLifeIntent(v)) v="你"+v;
          if(v) segs2.push(v);
-@@ -1178,10 +1896,16 @@
+@@ -1178,10 +1919,16 @@
      if(parts.length<=1){ out.push(s); return; }
      /* 完整任务后的连续简短动作是并列枚举，直接保留各分句。
         其他逗号句仍走原有判断，避免把说明与准备工作拆碎。 */
@@ -1002,7 +1032,7 @@
        var hasDate=!!parseDate(p,base).date;
        var hasTime=!!parseTime(p);
        // “请家长安排时间参加”“参会教师9点前报到”是主事件的附属说明，
-@@ -1192,20 +1916,33 @@
+@@ -1192,20 +1939,33 @@
           不是第二张卡；以期限开头的短从句并回当前任务。 */
        var deadlineCont=hasDate && !!cur && /^(?:你)?(?:把)?(?:大后天|后天|明天|今天|今晚|(?:本|这|下)?周[一二三四五六日天]|\d{1,2}月\d{1,2}[日号]?|\d{1,2}[日号])\s*(?:之前|以前|前)\s*(?:下单|搞定|给我|给你|寄出去|取回来|办好|操作)/.test(p);
        if(deadlineCont){ cur=cur+"，"+p; curHasWhen=true; return; }
@@ -1043,7 +1073,7 @@
        }
        if(hasDate || hasTime) curHasWhen=true;
      });
-@@ -1227,7 +1964,9 @@
+@@ -1227,7 +1987,9 @@
          return;
        }
      }
@@ -1054,7 +1084,7 @@
        // 截止日期单独成句时，粘回上一张卡，而不是生成一张只有日期的空卡。
        var dl=parseDate(s,base), dlt=parseTime(s);
        if((dl.date || dlt) && /(截止|之前|以前|前)/.test(s) && res.length){
-@@ -1238,6 +1977,8 @@
+@@ -1238,6 +2000,8 @@
          if(prevDl.raw.indexOf(s)<0) prevDl.raw=prevDl.raw+"，"+s;
          return;
        }
@@ -1063,7 +1093,7 @@
        return;
      }
      var key=s.replace(/\s/g,"");
-@@ -1264,7 +2005,10 @@
+@@ -1264,7 +2028,10 @@
      var place=parsePlace(s);
      var anchor=decideAnchor(s,{place:place,time:tm});
      var cat=categoryOf(s);
@@ -1074,7 +1104,7 @@
      var now=Date.now();
      res.push({
        id:uid(), title:title, raw:s, note:"", agenda:[],
-@@ -1273,6 +2017,10 @@
+@@ -1273,6 +2040,10 @@
        leadDays:null, repeat:null, source:"parsed", relevant:true, reference:false,
        batchId:"", createdAt:now, updatedAt:now
      });
@@ -1085,7 +1115,7 @@
    });
    res=mergeTaskFragments(res,base);
    res=mergeClauseTasks(res);
-@@ -1283,7 +2031,13 @@
+@@ -1283,7 +2054,13 @@
    res.forEach(function(x){ x.batchId=batch; });
    return res;
  }
@@ -1099,7 +1129,7 @@
    var t=normalizeText(text);
    if(!t) return [];
    var contentLabel=/(?:内容|议程)\s*:/.test(t);
-@@ -1292,6 +2046,128 @@
+@@ -1292,6 +2069,128 @@
    if(isNotice(t) || numberedContent) return parseNotice(t, base, settings);
    return parseMulti(t, base, settings);
  }
@@ -1228,7 +1258,7 @@
  function taskClauseCount(text, base){
    var t=normalizeText(text);
    var raw=[];
-@@ -1354,8 +2230,508 @@
+@@ -1354,8 +2253,508 @@
    {id:"R061",stage:"S6",fn:"parseAll",what:"对外唯一入口",cases:"全部",since:"1.0"},
    {id:"R062",stage:"S6",fn:"parseMulti",what:"口语自我纠正、并列事项共享日期展开",cases:"life_mx.json",since:"2.0"},
    {id:"R063",stage:"S6",fn:"parseMulti/isCompactIndependentAction",what:"无标点长句补边界；连续省略日期的生活及学校紧凑动作枚举拆分为多任务",cases:"life_*.json; cases_multitask_regression.json",since:"2.0.1"},
@@ -1738,19 +1768,19 @@
  /* ================= PARSER END ================= */
  </script>
  <script>
-@@ -1473,8 +2849,9 @@
+@@ -1473,8 +2872,9 @@
    catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
  }
  
 -var APP_VERSION = "V2.0.5";
 -var ARGUS_VERSION = "2.0.4";
-+var APP_VERSION = "V3.3.2";
-+var ARGUS_VERSION = "3.3.2";
++var APP_VERSION = "V3.4.0";
++var ARGUS_VERSION = "3.4.0";
 +var ARGUS_MODEL_VERSION = "argus-mini-0.4";
  var state = {
    view:"home",
    quickMenu:false,
-@@ -1484,6 +2861,7 @@
+@@ -1484,6 +2884,7 @@
    drafts:null,
    draftSel:[],
    parseText:"",
@@ -1758,7 +1788,16 @@
    editor:null,
    bb:null,
    manual:null,
-@@ -1532,10 +2910,21 @@
+@@ -1525,17 +2926,29 @@
+     plus:'<path d="M12 5v14M5 12h14"></path>',
+     rotate:'<path d="M4 4v6h6M5.5 15a7 7 0 1 0 .5-7L4 10"></path>',
+     arrow:'<path d="M5 12h14M13 6l6 6-6 6"></path>',
+-    today:'<circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>'
++    today:'<circle cx="12" cy="12" r="7"></circle><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>',
++    todo:'<circle cx="12" cy="12" r="8.5"></circle><path d="M8.3 12.2l2.5 2.5 4.9-5.2"></path>'
+   };
+   return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="font-size:'+(size||20)+'px">'+(p[name]||p.more)+'</svg>';
+ }
  function toast(msg){
    var el=document.getElementById("toast");
    if(!el) return;
@@ -1780,7 +1819,137 @@
  function fmtMD(d){ return (d.getMonth()+1)+"月"+d.getDate()+"日"; }
  function weekInfo(d){
    var baseYMD=state.settings.weekOneMonday;
-@@ -1715,9 +3104,16 @@
+@@ -1584,6 +2997,121 @@
+   var d=new Date(ds+"T00:00:00");
+   return d.getDay()===0 || d.getDay()===6;
+ }
++/* ===== 待办清单（纯本机）：划掉的事项在下一个早上 08:00 自动清理 ===== */
++var TODO_KEY="rige_todos_v1";
++var _todoMem=null;
++function todoNextClearTs(ts){
++  var d=new Date(ts||Date.now());
++  var c=new Date(d.getFullYear(),d.getMonth(),d.getDate(),8,0,0,0);
++  if(c.getTime()<=d.getTime()) c.setDate(c.getDate()+1);
++  return c.getTime();
++}
++function todosLoad(){
++  var d=null;
++  try{ var raw=localStorage.getItem(TODO_KEY); if(raw) d=JSON.parse(raw); }catch(e){}
++  if(!d || typeof d!=="object" || !Array.isArray(d.items)) d={v:1,items:(_todoMem&&Array.isArray(_todoMem.items))?_todoMem.items:[]};
++  d.items=d.items.filter(function(x){ return x && typeof x.text==="string" && x.text.trim(); });
++  _todoMem=d;
++  return d;
++}
++function todosSave(d){
++  _todoMem=d;
++  try{ localStorage.setItem(TODO_KEY,JSON.stringify(d)); }catch(e){}
++}
++function todosPrune(){
++  var d=todosLoad(), now=Date.now(), keep=[], changed=false;
++  for(var i=0;i<d.items.length;i++){
++    var it=d.items[i];
++    if(it.done && todoNextClearTs(it.doneAt||it.createdAt||now)<=now){ changed=true; continue; }
++    keep.push(it);
++  }
++  if(changed){ d.items=keep; todosSave(d); }
++  return changed;
++}
++function todoAdd(text){
++  text=String(text||"").trim().slice(0,120);
++  if(!text) return null;
++  var d=todosLoad();
++  var it={id:"td_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6),text:text,done:false,doneAt:null,createdAt:Date.now()};
++  d.items.push(it); todosSave(d);
++  return it;
++}
++function todoToggle(id){
++  var d=todosLoad();
++  for(var i=0;i<d.items.length;i++){
++    if(d.items[i].id===id){
++      d.items[i].done=!d.items[i].done;
++      d.items[i].doneAt=d.items[i].done?Date.now():null;
++      todosSave(d);
++      return d.items[i];
++    }
++  }
++  return null;
++}
++function todoDelete(id){
++  var d=todosLoad(), keep=[], found=false;
++  for(var i=0;i<d.items.length;i++){
++    if(d.items[i].id===id){ found=true; continue; }
++    keep.push(d.items[i]);
++  }
++  if(found){ d.items=keep; todosSave(d); }
++  return found;
++}
++function todosExportData(){
++  var d=todosLoad(); todosPrune(); d=todosLoad();
++  return d.items.map(function(x){ return {id:x.id,text:x.text,done:!!x.done,doneAt:x.doneAt||null,createdAt:x.createdAt||Date.now()}; });
++}
++function todosImportData(arr){
++  if(!Array.isArray(arr)) return 0;
++  var d=todosLoad(), byId={}, added=0;
++  d.items.forEach(function(x){ byId[x.id]=x; });
++  arr.slice(0,500).forEach(function(raw){
++    if(!raw || typeof raw!=="object") return;
++    var text=String(raw.text||"").trim().slice(0,120);
++    if(!text) return;
++    var id=(typeof raw.id==="string"&&raw.id.trim())?raw.id.trim().slice(0,80):("td_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,6));
++    if(byId[id]) return;
++    byId[id]={id:id,text:text,done:!!raw.done,doneAt:(raw.done&&Number.isFinite(+raw.doneAt))?+raw.doneAt:null,createdAt:Number.isFinite(+raw.createdAt)?+raw.createdAt:Date.now()};
++    d.items.push(byId[id]); added++;
++  });
++  if(added){ todosSave(d); todosPrune(); }
++  return added;
++}
++function renderTodos(){
++  todosPrune();
++  var items=todosLoad().items;
++  var active=items.filter(function(x){ return !x.done; }).length;
++  var body=items.length?items.map(function(it){
++    return '<div class="todo-item'+(it.done?" done":"")+'" data-act="toggleTodo" data-id="'+esc(it.id)+'" role="checkbox" aria-checked="'+(it.done?"true":"false")+'">'
++      +'<span class="todo-circle" aria-hidden="true"></span>'
++      +'<span class="todo-text">'+esc(it.text)+'</span>'
++      +'<button class="todo-x" data-act="delTodo" data-id="'+esc(it.id)+'" aria-label="删除待办" title="删除待办">'+icon("close",15)+'</button>'
++      +'</div>';
++  }).join(""):'<div class="empty todo-empty">还没有待办<br>在上面输入一件小事，回车就记下</div>';
++  return '<div class="nav"><button class="icon-btn back" data-act="backHome" aria-label="返回主页" title="返回主页">'+icon("back",25)+'</button><span class="nt">待办</span><span class="todo-count">'+(active?("未完成 "+active):"")+'</span></div>'
++    +'<div class="todo-page">'
++      +'<div class="todo-inputbar"><input id="todoInput" class="todo-input" type="text" maxlength="120" placeholder="输入待办事项，比如：买牛奶" autocomplete="off" enterkeyhint="done" aria-label="待办事项"><button class="mini primary todo-add" data-act="addTodo">添加</button></div>'
++      +'<div class="todo-hint">点一下事项会变灰并划掉；已划掉的事项每天早 8:00 自动消失。</div>'
++      +'<div class="todo-list" id="todoList">'+body+'</div>'
++    +'</div>';
++}
++function todoRerender(){
++  var list=document.getElementById("todoList");
++  var top=list?list.scrollTop:0;
++  render();
++  var nl=document.getElementById("todoList"); if(nl) nl.scrollTop=top;
++}
++function addTodoFromInput(){
++  var ta=document.getElementById("todoInput"); if(!ta) return false;
++  var txt=ta.value.trim();
++  if(!txt){ toast("先写点待办内容"); ta.focus(); return false; }
++  todoAdd(txt);
++  ta.value="";
++  render();
++  var nl=document.getElementById("todoList"); if(nl) nl.scrollTop=nl.scrollHeight;
++  var ni=document.getElementById("todoInput"); if(ni) ni.focus();
++  return true;
++}
+ function renderHome(){
+   var wi=weekInfo(TODAY);
+   var todayItems=tasksOn(todayStr()).filter(function(t){return t.status!=="done";});
+@@ -1607,6 +3135,7 @@
+     +'</div>'
+     +'<div class="mid"><div class="grid">'+cells+'</div></div>'
+     +'<div class="bottom">'
++    +'<button class="btn composer todo-entry" data-act="openTodos" aria-label="待办" title="待办">'+icon("todo",20)+'<span>待办</span></button>'
+     +'<button class="btn composer" data-act="openPaste" aria-label="输入" title="输入">'+icon("edit",21)+'<span>输入</span></button>'
+     +'</div>';
+ }
+@@ -1715,9 +3244,16 @@
      +'<div class="importbox"><textarea id="importText" placeholder="换机迁移：把备份码粘贴到这里，或点右侧 + 选择备份文件" aria-label="粘贴备份码"></textarea><button class="importplus" data-act="importBtn" aria-label="选择备份文件" title="选择备份文件">'+icon("plus",20)+'</button></div>'
      +'<input type="file" id="importFile" accept="application/json,.json" style="display:none">'
      +'<div class="trmeta" style="margin:12px 4px">共 '+state.tasks.length+' 条任务。上次备份：'+(s.lastExport?new Date(s.lastExport).toLocaleDateString():'还没备份过')+'</div>'
@@ -1798,7 +1967,17 @@
      +'</div>';
  }
  function renderQuickMenu(){
-@@ -1759,6 +3155,8 @@
+@@ -1737,7 +3273,8 @@
+   ensureToday();
+   if(state.view==="home") removeEdgeUnderlay();
+   var app=document.getElementById("app");
+-  if(state.view==="inbox") app.innerHTML=renderInbox();
++  if(state.view==="todos") app.innerHTML=renderTodos();
++  else if(state.view==="inbox") app.innerHTML=renderInbox();
+   else if(state.view==="settings") app.innerHTML=renderSettings();
+   else if(state.view==="calendar"){ app.innerHTML=renderCalendar(); initCalendar(); }
+   else { app.innerHTML=renderHome(); fitHomeCards(); }
+@@ -1759,6 +3296,8 @@
    else if(state.sheet.type==="day") html=sheetDay();
    else if(state.sheet.type==="version") html=sheetVersion();
    else if(state.sheet.type==="argus") html=sheetArgus();
@@ -1807,10 +1986,11 @@
    var sheet=root.querySelector(".sheet");
    var scroll=sheet?sheet.scrollTop:0;
    var isEditor=state.sheet.type==="editor";
-@@ -1782,6 +3180,18 @@
+@@ -1782,6 +3321,19 @@
  }
  function sheetVersion(){
    var logs=[
++    ["V3.4 · 待办清单","主页输入左侧新增「待办」按钮：点开是一张轻量清单页，输入小事回车即记；每条前有空心圆点，点一下整条变灰并划掉；已划掉的事项会在下一个早上 8:00 自动消失（系统自动计时，无需手动清理）。待办只存本机，并随备份一起迁移。"],
 +    ["V3.3.2 · 模型加载自愈","修复个别设备升级后出现「未加载 mini 权重」的问题：模型脚本加载失败或版本不匹配时，会自动带时间戳重试拉取最新权重；Service Worker 预缓存改为逐项容错，不再因单个资源失败导致新缓存装不上。mini 0.4 未改动。"],
 +    ["V3.3.1 · 修复模型缓存错配","修复更新到 V3.3.0 后设置页仍显示「已加载 argus-mini-0.3」的问题：模型脚本改为带版本号的地址，Service Worker 安装时强制绕过 HTTP 缓存预取全套文件，避免新旧版本缓存错配。现在应用版本与 mini 版本始终一致。"],
 +    ["V3.3 · mini 深度进化 + 反馈闭环","mini 升级 argus-mini-0.4：显式字符词表、maxmean 池化、三层空洞卷积残差，参数扩到约 97 万（int8 约 945 KB）。用 1000 条真实任务句（含复合句、子任务、时间/地点/核心标注）深度训练后，留出 200 条上任务判定 100%、槽位 F1 99.2%，全部 1000 条上时间/地点原文完整覆盖 99.8% / 99.9%。新增反馈闭环：手动建卡、改标题、取消高置信误报都会记一条本地训练反馈，可一键导出 JSONL，经工具转换后直接回灌下一轮 mini 重训。全部只在本机，不上传。"],
@@ -1826,7 +2006,7 @@
      ["部分添加 · 格子立刻有新任务","修复解析出多项、只选一项添加后，任务已经保存却不在格子里显示的问题。现在主页与解析结果会一起刷新：已加入的任务立即入格，未加入的卡仍保留，之后可以继续添加。全部添加与存储中途失败的刷新也一并核对。"],
      ["明确动作 · 不再被词表拦住","“本周二打印社团手册给邵旭峰”现在会生成一张本周二的任务卡，完整保留材料与接收人。打印、复印不再因为材料名称没进词典而被漏掉；“打印安排另行通知”“打印安排如下”等说明仍不会误生成任务。新增 5 条专项对照，六套回归全部通过。"],
      ["周末口语 · 洗车不再漏记","“这周末去洗车”和“这周末去把车洗了”现在都会生成周六的洗车卡。周末默认落在周六，周日当天说本周末则指当天；具体星期仍然优先，“周五充电，周末要用车”不会被背景日期带偏。开发源码也已模块化，发布给你的仍然是原来的单文件。"],
-@@ -1795,25 +3205,92 @@
+@@ -1795,25 +3347,93 @@
      ["骄傲，更要有证据","学校主测试、多任务、1.5 专项与生活语料全部通过，60 条公开挑战语核心指标与冻结基线一致。六阶段流水线、33 条登记规则，每一次进化都有来路，每一次发布都有回归作证。"]
    ];
    return sheetHead(APP_VERSION+" 更新详情")
@@ -1844,6 +2024,7 @@
 -    ["走向新生活，也没有忘记来路","学校主测试、多任务与 1.5 专项保持全绿，60 条公开挑战语核心指标与冻结基线一致。新的能力，不以牺牲旧的可靠为代价；每次动模型，全量回归缺一不可。"],
 -    ["零云端，是我们最骄傲的底气","不联网、不上传、不调用任何云端 AI。没有遥远的数据中心，没有隐藏的订阅费用，任务数据从不出你的手机。断网时，它依然清醒；沉默时，它依然可靠。"],
 -    ["三十三律 · 复杂，但绝不混沌","六阶段流水线、33 条登记规则，每条都有职责、守护语料与出生版本。百眼全视，不靠黑魔法；每一次判断都有来路，每一次成长都有据可查。"]
++    ["Argus 3.4 · 待办清单","在日格的日常任务之外加了一张更轻的待办页：随手记、点一下划掉、每天早 8:00 自动清理已完成项。localStorage 单独存放并纳入备份载荷。"],
 +    ["Argus 3.3.2 · 模型加载自愈","模型脚本加载失败或版本不匹配时自动绕过缓存重试，Service Worker 预缓存逐项容错，避免升级过渡期出现「未加载」。"],
 +    ["Argus 3.3.1 · 缓存一致性修复","模型文件使用带版本号的地址，Service Worker 安装时强制刷新缓存，保证应用版本升级后 mini 权重同步更新，不再出现「应用 3.3 而模型仍是 0.3」的错配。"],
 +    ["Argus 3.3 · 0.4 模型与反馈闭环","mini 从 0.3 升到 0.4：显式字符词表替代哈希嵌入，maxmean 池化保留强弱特征，M2 改为多层空洞卷积并加残差；参数量约 97 万，在真实任务句上槽位和任务判定显著提升。同时打通反馈闭环：App 内确认、改标题、拒绝的记录可导出 JSONL，转成训练语料后自动进入下一轮训练。"],
@@ -1927,7 +2108,7 @@
  function sheetPaste(){
    var d=state.drafts;
    var body='';
-@@ -1836,9 +3313,11 @@
+@@ -1836,9 +3456,11 @@
          +(t.reference?'<span class="chip grey">可能与你无关</span>':'')
          +'</div>'
          +'<div class="praw">'+esc(t.raw.slice(0,70))+'</div>'
@@ -1939,7 +2120,7 @@
        +'<div class="phint" id="draftHint">'+(selN?(d.length>1?'已选 '+selN+' 条，点下面按钮加入':'已选中，可直接点下面按钮加入'):(d.length>1?'点卡片空白处选中任务，可只选一条，也可两条都选':'点卡片空白处选中任务，再点下面按钮加入'))+'</div>'
        +'<div class="rowbtns"><button class="mini ghost" data-act="reparse">'+icon("rotate",16)+'重贴</button><button class="mini primary" id="addDraftsBtn" data-act="addDrafts"'+(selN?'':' disabled')+'>加入选中'+(selN?' · '+selN:'')+'</button></div>';
    }
-@@ -1994,14 +3473,16 @@
+@@ -1994,14 +3616,16 @@
    state.sheet={type:"paste"}; state.drafts=null; state.draftSel=[]; state.parseText=""; renderSheet();
    setTimeout(function(){ var ta=document.getElementById("pasteInput"); if(ta) ta.focus(); },80);
  }
@@ -1959,7 +2140,7 @@
    state.sheet={type:"manual"};
    renderSheet();
  }
-@@ -2030,22 +3511,37 @@
+@@ -2030,22 +3654,37 @@
    state.saving=true;
    try{
      if(!await putTask(task)) return;
@@ -2002,7 +2183,7 @@
  }
  function parseCheck(arr,text,base){
    base=base||TODAY;
-@@ -2074,6 +3570,7 @@
+@@ -2074,6 +3713,7 @@
    try{
      for(var j=0;j<picked.length;j++){
        var t=Object.assign({},list[picked[j]]);
@@ -2010,7 +2191,7 @@
        t.id=uid();
        if(!await putTask(t)){
          var afterFailure=list.filter(function(_,k){ return added.indexOf(k)<0; });
-@@ -2082,8 +3579,15 @@
+@@ -2082,8 +3722,15 @@
          return;
        }
        added.push(picked[j]); state.tasks.push(t);
@@ -2026,7 +2207,7 @@
      var remain=list.filter(function(_,k){ return added.indexOf(k)<0; });
      if(remain.length){
        state.drafts=remain;
-@@ -2107,7 +3611,7 @@
+@@ -2107,7 +3754,7 @@
    }else{
      data=JSON.parse(JSON.stringify(state.drafts[ref]));
    }
@@ -2035,7 +2216,7 @@
    state.sheet={type:"editor"};
    renderSheet();
  }
-@@ -2133,7 +3637,13 @@
+@@ -2133,7 +3780,13 @@
    };
    patch.doneAt=patch.status==="done"?(e.data.doneAt||Date.now()):null;
    if(e.kind==="draft"){
@@ -2050,7 +2231,7 @@
      state.sheet=e.back||{type:"paste"};
      renderSheet();
      return;
-@@ -2145,6 +3655,7 @@
+@@ -2145,6 +3798,7 @@
        var nt=Object.assign({},e.data,patch);
        nt.id=uid(); nt.createdAt=Date.now(); nt.updatedAt=Date.now(); nt.source=nt.source||"manual";
        if(!await putTask(nt)) return;
@@ -2058,7 +2239,7 @@
        state.tasks.push(nt);
        state.sheet=null; state.editor=null;
        render(); toast("已新增");
-@@ -2152,14 +3663,22 @@
+@@ -2152,14 +3806,22 @@
      }
      var t=null;
      for(var i=0;i<state.tasks.length;i++){ if(state.tasks[i].id===e.ref){ t=state.tasks[i]; break; } }
@@ -2082,7 +2263,7 @@
    }finally{
      state.saving=false;
      if(btn&&btn.isConnected) btn.disabled=false;
-@@ -2558,6 +4077,48 @@
+@@ -2558,12 +4220,66 @@
    var el=ev.target.closest("[data-act]");
    if(!el) return;
    var act=el.dataset.act;
@@ -2131,7 +2312,25 @@
    if(act==="versionPress"){ toast("长按版本号查看更新内容"); return; }
    if(act==="argusPress"){ toast("长按徽标查看模型档案"); return; }
    if(act==="openQuickMenu"){ state.quickMenu=!state.quickMenu; renderQuickMenu(); return; }
-@@ -2591,13 +4152,14 @@
+   if(act==="closeQuickMenu"){ state.quickMenu=false; renderQuickMenu(); return; }
+   if(act==="editorBack"){ goBack(); return; }
+   if(act==="closeSheet"){ state.quickMenu=false; state.sheet=null; state.editor=null; state.bb=null; renderSheet(); return; }
++  if(act==="openTodos"){
++    state.sheet=null; state.quickMenu=false; state.view="todos"; todosPrune(); render();
++    setTimeout(function(){ var ti=document.getElementById("todoInput"); if(ti) ti.focus(); },80);
++    return;
++  }
++  if(act==="addTodo"){ addTodoFromInput(); return; }
++  if(act==="toggleTodo"){
++    todoToggle(el.dataset.id); todoRerender(); return;
++  }
++  if(act==="delTodo"){
++    todoDelete(el.dataset.id); todoRerender(); return;
++  }
+   if(act==="openPaste"){
+     openPaste(); return;
+   }
+@@ -2591,13 +4307,14 @@
      state.parseText=txt;
      var arr=parseCurrent(txt);
      var chk=parseCheck(arr,txt);
@@ -2147,26 +2346,36 @@
      return;
    }
    if(act==="reparse"){ state.drafts=null; state.draftSel=[]; renderSheet(); return; }
-@@ -2848,6 +4410,7 @@
+@@ -2848,6 +4565,8 @@
        else{ state.tasks.push(t); result.added++; }
      }
      sanitizeImportedSettings(data.settings); saveSettings();
 +    if(data.personal) Personal.importData(data.personal);
++    if(Array.isArray(data.todos)) todosImportData(data.todos);
      var msg=result.failed?"导入中断：已写入 "+(result.added+result.updated)+" 条，请重试":"导入完成：新增 "+result.added+" 条，更新 "+result.updated+" 条";
      var skipped=result.invalid+result.older+result.deleted;
      if(skipped) msg+="，跳过 "+skipped+" 条";
-@@ -2896,7 +4459,7 @@
+@@ -2896,7 +4615,7 @@
    if(typeof raw.semesterName==="string") state.settings.semesterName=raw.semesterName.slice(0,40);
    if(Number.isFinite(+raw.lastExport)) state.settings.lastExport=+raw.lastExport;
  }
 -function backupPayload(){ return {version:2,priorityModel:2,appVersion:APP_VERSION,exportedAt:new Date().toISOString(),settings:state.settings,tasks:state.tasks}; }
-+function backupPayload(){ return {version:2,priorityModel:2,appVersion:APP_VERSION,exportedAt:new Date().toISOString(),settings:state.settings,tasks:state.tasks,personal:Personal.exportData()}; }
++function backupPayload(){ return {version:2,priorityModel:2,appVersion:APP_VERSION,exportedAt:new Date().toISOString(),settings:state.settings,tasks:state.tasks,personal:Personal.exportData(),todos:todosExportData()}; }
  function copyText(str,ok,fail){
    if(navigator.clipboard&&navigator.clipboard.writeText){
      navigator.clipboard.writeText(str).then(ok,fail);
-@@ -3003,6 +4566,36 @@
+@@ -3001,8 +4720,44 @@
+ }
+ if(typeof document!=="undefined" && document.getElementById) boot();
  setInterval(refreshToday, 60000);
- document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
+-document.addEventListener("visibilitychange", function(){ if(!document.hidden) refreshToday(); });
++setInterval(function(){
++  if(todosPrune() && state.view==="todos") todoRerender();
++}, 30000);
++document.addEventListener("keydown", function(ev){
++  if(ev.key==="Enter" && ev.target && ev.target.id==="todoInput"){ ev.preventDefault(); addTodoFromInput(); }
++});
++document.addEventListener("visibilitychange", function(){ if(!document.hidden){ refreshToday(); if(todosPrune() && state.view==="todos") todoRerender(); } });
  window.addEventListener("focus", refreshToday);
 +/* 2.2 端侧小模型 mini：权重文件 argus-model.js 以 defer 加载；缺失时静默降级为纯守卫
 +   3.3.2：加载失败或加载到旧版本时，自动带时间戳重试一次（绕过 HTTP/SW 缓存） */
@@ -2201,7 +2410,7 @@
  /* PWA：HTTPS/localhost 下注册 Service Worker；file:// 直接打开时不影响原有用法 */
  if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
    window.addEventListener("load", function(){
-@@ -3011,5 +4604,6 @@
+@@ -3011,5 +4766,6 @@
  }
  /* ================= UI END ================= */
  </script>
@@ -2215,7 +2424,7 @@
   * 不要给 sw.js 设置长缓存；建议 Cache-Control: no-cache。
   */
 -const CACHE_NAME = "rige-pwa-v2-0-5";
-+const CACHE_NAME = "rige-pwa-v3-3-2";
++const CACHE_NAME = "rige-pwa-v3-4-0";
  const APP_SHELL = [
    "./index.html",
    "./manifest.webmanifest",
