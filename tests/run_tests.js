@@ -378,10 +378,10 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V3.6.0"')>=0,"APP_VERSION=V3.6.0");
-  ok(html.indexOf('var ARGUS_VERSION = "3.6.0"')>=0,"ARGUS_VERSION=3.6.0");
+  ok(html.indexOf('var APP_VERSION = "V3.6.1"')>=0,"APP_VERSION=V3.6.1");
+  ok(html.indexOf('var ARGUS_VERSION = "3.6.1"')>=0,"ARGUS_VERSION=3.6.1");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v3-6-0")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v3-6-1")>=0,"sw.js 缓存版本升级");
   // V3.6 主界面「晨光日历」：结构、字体、周次字号与双主题 token
   ok(html.indexOf(".hm-num{font-family:var(--h-serif);font-size:108px")>=0,"V3.6：衬线 108px 大日期");
   ok(html.indexOf(".hm-wk{font-size:14px")>=0,"V3.6：周次字号放大到 14px");
@@ -389,12 +389,18 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
   ok(html.indexOf('function hmMark(t)')>=0 && html.indexOf('hm-trow')>=0 && html.indexOf('hm-fdate')>=0,"V3.6：今天条目与未来日程渲染");
   ok(html.indexOf('html[data-theme="pink"] .home{')>=0,"V3.6：浅粉主题独立 token");
   ok(html.indexOf('data-view="home"')>=0 && html.indexOf('app.className=state.view==="home"?"view-home":""')>=0,"V3.6：主页视图标记接管安全区背景");
+  // V3.6.1 主页上下铺满安全区
+  ok(html.indexOf('html[data-view="home"] body::before{display:none}')>=0,"V3.6.1：主页隐藏顶部白色覆盖条");
+  ok(html.indexOf('html[data-view="home"] #app{padding-top:0;padding-bottom:0;background:#F8F5EC}')>=0,"V3.6.1：主页 #app 取消安全区留白并铺纸色");
+  ok(html.indexOf('padding:calc(16px + env(safe-area-inset-top)) 22px calc(98px + env(safe-area-inset-bottom))')>=0,"V3.6.1：滚动区用内边距让出上下安全区");
+  ok(html.indexOf('padding:16px 14px calc(16px + env(safe-area-inset-bottom))')>=0,"V3.6.1：底部纸槽按安全区上移");
+  ok(html.indexOf('function syncChromeColor()')>=0 && html.indexOf('home ? (t==="pink"?"#FBF3F6":"#F8F5EC") : "#FFFFFF"')>=0,"V3.6.1：状态栏颜色随主界面纸色同步");
   ok(html.indexOf("守卫 Guard")>=0 && html.indexOf("mini 补位")>=0,"3.0 命名：守卫 Guard / mini");
   ok(/<\/html>\s*$/.test(html.trim()),"index.html 结构完整");
 })();
 
 console.log("========================================");
-console.log("Argus 3.6.0 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 3.6.1 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){
   console.log("---- 失败项 ----");
   failures.forEach(function(f,i){ console.log((i+1)+". "+f); });

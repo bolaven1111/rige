@@ -406,8 +406,11 @@ html[data-theme="pink"]{--surface-2:#FCF6F9;--line-soft:#F4E6EC}
 .sheet .field label{font-size:12px;margin-bottom:4px}
 
 /* ===== V3.6 主界面：晨光日历（纸感印刷 × 时间轴清单） ===== */
-html[data-view="home"] body::before{background:#F8F5EC}
-html[data-view="home"][data-theme="pink"] body::before{background:#FBF3F6}
+html[data-view="home"] body::before{display:none}
+html[data-view="home"],html[data-view="home"] body{background:#F8F5EC}
+html[data-view="home"][data-theme="pink"],html[data-view="home"][data-theme="pink"] body{background:#FBF3F6}
+html[data-view="home"] #app{padding-top:0;padding-bottom:0;background:#F8F5EC}
+html[data-view="home"][data-theme="pink"] #app{background:#FBF3F6}
 .home{
   --h-paper:#F8F5EC; --h-dock:#FFFDF8; --h-ink:#17140D; --h-ink2:#5B5548; --h-ink3:#A39B8A;
   --h-line:#E6DFD0; --h-line2:#D9D1BF; --h-accent:#CF4628; --h-seal:#C64324;
@@ -433,7 +436,7 @@ html[data-theme="pink"] .home{
 }
 .home::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;opacity:.05;mix-blend-mode:multiply;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.home-scroll{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 22px 98px;scrollbar-width:none}
+.home-scroll{position:relative;z-index:2;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top)) 22px calc(98px + env(safe-area-inset-bottom));scrollbar-width:none}
 .home-scroll::-webkit-scrollbar{display:none}
 .home button{font-family:inherit;color:inherit}
 
@@ -516,7 +519,7 @@ html[data-theme="pink"] .hm-badge{background:#4B3640}
 .hm-ln{flex:0 0 auto;font-size:10px;color:var(--h-ink3);white-space:nowrap}
 .hm-later .ic{font-size:13px;color:var(--h-we);flex:0 0 auto}
 
-.home .bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:16px 14px 16px;display:block;justify-content:initial;background:linear-gradient(to top,var(--h-paper) 62%,var(--h-fade));pointer-events:none}
+.home .bottom{position:absolute;left:0;right:0;bottom:0;z-index:6;padding:16px 14px calc(16px + env(safe-area-inset-bottom));display:block;justify-content:initial;background:linear-gradient(to top,var(--h-paper) 62%,var(--h-fade));pointer-events:none}
 .hm-dock{pointer-events:auto;height:58px;border-radius:29px;background:var(--h-dock);border:1px solid var(--h-rule);box-shadow:var(--h-dock-shadow);display:flex;align-items:center;padding:0 8px 0 11px}
 .hm-todo{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 2px;border:0;background:transparent;cursor:pointer;flex:0 0 auto;-webkit-tap-highlight-color:transparent}
 .hm-todo:active{opacity:.65}
@@ -2976,7 +2979,15 @@ function applyTheme(){
   var touch=document.querySelector('link[rel="apple-touch-icon"]');
   if(touch) touch.href="./icons/icon-180"+(t==="pink"?"-pink":"")+".png";
   var fav=document.querySelector('link[rel="icon"]');
-  if(fav) fav.href="./icons/favicon-32"+(t==="pink"?"-pink":"")+".png";}
+  if(fav) fav.href="./icons/favicon-32"+(t==="pink"?"-pink":"")+".png";
+  syncChromeColor();}
+function syncChromeColor(){
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(!meta) return;
+  var t=state.settings.theme==="pink"?"pink":"blue";
+  var home=state.view==="home";
+  meta.setAttribute("content", home ? (t==="pink"?"#FBF3F6":"#F8F5EC") : "#FFFFFF");
+}
 function loadSettings(){
   try{ return Object.assign({}, DEF_SETTINGS, JSON.parse(localStorage.getItem("rige_settings")||"{}")); }
   catch(e){ return Object.assign({}, DEF_SETTINGS); }
@@ -3076,8 +3087,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V3.6.0";
-var ARGUS_VERSION = "3.6.0";
+var APP_VERSION = "V3.6.1";
+var ARGUS_VERSION = "3.6.1";
 var ARGUS_MODEL_VERSION = "argus-mini-0.4";
 var state = {
   view:"home",
@@ -3564,6 +3575,7 @@ function render(){
   else app.innerHTML=renderHome();
   renderSheet();
   renderQuickMenu();
+  syncChromeColor();
 }
 function renderSheet(){
   if(state.sheet) state.quickMenu=false;
@@ -3605,6 +3617,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V3.6.1 · 上下铺满屏幕","修复主界面上下出现空白条的问题：暖纸背景、晨光与纸纹现在从状态栏下一直铺到屏幕底部，底部纸槽按安全区高度自动上移，不再露出白边和灰底；状态栏颜色也随纸面与主题同步。"],
     ["V3.6.0 · 主界面「晨光日历」","主界面重新设计成一页被晨光照亮的日历纸：报头用 108px 衬线大字日期、竖排「今日」朱印与等宽英文刊头；今天改成 01/02/03 目录式条目，重要事项朱红编号与方块标记；接下来是一周刻度尺，有事的日期下方用短竖线计数，只展开有安排的日子；以后收成一条细线摘要；底部改为悬浮纸槽，把「待办」与「记一件事」收进同一条输入。全页只留暖纸、墨色与朱红三种颜色，并随浅粉主题自动换色。"],
     ["V3.5.1 · 主界面恢复原样","主界面回到 V3.4 的版式与观感：八日格、今日卡、以后卡、菜单按钮和底部“待办 / 输入”按钮都恢复原样；设置页与待办页保留 V3.5 的新版效果。"],
     ["V3.5 · 设置页与待办页视觉整理","设置页：改成卡片分组行，主题/单双周自绘下拉，日期点开选择器，导入收成整行入口，mini 补位改为开关，诊断收进独立面板，版本与模型档案变成“关于”行。待办页：所有事项合并为一张分组卡，已完成显示对勾和删除线、不再整条铺灰，左滑露出删除。"],
@@ -3640,6 +3653,7 @@ function sheetVersion(){
 }
 function sheetArgus(){
   var logs=[
+    ["Argus 3.6.1 · 安全区铺满","主页纸面延伸进顶部状态栏与底部安全区，状态栏颜色跟随主界面纸色与主题；解析与模型能力不变。"],
     ["Argus 3.6 · 晨光日历","主界面焕新为纸感印刷与日光主题：清晨暖光、纸纹、衬线大日期、朱印与周尺计数。解析引擎、守卫 Guard 与 mini 0.4 的能力不变；设置页与待办页沿用 3.5 的视觉整理。"],
     ["Argus 3.5.1 · 主界面回退","主界面恢复 V3.4 观感；设置页与待办页沿用 3.5 的视觉整理。解析与模型能力不变。"],
     ["Argus 3.5 · 视觉整理","统一三页的圆角、间距、字阶与颜色 token；重排设置页的信息层级，把 mini 补位改为开关、诊断收纳到二级面板；待办支持左滑删除与对勾完成态。解析与模型能力不变。"],

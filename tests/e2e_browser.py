@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日格 Argus 3.6.0 浏览器端到端检查（Playwright + 无头 Chromium）。
+"""日格 Argus 3.6.1 浏览器端到端检查（Playwright + 无头 Chromium）。
 运行：python3 tests/e2e_browser.py
 说明：脚本自带本地静态服务器，不依赖外部网络；仅验证界面主流程，不写入用户数据。
 """
@@ -52,7 +52,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.6.0" in body and "3.6.0" in body and "mini" in body, "设置页显示 V3.6.0 / 阿耳戈斯 3.6.0 / mini", body[:160])
+        check("V3.6.1" in body and "3.6.1" in body and "mini" in body, "设置页显示 V3.6.1 / 阿耳戈斯 3.6.1 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -410,6 +410,21 @@ def main():
         check("以后" in later_txt and "1 月 1 日" in later_txt and "信用卡还款" in later_txt and "1 件" in later_txt,
               "以后行汇总最近一件与总件数", later_txt)
 
+        # V3.6.1 上下安全区铺满
+        chrome = hp.evaluate("""() => ({
+          tc: document.querySelector('meta[name="theme-color"]').content,
+          appPadT: getComputedStyle(document.getElementById('app')).paddingTop,
+          appPadB: getComputedStyle(document.getElementById('app')).paddingBottom,
+          appBg: getComputedStyle(document.getElementById('app')).backgroundColor,
+          before: getComputedStyle(document.body, '::before').display,
+          homeH: Math.round(document.querySelector('.home').getBoundingClientRect().height),
+          vh: window.innerHeight
+        })""")
+        check(chrome["tc"] == "#F8F5EC" and chrome["appPadT"] == "0px" and chrome["appPadB"] == "0px",
+              "V3.6.1：主界面 #app 无上下留白且状态栏色为纸色", chrome)
+        check(chrome["appBg"] == "rgb(248, 245, 236)" and chrome["before"] == "none" and chrome["homeH"] == chrome["vh"],
+              "V3.6.1：纸面从状态栏铺到屏幕底（无白条）", chrome)
+
         check(hp.locator(".hm-todo .n").inner_text() == "3", "底部待办显示未完成数量")
         check(hp.locator(".hm-ph").inner_text() == "记一件事" and hp.locator(".hm-caret").count() == 1, "底部纸槽显示输入提示与光标")
         dock_acts = hp.evaluate("Array.from(document.querySelectorAll('.bottom [data-act]')).map(x => x.getAttribute('data-act'))")
@@ -439,15 +454,19 @@ def main():
         # 主题：默认蓝纸底 vs 浅粉色 token
         bg_blue = hp.locator(".home").evaluate("el => getComputedStyle(el).backgroundColor")
         go_blue = hp.locator(".hm-go").evaluate("el => getComputedStyle(el).backgroundColor")
-        hp.evaluate("document.documentElement.setAttribute('data-theme','pink')")
+        hp.evaluate("state.settings.theme='pink'; applyTheme();")
         hp.wait_for_timeout(120)
+        check(hp.evaluate("document.querySelector('meta[name=\"theme-color\"]').content") == "#FBF3F6" and hp.evaluate("getComputedStyle(document.getElementById('app')).backgroundColor") == "rgb(251, 243, 246)",
+              "V3.6.1：浅粉主题下状态栏与 #app 同步为粉纸色")
         bg_pink = hp.locator(".home").evaluate("el => getComputedStyle(el).backgroundColor")
         go_pink = hp.locator(".hm-go").evaluate("el => getComputedStyle(el).backgroundColor")
         check(bg_blue != bg_pink and bg_blue == "rgb(248, 245, 236)" and bg_pink == "rgb(251, 243, 246)",
               "默认暖纸与浅粉主题使用各自纸底", (bg_blue, bg_pink))
         check(go_blue != go_pink and go_blue == "rgb(207, 70, 40)" and go_pink == "rgb(212, 87, 135)",
               "强调色随主题切换（朱红 / 玫红）", (go_blue, go_pink))
-        hp.evaluate("document.documentElement.setAttribute('data-theme','blue')")
+        hp.evaluate("state.settings.theme='blue'; applyTheme();")
+        hp.wait_for_timeout(80)
+        check(hp.evaluate("document.querySelector('meta[name=\"theme-color\"]').content") == "#F8F5EC", "切换回默认蓝后状态栏色恢复")
 
         # 窄屏 320：不横向溢出
         hp.set_viewport_size({"width": 320, "height": 700})
