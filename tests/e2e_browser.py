@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日格 Argus 3.5.1 浏览器端到端检查（Playwright + 无头 Chromium）。
+"""日格 Argus 3.6.0 浏览器端到端检查（Playwright + 无头 Chromium）。
 运行：python3 tests/e2e_browser.py
 说明：脚本自带本地静态服务器，不依赖外部网络；仅验证界面主流程，不写入用户数据。
 """
@@ -40,6 +40,11 @@ def main():
 
         check("日格" in pg.title(), "页面加载成功")
         check(pg.locator('[data-act="openPaste"]').count() >= 1, "主页出现粘贴入口")
+        check(pg.locator(".home").count() == 1 and pg.locator(".hm-num").count() == 1 and pg.locator(".hm-wk").count() == 1,
+              "主页采用 V3.6「晨光日历」报头结构")
+        check(pg.locator(".hm-tempty").count() == 1 and "今天空着" in pg.locator(".home").inner_text(), "无任务时今天显示空态")
+        check(pg.locator(".hm-rday").count() == 7 and pg.locator(".hm-rday .hm-rt i").count() == 0, "无任务时周尺 7 天且无刻度")
+        check(pg.locator(".hm-later").count() == 0, "没有以后任务时不显示以后行")
 
         # 版本号
         pg.locator('[data-act="openQuickMenu"]').first.click()
@@ -47,7 +52,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.5.1" in body and "3.5.1" in body and "mini" in body, "设置页显示 V3.5.1 / 阿耳戈斯 3.5.1 / mini", body[:160])
+        check("V3.6.0" in body and "3.6.0" in body and "mini" in body, "设置页显示 V3.6.0 / 阿耳戈斯 3.6.0 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -319,6 +324,138 @@ def main():
         check(nt["a"] == 8 and nt["b"] == 8 and nt["bDay"], "清理时间语义：完成后的下一个早 8:00", nt)
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
+
+
+        # 7) V3.6 主页「晨光日历」：固定日期与样例任务下的结构、计数、交互、主题与窄屏
+        home_ctx = b.new_context(viewport={"width": 390, "height": 844})
+        hp = home_ctx.new_page()
+        hp_errs = []
+        hp.on("pageerror", lambda e: hp_errs.append(str(e)))
+        hp.add_init_script("""
+          (function(){
+            try{
+              var RealDate = Date;
+              var fixed = new RealDate(2026, 11, 21, 10, 0, 0).getTime();
+              class MockDate extends RealDate {
+                constructor(...a){ if(a.length === 0) super(fixed); else super(...a); }
+                static now(){ return fixed; }
+              }
+              window.Date = MockDate;
+              function mk(id, title, date, time, anchor, priority){
+                return {id:id, title:title, raw:"", note:"", date:date, time:time || null, anchor:anchor,
+                  place:"", category:"个人", priority:priority, status:"todo", reference:false,
+                  createdAt:1, updatedAt:1000 + priority};
+              }
+              var tasks = [
+                mk("t1","完成网上教研","2026-12-21",null,"due",0),
+                mk("t2","做鞋柜","2026-12-21",null,"occur",1),
+                mk("t3","带咖啡薄荷糖","2026-12-21","15:00","due",1),
+                mk("t4","买热饮料","2026-12-21",null,"due",1),
+                mk("t5","批改单元测试卷","2026-12-22","19:00","due",0),
+                mk("t6","准备家长会材料","2026-12-22",null,"due",1),
+                mk("t7","打印复习资料","2026-12-22",null,"due",1),
+                mk("t7b","整理作业本","2026-12-22",null,"due",1),
+                mk("t8","社团学习评价表","2026-12-24",null,"due",1),
+                mk("t9","交教学计划","2026-12-25","16:00","due",1),
+                mk("t10","信用卡还款","2027-01-01",null,"due",1)
+              ];
+              localStorage.setItem("rige_tasks", JSON.stringify(tasks));
+              localStorage.setItem("rige_todos_v1", JSON.stringify({v:1, items:[
+                {id:"td1", text:"买牛奶", done:false, doneAt:null, createdAt:1},
+                {id:"td2", text:"整理书桌", done:false, doneAt:null, createdAt:2},
+                {id:"td3", text:"交水电费", done:false, doneAt:null, createdAt:3}
+              ]}));
+              localStorage.setItem("rige_settings", JSON.stringify({weekOneMonday:"2026-08-31", oddEvenStart:"odd", semesterName:"2026 秋季学期", theme:"blue"}));
+              localStorage.setItem("rige_priority_model", "2");
+            }catch(e){}
+          })();
+        """)
+        hp.goto("http://127.0.0.1:%d/index.html" % PORT)
+        hp.wait_for_function("window.ArgusModel && ArgusModel.isReady() && document.querySelector('.hm-date')", timeout=5000)
+        hp.wait_for_timeout(300)
+
+        check(hp.locator(".hm-num").inner_text() == "21" and hp.locator(".hm-wd").inner_text() == "周一",
+              "报头显示衬线大日期 21 与周一", (hp.locator(".hm-num").inner_text(), hp.locator(".hm-wd").inner_text()))
+        wk_text = hp.locator(".hm-wk").inner_text()
+        wk_size = hp.locator(".hm-wk").evaluate("el => parseFloat(getComputedStyle(el).fontSize)")
+        check("第 17 周" in wk_text and "单周" in wk_text and wk_size >= 14, "周次文字为「第 17 周 · 单周」且字号放大到 14px", (wk_text, wk_size))
+        eng = hp.locator(".hm-eng").inner_text()
+        check("MONDAY" in eng and "DEC 21" in eng and "WINTER" in eng, "英文刊头随日期变化", eng)
+        seal = hp.locator(".hm-seal").inner_text()
+        seal_mode = hp.locator(".hm-seal span").evaluate("el => getComputedStyle(el).writingMode")
+        check(seal == "今日" and seal_mode.startswith("vertical"), "竖排「今日」朱印", (seal, seal_mode))
+
+        check(hp.locator(".hm-trow").count() == 4, "今天显示 4 条目录式条目")
+        check(hp.locator(".hm-ttl").all_text_contents() == ["完成网上教研", "带咖啡薄荷糖", "做鞋柜", "买热饮料"], "今天条目按优先级与时间排序且标题正确")
+        check(hp.locator(".hm-no").all_text_contents() == ["01", "02", "03", "04"], "今天条目带 01–04 编号")
+        check(hp.locator(".hm-trow.imp").count() == 1 and hp.locator(".hm-trow").first.locator(".hm-mark").inner_text() == "重要",
+              "重要事项显示朱红编号与「重要」标记")
+        metas = hp.locator(".hm-trow .hm-meta").all_text_contents()
+        check(metas == ["截止", "15:00 · 截止", "到场", "截止"], "右侧元信息显示截止/到场与时间", metas)
+
+        check(hp.locator(".hm-rday").count() == 7, "周尺完整展示 7 天")
+        tick_counts = hp.locator(".hm-rday").evaluate_all("els => els.map(e => e.querySelectorAll('.hm-rt i').length)")
+        check(tick_counts == [4, 4, 0, 1, 1, 0, 0], "周尺刻度按每日可见事项数计数（22 日 4 件）", tick_counts)
+        check(hp.locator(".hm-rday.today .hm-rd").inner_text() == "21", "周尺今天用朱红标出")
+
+        fdates = hp.locator(".hm-fdate b").all_text_contents()
+        check(fdates == ["22", "24", "25"], "接下来只展开有安排的三天", fdates)
+        f_counts = hp.locator(".hm-fday").evaluate_all("els => els.map(e => e.querySelectorAll('.hm-fitem').length)")
+        check(f_counts == [4, 1, 1], "未来日程：22 日显示 3 条 + 还有 1 件，24/25 各 1 条", f_counts)
+        check(hp.locator(".hm-fmore").count() == 1 and "还有 1 件" in hp.locator(".hm-fmore").inner_text(), "超出 3 条时折叠为「还有 N 件」")
+        f0 = hp.locator(".hm-fday").first
+        check(f0.locator(".hm-ftime").first.inner_text() == "19:00" and f0.locator(".hm-mark").first.inner_text() == "重要",
+              "未来日程显示时间与重要标记")
+        later_txt = hp.locator(".hm-later").inner_text()
+        check("以后" in later_txt and "1 月 1 日" in later_txt and "信用卡还款" in later_txt and "1 件" in later_txt,
+              "以后行汇总最近一件与总件数", later_txt)
+
+        check(hp.locator(".hm-todo .n").inner_text() == "3", "底部待办显示未完成数量")
+        check(hp.locator(".hm-ph").inner_text() == "记一件事" and hp.locator(".hm-caret").count() == 1, "底部纸槽显示输入提示与光标")
+        dock_acts = hp.evaluate("Array.from(document.querySelectorAll('.bottom [data-act]')).map(x => x.getAttribute('data-act'))")
+        check(dock_acts == ["openTodos", "openPaste"], "纸槽内先待办后输入", dock_acts)
+
+        # 交互：周尺日期、以后行、今日条目
+        hp.locator(".hm-rday").nth(1).click()
+        hp.wait_for_timeout(200)
+        check(hp.locator("#sheet-root .stitle").count() == 1 and hp.locator("#sheet-root .stitle").inner_text() == "12月22日 周二",
+              "点周尺日期打开当天日程", hp.locator("#sheet-root .stitle").all_text_contents())
+        check(hp.locator("#sheet-root .tr").count() == 4, "当天日程列出全部 4 件（不受主页折叠影响）")
+        hp.locator("#sheet-root .sclose[data-act=\"closeSheet\"]").first.click()
+        hp.wait_for_timeout(150)
+        hp.locator(".hm-later").click()
+        hp.wait_for_timeout(200)
+        check(hp.locator("#sheet-root .stitle").inner_text() == "以后的安排" and "信用卡还款" in hp.locator("#sheet-root").inner_text(),
+              "点以后行查看全部以后安排")
+        hp.locator("#sheet-root .sclose[data-act=\"closeSheet\"]").first.click()
+        hp.wait_for_timeout(150)
+        hp.locator(".hm-trow").first.click()
+        hp.wait_for_timeout(200)
+        check(hp.locator("#e_title").count() == 1 and hp.locator("#e_title").input_value() == "完成网上教研", "点今日条目进入任务编辑")
+        hp.locator('#sheet-root [data-act="editorBack"]').click()
+        hp.wait_for_timeout(180)
+        check(hp.locator("#sheet-root .sheet").count() == 0, "编辑返回后回到主页")
+
+        # 主题：默认蓝纸底 vs 浅粉色 token
+        bg_blue = hp.locator(".home").evaluate("el => getComputedStyle(el).backgroundColor")
+        go_blue = hp.locator(".hm-go").evaluate("el => getComputedStyle(el).backgroundColor")
+        hp.evaluate("document.documentElement.setAttribute('data-theme','pink')")
+        hp.wait_for_timeout(120)
+        bg_pink = hp.locator(".home").evaluate("el => getComputedStyle(el).backgroundColor")
+        go_pink = hp.locator(".hm-go").evaluate("el => getComputedStyle(el).backgroundColor")
+        check(bg_blue != bg_pink and bg_blue == "rgb(248, 245, 236)" and bg_pink == "rgb(251, 243, 246)",
+              "默认暖纸与浅粉主题使用各自纸底", (bg_blue, bg_pink))
+        check(go_blue != go_pink and go_blue == "rgb(207, 70, 40)" and go_pink == "rgb(212, 87, 135)",
+              "强调色随主题切换（朱红 / 玫红）", (go_blue, go_pink))
+        hp.evaluate("document.documentElement.setAttribute('data-theme','blue')")
+
+        # 窄屏 320：不横向溢出
+        hp.set_viewport_size({"width": 320, "height": 700})
+        hp.wait_for_timeout(150)
+        ov = hp.evaluate("({doc: document.documentElement.scrollWidth, win: window.innerWidth, home: document.querySelector('.home').scrollWidth, date: document.querySelector('.hm-date').scrollWidth - document.querySelector('.hm-date').clientWidth})")
+        check(ov["doc"] <= ov["win"] and ov["home"] <= ov["win"] and ov["date"] <= 1, "320px 窄屏无横向溢出", ov)
+        check(len(hp_errs) == 0, "V3.6 主页流程无页面错误", hp_errs[:3])
+        home_ctx.close()
 
         # 6) 全流程无 JS 报错
         check(len(errs) == 0, "全流程无页面错误", errs[:3])
