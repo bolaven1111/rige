@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#F8F5EC">
 <meta name="format-detection" content="telephone=no">
 <meta name="application-name" content="日格">
 <meta name="apple-mobile-web-app-title" content="日格">
@@ -18,7 +18,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#F2F2F7;color:#1C1C1E;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;overscroll-behavior:none}
 body{overflow:hidden}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#fff;z-index:999;pointer-events:none}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:999;pointer-events:none}
 #app{height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);position:relative;z-index:40;background:var(--bg)}
 #edge-underlay{position:fixed;inset:0;z-index:39;background:var(--bg);overflow:hidden;pointer-events:none}
 #edge-underlay .ua{height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
@@ -2986,7 +2986,7 @@ function syncChromeColor(){
   if(!meta) return;
   var t=state.settings.theme==="pink"?"pink":"blue";
   var home=state.view==="home";
-  meta.setAttribute("content", home ? (t==="pink"?"#FBF3F6":"#F8F5EC") : "#FFFFFF");
+  meta.setAttribute("content", home ? (t==="pink"?"#FBF3F6":"#F8F5EC") : (t==="pink"?"#FBF3F6":"#F5F5F7"));
 }
 function loadSettings(){
   try{ return Object.assign({}, DEF_SETTINGS, JSON.parse(localStorage.getItem("rige_settings")||"{}")); }
@@ -3087,8 +3087,8 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V3.6.1";
-var ARGUS_VERSION = "3.6.1";
+var APP_VERSION = "V3.6.2";
+var ARGUS_VERSION = "3.6.2";
 var ARGUS_MODEL_VERSION = "argus-mini-0.4";
 var state = {
   view:"home",
@@ -3617,6 +3617,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V3.6.2 · 顶部真正铺满","把状态栏改为沉浸式透明（black-translucent），主界面纸面与晨光直接铺到屏幕最顶，不再被 iOS 的白色状态栏挡住；状态栏文字与图标颜色随纸色自适应，其它页面状态栏也与页面底色一致。"],
     ["V3.6.1 · 上下铺满屏幕","修复主界面上下出现空白条的问题：暖纸背景、晨光与纸纹现在从状态栏下一直铺到屏幕底部，底部纸槽按安全区高度自动上移，不再露出白边和灰底；状态栏颜色也随纸面与主题同步。"],
     ["V3.6.0 · 主界面「晨光日历」","主界面重新设计成一页被晨光照亮的日历纸：报头用 108px 衬线大字日期、竖排「今日」朱印与等宽英文刊头；今天改成 01/02/03 目录式条目，重要事项朱红编号与方块标记；接下来是一周刻度尺，有事的日期下方用短竖线计数，只展开有安排的日子；以后收成一条细线摘要；底部改为悬浮纸槽，把「待办」与「记一件事」收进同一条输入。全页只留暖纸、墨色与朱红三种颜色，并随浅粉主题自动换色。"],
     ["V3.5.1 · 主界面恢复原样","主界面回到 V3.4 的版式与观感：八日格、今日卡、以后卡、菜单按钮和底部“待办 / 输入”按钮都恢复原样；设置页与待办页保留 V3.5 的新版效果。"],
@@ -3653,6 +3654,7 @@ function sheetVersion(){
 }
 function sheetArgus(){
   var logs=[
+    ["Argus 3.6.2 · 沉浸状态栏","主界面进入沉浸式状态栏（black-translucent），纸面直达屏幕顶；manifest 主题色与静态 theme-color 同步为纸色，避免冷启动时闪白。"],
     ["Argus 3.6.1 · 安全区铺满","主页纸面延伸进顶部状态栏与底部安全区，状态栏颜色跟随主界面纸色与主题；解析与模型能力不变。"],
     ["Argus 3.6 · 晨光日历","主界面焕新为纸感印刷与日光主题：清晨暖光、纸纹、衬线大日期、朱印与周尺计数。解析引擎、守卫 Guard 与 mini 0.4 的能力不变；设置页与待办页沿用 3.5 的视觉整理。"],
     ["Argus 3.5.1 · 主界面回退","主界面恢复 V3.4 观感；设置页与待办页沿用 3.5 的视觉整理。解析与模型能力不变。"],

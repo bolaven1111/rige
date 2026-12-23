@@ -10,8 +10,8 @@
   "display": "standalone",
   "display_override": ["standalone"],
   "orientation": "portrait",
-  "background_color": "#F2F2F7",
-  "theme_color": "#FFFFFF",
+  "background_color": "#F8F5EC",
+  "theme_color": "#F8F5EC",
   "icons": [
     {
       "src": "./icons/icon-192.png",

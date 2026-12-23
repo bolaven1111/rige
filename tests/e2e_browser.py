@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日格 Argus 3.6.1 浏览器端到端检查（Playwright + 无头 Chromium）。
+"""日格 Argus 3.6.2 浏览器端到端检查（Playwright + 无头 Chromium）。
 运行：python3 tests/e2e_browser.py
 说明：脚本自带本地静态服务器，不依赖外部网络；仅验证界面主流程，不写入用户数据。
 """
@@ -52,7 +52,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.6.1" in body and "3.6.1" in body and "mini" in body, "设置页显示 V3.6.1 / 阿耳戈斯 3.6.1 / mini", body[:160])
+        check("V3.6.2" in body and "3.6.2" in body and "mini" in body, "设置页显示 V3.6.2 / 阿耳戈斯 3.6.2 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -424,6 +424,8 @@ def main():
               "V3.6.1：主界面 #app 无上下留白且状态栏色为纸色", chrome)
         check(chrome["appBg"] == "rgb(248, 245, 236)" and chrome["before"] == "none" and chrome["homeH"] == chrome["vh"],
               "V3.6.1：纸面从状态栏铺到屏幕底（无白条）", chrome)
+        sb = hp.evaluate("document.querySelector('meta[name=\"apple-mobile-web-app-status-bar-style\"]').content")
+        check(sb == "black-translucent", "V3.6.2：状态栏为沉浸式 black-translucent", sb)
 
         check(hp.locator(".hm-todo .n").inner_text() == "3", "底部待办显示未完成数量")
         check(hp.locator(".hm-ph").inner_text() == "记一件事" and hp.locator(".hm-caret").count() == 1, "底部纸槽显示输入提示与光标")

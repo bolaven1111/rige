@@ -1,7 +1,7 @@
-# 日格 Argus 3.6.1 交付报告
+# 日格 Argus 3.6.2 交付报告
 
-> 版本：应用 **V3.6.1** / 解析引擎 **Argus 3.6.1** / 守卫 **Guard** / 端侧模型 **mini（argus-mini-0.4，969,474 参数）**
-> 交付时间：2026-12-23（V3.6.1 修复主界面上下安全区露白；解析引擎与 mini 0.4 能力不变）
+> 版本：应用 **V3.6.2** / 解析引擎 **Argus 3.6.2** / 守卫 **Guard** / 端侧模型 **mini（argus-mini-0.4，969,474 参数）**
+> 交付时间：2026-12-23（V3.6.2 沉浸式状态栏，主界面纸面直达屏幕最顶；解析引擎与 mini 0.4 能力不变）
 > 约束遵守：纯本地、零联网、零第三方运行时依赖、ES5 风格、无新增用户可见分类、既有任务字段与备份格式兼容
 
 ---
@@ -11,6 +11,17 @@
 用用户提供的 **1000 条真实任务语句**（含时间/地点/标题/子任务/周期标注）对 mini 做了一轮深度优化：模型从 0.3 的 39 万参数扩到 0.4 的 **约 97 万参数**（int8 权重 967,905 字节，`argus-model.js` 约 1.32 MB），结构改为**显式字符词表 + maxmean 池化 + 三层空洞卷积残差**。同时在 App 内打通**反馈闭环**：手动建卡、改标题、取消高置信误报都会记成本地训练反馈，可一键导出 JSONL，经脚本转换后自动并入下一轮重训。
 
 **留出 200 条真实句**（训练时完全未见）：M1 任务判定 **100%**、M2 槽位 span F1 **99.17%**、逐字准确率 **99.6%**；**全量 1000 条**（发布模型）：时间原文完整覆盖 **100%**、地点 **100%**、核心 **100%**，逐字标签一致 **98.8%**。
+
+---
+
+## 1.0.2 V3.6.2 沉浸式状态栏（顶部真正铺满）
+
+V3.6.1 后底部已铺满，但 iOS 主屏 PWA 的顶部状态栏仍是白条：`apple-mobile-web-app-status-bar-style` 为 `default` 时 iOS 会把状态栏写死为白底黑字，并忽略 `theme-color`，页面内容从状态栏下方开始。
+
+- 状态栏 meta 改为 `black-translucent`（配合已有 `viewport-fit=cover`），页面内容延伸到屏幕最顶；主界面 `.home` 已铺满 100dvh，纸底、晨光渐变与纸纹直接透到状态栏后方。
+- 静态 `<meta name="theme-color">` 初始值由 `#FFFFFF` 改为纸色 `#F8F5EC`，避免冷启动闪白；`manifest.webmanifest` 的 `theme_color` / `background_color` 同步为 `#F8F5EC`。
+- `syncChromeColor()` 在非主页视图改为同步页面底色 `#F5F5F7` / 浅粉 `#FBF3F6`；`body::before` 顶部条改用 `var(--bg)`，使设置/待办等页面状态栏与页面底色一致。
+- 版本升至 **V3.6.2 / Argus 3.6.2**，`sw.js` 缓存名升至 `rige-pwa-v3-6-2`；单元测试 142 条、E2E 103 条通过。
 
 ---
 
@@ -96,17 +107,17 @@ V3.3.0 上线后，部分已安装 PWA 的设备出现“应用显示 V3.3.0，�
 
 | 文件 | 说明 |
 | --- | --- |
-| `index.html` | 可直接部署的应用（V3.6.1 / Argus 3.6.1 / mini 0.4 / 晨光日历主界面 / 反馈闭环 / 待办清单 / 设置与待办视觉整理） |
-| `sw.js` | 缓存版本 `rige-pwa-v3-6-1`，预缓存 `argus-model.js?v=0.4.0`（逐项容错） |
+| `index.html` | 可直接部署的应用（V3.6.2 / Argus 3.6.2 / mini 0.4 / 晨光日历主界面 / 沉浸式状态栏 / 反馈闭环 / 待办清单 / 设置与待办视觉整理） |
+| `sw.js` | 缓存版本 `rige-pwa-v3-6-2`，预缓存 `argus-model.js?v=0.4.0`（逐项容错） |
 | `argus-model.js` | 端侧模型权重 `argus-mini-0.4`（约 1.32 MB，969,474 参数，int8 量化，零联网） |
-| `argus-3.5.diff` / `argus-3.6.diff` / `argus-3.6.1.diff` | 相对基线的完整补丁（3.5、3.6 与 3.6.1 三轮快照） |
+| `argus-3.5.diff` / `argus-3.6.diff` / `argus-3.6.1.diff` / `argus-3.6.2.diff` | 相对基线的完整补丁（3.5 → 3.6.2 各轮快照） |
 | `tools/prep_user_data.py` | 1000 条任务句 → 训练/留出/复合句/派生负例（含槽位 span 自动对齐） |
 | `tools/feedback_to_training.py` | App 导出反馈 JSONL → 训练语料（`feedback_clauses.jsonl` / `feedback_shadow.jsonl`） |
 | `tools/eval_user_dataset.js` | 在 1000 条真实任务句上离线评估 mini（M1 + 槽位 + 逐字 F1 + 分 time_type） |
 | `tools/train_model.py` / `export_model.py` | 0.4 架构训练、量化、JS 权重导出（`--profile ultra`） |
-| `tests/run_tests.js` | 138 条解析器 + 学习 + 种子 + V3.6/V3.6.1 静态检查 |
+| `tests/run_tests.js` | 142 条解析器 + 学习 + 种子 + V3.6/V3.6.1/V3.6.2 静态检查 |
 | `tests/run_model_tests.js` | 73 条模型/补位/影子/反馈闭环专项测试 |
-| `tests/e2e_browser.py` | 102 条真实浏览器端到端检查（含 V3.6 晨光日历、V3.6.1 安全区铺满、待办、设置页新结构） |
+| `tests/e2e_browser.py` | 103 条真实浏览器端到端检查（含 V3.6 晨光日历、V3.6.1 安全区铺满、V3.6.2 状态栏、待办、设置页新结构） |
 | `tests/run_corpus7.js` + `tests/corpus7/` | 七套历史语料（685 条）回放判分 |
 | `tools/model_metrics.json` / `model_metrics_holdout.json` | 发布模型 / 留出模型训练指标 |
 | `REPORT.md` | 本报告 |
@@ -210,9 +221,9 @@ V3.3.0 上线后，部分已安装 PWA 的设备出现“应用显示 V3.3.0，�
 
 | 套件 | 命令 | 结果 |
 | --- | --- | --- |
-| 解析器 + 学习 + 种子 + 静态一致性 | `node tests/run_tests.js` | **138 / 138** |
+| 解析器 + 学习 + 种子 + 静态一致性 | `node tests/run_tests.js` | **142 / 142** |
 | mini + 补位 + 影子 + 反馈闭环 | `node tests/run_model_tests.js` | **73 / 73** |
-| 真实浏览器 E2E | `python3 tests/e2e_browser.py` | **102 / 102** |
+| 真实浏览器 E2E | `python3 tests/e2e_browser.py` | **103 / 103** |
 | 七套历史语料 | `node tests/run_corpus7.js` | **684 / 685**（唯一失败仍为 CH012 缺原文比赛日期，与基线一致） |
 | 真实任务句评估 | `node tools/eval_user_dataset.js` | 1000 条全量指标见 §3.3 B |
 | 野生对照 | `node tools/eval_wild.js` | 任务 27/27，非任务 37/37 |
