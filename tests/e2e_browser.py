@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""日格 Argus 3.6.2 浏览器端到端检查（Playwright + 无头 Chromium）。
+"""日格 Argus 3.6.3 浏览器端到端检查（Playwright + 无头 Chromium）。
 运行：python3 tests/e2e_browser.py
 说明：脚本自带本地静态服务器，不依赖外部网络；仅验证界面主流程，不写入用户数据。
 """
@@ -52,7 +52,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.6.2" in body and "3.6.2" in body and "mini" in body, "设置页显示 V3.6.2 / 阿耳戈斯 3.6.2 / mini", body[:160])
+        check("V3.6.3" in body and "3.6.3" in body and "mini" in body, "设置页显示 V3.6.3 / 阿耳戈斯 3.6.3 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -426,6 +426,16 @@ def main():
               "V3.6.1：纸面从状态栏铺到屏幕底（无白条）", chrome)
         sb = hp.evaluate("document.querySelector('meta[name=\"apple-mobile-web-app-status-bar-style\"]').content")
         check(sb == "black-translucent", "V3.6.2：状态栏为沉浸式 black-translucent", sb)
+
+        notice = hp.evaluate("""() => {
+          const txt = "各位班主任，2026年度“夕阳情”奖学金开始申请发放了。具体要求如下：\\n一、奖励对象：公办义务教育阶段学校中品学兼优或在某一方面有突出表现的家庭困难学生。\\n二、奖励办法\\n获奖学生每人按300元标准发放奖学金，并颁发荣誉证书。\\n\\n请班主任于24日-28日前，上报申请学生情况，学校将张榜公示，并利用学期结业式对获奖学生进行颁奖表彰。";
+          const r = parseAllDetail(txt, new Date(2026, 11, 24), {});
+          return {n: r.tasks.length, title: r.tasks[0] && r.tasks[0].title, date: r.tasks[0] && r.tasks[0].date,
+                  anchor: r.tasks[0] && r.tasks[0].anchor, cat: r.tasks[0] && r.tasks[0].category, left: r.leftovers.length};
+        }""")
+        check(notice["n"] == 1 and notice["title"] == "上报申请学生情况" and notice["date"] == "2026-12-28"
+              and notice["anchor"] == "due" and notice["cat"] == "班务" and notice["left"] == 0,
+              "V3.6.3 评优通知整段只解析出 1 条「上报申请学生情况」", notice)
 
         check(hp.locator(".hm-todo .n").inner_text() == "3", "底部待办显示未完成数量")
         check(hp.locator(".hm-ph").inner_text() == "记一件事" and hp.locator(".hm-caret").count() == 1, "底部纸槽显示输入提示与光标")

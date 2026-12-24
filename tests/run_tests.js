@@ -376,12 +376,34 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
   ok(f6.tasks.length===0 && f6.leftovers.length===0,"3.2 排除：完成不了就算了",JSON.stringify(f6));
 })();
 
+/* ============ 5.9 V3.6.3 通知条款降噪：一条通知只留主任务 ============ */
+(function(){
+  var notice="各位班主任，2026年度“夕阳情”奖学金开始申请发放了。具体要求如下：\n一、奖励对象：公办义务教育阶段学校中品学兼优或在某一方面有突出表现的家庭困难学生。\n二、奖励办法\n获奖学生每人按300元标准发放奖学金，并颁发荣誉证书。\n\n请班主任于24日-28日前，上报申请学生情况，学校将张榜公示，并利用学期结业式对获奖学生进行颁奖表彰。";
+  var r=parse(notice,new Date(2026,11,24));
+  ok(r.tasks.length===1,"V3.6.3 通知只生成 1 张卡（对象/办法/金额/表彰不单独成卡）",JSON.stringify(r.tasks.map(function(x){return x.title;})));
+  var t=r.tasks[0]||{};
+  ok(t.title==="上报申请学生情况","V3.6.3 标题剥离“请班主任于…前，”得到“上报申请学生情况”",t.title);
+  ok(t.date==="2026-12-28" && t.anchor==="due" && t.category==="班务","V3.6.3 截止 12-28 / due / 班务",JSON.stringify([t.date,t.anchor,t.category]));
+  ok(r.leftovers.length===0,"V3.6.3 条款说明不进入未识别片段",JSON.stringify(r.leftovers));
+
+  var r2=parse("请各位班主任在12月28日前，提交班级名单",new Date(2026,11,24));
+  ok(r2.tasks.length===1 && r2.tasks[0].date==="2026-12-28" && r2.tasks[0].title.indexOf("班主任")<0 && r2.tasks[0].title.indexOf("28")<0,
+     "V3.6.3 通用祈使框架“请各位班主任在…前，”不进入标题",JSON.stringify(r2.tasks.map(function(x){return [x.title,x.date];})));
+
+  var r3=parse("一、奖励对象：家庭困难学生\n二、奖励办法\n每人资助500元奖学金\n请班主任于28日前上报申请学生名单",new Date(2026,11,24));
+  ok(r3.tasks.length===1 && r3.tasks[0].date==="2026-12-28","V3.6.3 编号条款整段降噪，仅保留上报任务",JSON.stringify(r3.tasks.map(function(x){return [x.title,x.date];})));
+  ok(r3.leftovers.length===0,"V3.6.3 编号条款不进入未识别片段",JSON.stringify(r3.leftovers));
+
+  var r4=parse("本次共评选10名获奖学生，每人资助500元",new Date(2026,11,24));
+  ok(r4.tasks.length===0,"V3.6.3 评选名额/资助金额说明不成卡",JSON.stringify(r4.tasks.map(function(x){return x.title;})));
+})();
+
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V3.6.2"')>=0,"APP_VERSION=V3.6.2");
-  ok(html.indexOf('var ARGUS_VERSION = "3.6.2"')>=0,"ARGUS_VERSION=3.6.2");
+  ok(html.indexOf('var APP_VERSION = "V3.6.3"')>=0,"APP_VERSION=V3.6.3");
+  ok(html.indexOf('var ARGUS_VERSION = "3.6.3"')>=0,"ARGUS_VERSION=3.6.3");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v3-6-2")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v3-6-3")>=0,"sw.js 缓存版本升级");
   // V3.6 主界面「晨光日历」：结构、字体、周次字号与双主题 token
   ok(html.indexOf(".hm-num{font-family:var(--h-serif);font-size:108px")>=0,"V3.6：衬线 108px 大日期");
   ok(html.indexOf(".hm-wk{font-size:14px")>=0,"V3.6：周次字号放大到 14px");
@@ -406,7 +428,7 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 })();
 
 console.log("========================================");
-console.log("Argus 3.6.2 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 3.6.3 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){
   console.log("---- 失败项 ----");
   failures.forEach(function(f,i){ console.log((i+1)+". "+f); });
