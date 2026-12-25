@@ -1,9 +1,9 @@
 {
- "model": "argus-mini-0.5",
+ "model": "argus-mini-1090k",
  "profile": "ultra5",
  "tag": "v4",
  "config": {
-  "version": "argus-mini-0.5",
+  "version": "argus-mini-1090k",
   "dim1": 72,
   "ch1": 240,
   "fc1": 384,

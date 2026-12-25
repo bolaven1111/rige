@@ -32,16 +32,16 @@ var BASE=new Date(2026,11,14);
 (function(){
   var raw=fs.readFileSync(path.join(ROOT,"argus-model.js"),"utf8");
   ok(raw.length>20000 && raw.length<3000*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB，1.5MB 内）",raw.length);
-  ok(MODEL.v==="argus-mini-0.5","模型版本 argus-mini-0.5",MODEL.v);
+  ok(MODEL.v==="argus-mini-1090k","模型版本 argus-mini-1090k（按参数命名）",MODEL.v);
   ok(MODEL.m1 && MODEL.m2 && MODEL.labels.length===8 && MODEL.tags.length===9,"模型结构完整");
   ok(!!MODEL.vocab && MODEL.vocab.length>1000 && MODEL.unk_rows>0,"0.4 模型带显式字符词表与 UNK 桶");
   ok(MODEL.m1.pool==="maxmean" && MODEL.m1.convs && MODEL.m1.convs.length===3,"0.4 M1：maxmean 池化 + 三卷积核");
   ok(MODEL.m2.convs && MODEL.m2.convs.length===3 && MODEL.m2.residual===true,"0.4 M2：三层空洞卷积 + 残差");
   ok(MODEL.params>=300000 && MODEL.params<=1500000,"参数量在 V4 预算内（约 109 万，"+MODEL.params+"）",MODEL.params);
   ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
-  ok(/<script defer src="\.\/argus-model\.js\?v=0\.5\.0"><\/script>/.test(html),"index.html 以带版本号地址 defer 引入权重文件");
+  ok(/<script defer src="\.\/argus-model\.js\?v=1090k"><\/script>/.test(html),"index.html 以带版本号地址 defer 引入权重文件");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("./argus-model.js?v=0.5.0")>=0 && sw.indexOf("rige-pwa-v4-0-1")>=0 && sw.indexOf('cache: "reload"')>=0 && sw.indexOf("precacheOne")>=0,"Service Worker 预缓存带版本权重、安装强制刷新并升版本");
+  ok(sw.indexOf("./argus-model.js?v=1090k")>=0 && sw.indexOf("rige-pwa-v4-0-2")>=0 && sw.indexOf('cache: "reload"')>=0 && sw.indexOf("precacheOne")>=0,"Service Worker 预缓存带版本权重、安装强制刷新并升版本");
   var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"||r.id==="R082"; });
   ok(rules.length===4,"ARGUS_RULES 登记 R079-R082");
   var rules3=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R086"||r.id==="R087"; });
@@ -62,7 +62,7 @@ var BASE=new Date(2026,11,14);
 var env=makeEnv(), A=env.__api;
 ok(A.ArgusModel.load(MODEL)===true,"权重加载成功");
 ok(A.ArgusModel.isReady(),"加载后 isReady=true");
-ok(A.ArgusModel.info().version==="argus-mini-0.5","info 返回版本");
+ok(A.ArgusModel.info().version==="argus-mini-1090k","info 返回迷你模型标识");
 (function(){
   var fx=JSON.parse(fs.readFileSync(path.join(ROOT,"tools","model_fixtures.json"),"utf8"));
   var labelOk=0, probMax=0, tagOk=0, tagTot=0, tagExact=0;
@@ -158,18 +158,18 @@ ok(A.ArgusModel.info().version==="argus-mini-0.5","info 返回版本");
 /* 5.6 3.1 用户反馈六条分歧与噪声守门 */
 (function(){
   var q1=A.ArgusModel.predictM1("周四完成学习通网上教研"), s1=A.ArgusModel.predictM2("周四完成学习通网上教研");
-  ok(q1.label==="task" && q1.pTask>=0.85,"mini 0.3：完成网上教研判为任务（"+Math.round(q1.pTask*100)+"%）");
-  ok(s1.spans.DATE.indexOf("周四")>=0 && s1.spans.CORE.join("").indexOf("教研")>=0,"mini 0.3：日期与核心槽位覆盖教研",JSON.stringify(s1.spans));
+  ok(q1.label==="task" && q1.pTask>=0.85,"mini 早期：完成网上教研判为任务（"+Math.round(q1.pTask*100)+"%）");
+  ok(s1.spans.DATE.indexOf("周四")>=0 && s1.spans.CORE.join("").indexOf("教研")>=0,"mini 早期：日期与核心槽位覆盖教研",JSON.stringify(s1.spans));
   var s2=A.ArgusModel.predictM2("下周四完成社团学习评价表");
-  ok(s2.spans.PLACE.length===0 && s2.spans.CORE.join("").indexOf("评价表")>=0,"mini 0.3：社团学习评价表不误标地点",JSON.stringify(s2.spans));
+  ok(s2.spans.PLACE.length===0 && s2.spans.CORE.join("").indexOf("评价表")>=0,"mini 早期：社团学习评价表不误标地点",JSON.stringify(s2.spans));
   var q2=A.ArgusModel.predictM1("明天吃一顿费大厨");
-  ok(q2.label==="task" && q2.pTask>=0.85,"mini 0.3：外食计划判为任务（"+Math.round(q2.pTask*100)+"%）");
+  ok(q2.label==="task" && q2.pTask>=0.85,"mini 早期：外食计划判为任务（"+Math.round(q2.pTask*100)+"%）");
   var q3=A.ArgusModel.predictM1("时长约10分钟");
-  ok(q3.label!=="task" && q3.pTask<0.5,"mini 0.3：时长约10分钟不判任务",q3.label+"/"+q3.pTask);
+  ok(q3.label!=="task" && q3.pTask<0.5,"mini 早期：时长约10分钟不判任务",q3.label+"/"+q3.pTask);
   var q4=A.ArgusModel.predictM1("数学组有主题式教研案例展示交流环节");
-  ok(q4.label!=="task" && q4.pTask<0.5,"mini 0.3：描述性活动介绍不判任务",q4.label+"/"+q4.pTask);
+  ok(q4.label!=="task" && q4.pTask<0.5,"mini 早期：描述性活动介绍不判任务",q4.label+"/"+q4.pTask);
   var q5=A.ArgusModel.predictM1("我等你消息给我打电话就行");
-  ok(q5.label!=="task" && q5.pTask<0.5,"mini 0.3：客套安排不判任务",q5.label+"/"+q5.pTask);
+  ok(q5.label!=="task" && q5.pTask<0.5,"mini 早期：客套安排不判任务",q5.label+"/"+q5.pTask);
   var noise1=A.parseAllDetail("要去的直接接在后面",BASE,{});
   ok(noise1.tasks.length===0 && noise1.leftovers.length===0,"3.1 守门：接龙尾巴不补位也不进未识别",JSON.stringify(noise1));
   var noise2=A.parseAllDetail("还是在妇幼保健院",BASE,{});
@@ -178,7 +178,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.5","info 返回版本");
   ok(noise3.tasks.length===0,"3.1 守门：无宾语泛指令“你去一趟”不补位",JSON.stringify(noise3));
 })();
 
-/* 5.7 mini 0.4 真实任务句样例：任务意图与槽位 */
+/* 5.7 mini 真实任务句样例：任务意图与槽位 */
 (function(){
   var t1=A.ArgusModel.predictM1("周末抽空在眼镜店验光配镜。");
   ok(t1.label==="task","0.4 M1：真实任务句判为 task",t1.label+"/"+t1.pTask);
@@ -247,7 +247,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.5","info 返回版本");
 })();
 
 console.log("========================================");
-console.log("Argus 4.0.1 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 4.0.0 mini 1090K 测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
 else console.log("全部通过 ✓");
 process.exit(failed?1:0);

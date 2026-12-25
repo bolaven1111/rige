@@ -39,7 +39,7 @@ PROFILES = {
               "dim2": 48, "ch2": 176, "dils": [1, 2, 4], "residual": True,
               "drop": 0.28, "drop2": 0.08, "ls": 0.03, "wd": 3e-4, "epochs1": 12, "epochs2": 12},
     # V4 / mini 0.5：放宽到约 128 万参数，吸收文档级/篇章级数据（用户已允许 >100 万）
-    "ultra5": {"version": "argus-mini-0.5", "dim1": 72, "ch1": 240, "fc1": 384, "pool": "maxmean",
+    "ultra5": {"version": "argus-mini-1090k", "dim1": 72, "ch1": 240, "fc1": 384, "pool": "maxmean",
                "dim2": 48, "ch2": 176, "dils": [1, 2, 4], "residual": True,
                "drop": 0.28, "drop2": 0.08, "ls": 0.03, "wd": 3e-4, "epochs1": 12, "epochs2": 12},
 }

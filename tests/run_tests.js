@@ -400,10 +400,10 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V4.0.1"')>=0,"APP_VERSION=V4.0.1");
-  ok(html.indexOf('var ARGUS_VERSION = "4.0.1"')>=0,"ARGUS_VERSION=4.0.1");
+  ok(html.indexOf('var APP_VERSION = "V4.0.2"')>=0,"APP_VERSION=V4.0.2");
+  ok(html.indexOf('var ARGUS_VERSION = "4.0.0"')>=0,"ARGUS_VERSION=4.0.0");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v4-0-1")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v4-0-2")>=0,"sw.js 缓存版本升级");
   // V3.6 主界面「晨光日历」：结构、字体、周次字号与双主题 token
   ok(html.indexOf(".hm-num{font-family:var(--h-serif);font-size:108px")>=0,"V3.6：衬线 108px 大日期");
   ok(html.indexOf(".hm-wk{font-size:14px")>=0,"V3.6：周次字号放大到 14px");
@@ -428,7 +428,7 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 })();
 
 console.log("========================================");
-console.log("Argus 4.0.1 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 4.0.0 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){
   console.log("---- 失败项 ----");
   failures.forEach(function(f,i){ console.log((i+1)+". "+f); });

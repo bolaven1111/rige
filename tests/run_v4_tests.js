@@ -202,10 +202,10 @@ var docEval=(function(){
   ok(docEval.falseRate<=0.05 || docEval.falseRate<=1/21, "P1 无任务文档误成卡率 ≤5%（"+docEval.falseRate.toFixed(3)+"）");
 })();
 
-/* ============ E. P2：mini 0.5 文档级 OOD + 否决机制 ============ */
+/* ============ E. P2：mini 1090K 文档级 OOD + 否决机制 ============ */
 (function(){
-  ok(MODEL.v==="argus-mini-0.5" && MODEL.params>1000000, "P2 mini 0.5 参数量 > 100 万（"+MODEL.params+"）");
-  ok(API.ArgusModel.isReady(), "P2 mini 0.5 在解析器中加载成功");
+  ok(MODEL.v==="argus-mini-1090k" && MODEL.params>1000000, "P2 mini 1090K 参数量 > 100 万（"+MODEL.params+"）");
+  ok(API.ArgusModel.isReady(), "P2 mini 1090K 在解析器中加载成功");
   /* OOD 抽样 90 条（v4_eval）任务/非任务二分类 */
   var rows=fs.readFileSync(path.join(ROOT,"tools","data","v4_eval.jsonl"),"utf8").split("\n").filter(Boolean).map(function(l){ return JSON.parse(l); });
   var step=Math.max(1,Math.floor(rows.length/90));
@@ -217,7 +217,7 @@ var docEval=(function(){
     if(predTask===goldTask) correct++;
     else if(goldTask) falseNeg++; else falsePos++;
   }
-  ok(correct/n>=0.90, "P2 mini 0.5 OOD 抽样可执行性判断 ≥90%（"+correct+"/"+n+"）", "FN"+falseNeg+" FP"+falsePos);
+  ok(correct/n>=0.90, "P2 mini 1090K OOD 抽样可执行性判断 ≥90%（"+correct+"/"+n+"）", "FN"+falseNeg+" FP"+falsePos);
   /* 否决：低置信规则卡被降级为待确认，不删除；高置信守卫卡不受影响 */
   var ts=[
     {id:"x1",title:"食堂今天有包子",raw:"食堂今天有包子",date:null,time:null,_argus:{tier:"mid",why:["开放候选"],score:1}},
@@ -236,7 +236,7 @@ var docEval=(function(){
 /* ============ 输出 ============ */
 if(docEval.misses.length) console.log("文档级金标差异（供参考）：\n  "+docEval.misses.join("\n  "));
 console.log("========================================");
-console.log("Argus 4.0.1 V4 测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 4.0.0 V4 测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); process.exit(1); }
 console.log("全部通过 ✓");
 console.log("DOC_EVAL "+JSON.stringify({docs:docEval.docs,f1:+docEval.f1.toFixed(4),precision:+docEval.precision.toFixed(4),recall:+docEval.recall.toFixed(4),falseRate:+docEval.falseRate.toFixed(4),frag:docEval.frag}));

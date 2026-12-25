@@ -1,25 +1,25 @@
-# 日格 Argus 4.0.1 交付报告
+# 日格 Argus 4.0.2 交付报告
 
-> 版本：应用 **V4.0.1** / 解析引擎 **Argus 4.0.1** / 端侧模型 **argus-mini-0.5（1,089,874 参数，本次未改动）**
-> 交付时间：2026-12-25（V4.0.1 界面细节修正与版本号/模型号分离；V4.0.0 的 P0/P1/P2 内容见下文）
+> 应用版本：**V4.0.2** / 模型号 **Argus 4.0.0**（守卫 Guard + mini 1090K，1,089,874 参数；本次未改动）
+> 交付时间：2026-12-25（V4.0.2 界面细节修正与模型号口径修正；V4.0.0 的 P0/P1/P2 内容见下文）
 > 约束遵守：纯本地、零联网、零第三方运行时依赖、ES5 风格、既有任务字段与备份格式兼容
 
 ---
 
 ## 1. 一句话总结
 
-按 V4「**候选—裁决**」架构完成三阶段改造：**P0** 修掉“当天截止过零点消失”“区间日期取错端”“责任人误吞词”等正确性问题；**P1** 重写日期区间/时长/重复/节次/责任人/标题抽取，引入文档类型与句角色过滤，让“夕阳情奖学金”这类长通知收敛为 1 张卡、会议纪要多任务准确成卡、问句与背景句不再误报；**P2** 将端侧模型扩到 **argus-mini-0.5（1,089,874 参数，int8 约 1.09 MB）**，新增 420 条文档级 OOD 评测集（纯自写模板），并接入“模型否决”机制对低置信规则卡降级为待复核。
+按 V4「**候选—裁决**」架构完成三阶段改造：**P0** 修掉“当天截止过零点消失”“区间日期取错端”“责任人误吞词”等正确性问题；**P1** 重写日期区间/时长/重复/节次/责任人/标题抽取，引入文档类型与句角色过滤，让“夕阳情奖学金”这类长通知收敛为 1 张卡、会议纪要多任务准确成卡、问句与背景句不再误报；**P2** 将端侧模型扩到 **mini 1090K（1,089,874 参数，int8 约 1.09 MB）**，新增 420 条文档级 OOD 评测集（纯自写模板），并接入“模型否决”机制对低置信规则卡降级为待复核。
 
 所有代码、语料生成模板与提示词均为**自研**，未复制任何开源项目代码或语料；参考的开源项目仅用于确认“文档级角色过滤 + 候选/裁决分离”的通用设计思路（许可证核验与来源声明见第 7 节）。
 
 ---
 
-## 1.0.1 V4.0.1 界面细节修正与版本号分离
+## 1.0.1 V4.0.2 界面细节修正与模型号口径
 
 - **右滑返回白边与闪动**：侧滑返回时垫在下方的主页视差层改为完整铺满上下安全区（`#edge-underlay.edge-home` 去掉 `data-view=home` 之外的 #app 安全区 padding 与 `body::before` 顶条），底色同步纸色/浅粉；返回提交时先切回主页再移除垫层，不再出现“白边 → 无白边”的闪动。
 - **底部输入框上移**：新增 `syncKeyboardInset()`，用 `visualViewport` 计算键盘遮挡高度写入 `--kb`，底部 `.sheet`（含编辑弹层）只按键盘高度锚定，并锁住整页滚动；输入文字过程中弹层不再随 Safari 视口平移而上移。
 - **主页灰字**：删除“今天空着”右侧的“写一件，或从收件箱排进来”，以及“接下来”右侧的“本周余下”，只保留主标题。
-- **版本号与模型号分离**：应用/解析引擎版本升至 **V4.0.1 / Argus 4.0.1**，`sw.js` 缓存 `rige-pwa-v4-0-1`；端侧模型号保持 **argus-mini-0.5**（权重未变，`?v=0.5.0` 不变）。设置页“关于”分为「版本与更新记录 → V4.0.1」与「模型档案 → mini 0.5」；模型档案页改为按模型号（0.5 / 0.4 / 0.3 / 0.2 / 0.1）记录，规则明确：其他更新只升版本号，模型有变动才升模型号。
+- **版本号与模型号**：应用版本升至 **V4.0.2**（`sw.js` 缓存 `rige-pwa-v4-0-2`）；模型号保持 **Argus 4.0.0** 不变——模型号就是 Argus，包含守卫 Guard 与 mini 两部分，任一升级才提升 Argus 版本号；mini 不再叫 0.4 / 0.5，统一以参数量命名为 **mini 1090K**（权重未变，内部标识 `argus-mini-1090k`，预缓存 `?v=1090k`）。设置页“关于”为「版本与更新记录 → V4.0.2」与「模型档案 → Argus 4.0.0」；模型档案页按 Argus 版本记录守卫与 mini 的共同演进。
 - 回归：`run_tests.js` 150/150、`run_model_tests.js` 73/73、`run_v4_tests.js` 118/118、`e2e_browser.py` 104/104 全部通过。
 
 ---
@@ -58,14 +58,14 @@
 
 ---
 
-## 4. P2：argus-mini-0.5 与文档级评测
+## 4. P2：mini 1090K 与文档级评测
 
 ### 4.1 模型规模与结构
 
 - 新 profile `ultra5`：`dim1=72, ch1=240, fc1=384, pool=maxmean, dim2=48, ch2=176, dils=[1,2,4], residual`。
 - 参数量 **1,089,874**（权重参数 1,088,225），int8 约 1.09 MB；`argus-model.js` 1,516,896 字节（约 1.52 MB）。
 - 训练：`--profile ultra5 --user-data all`（含 V4 文档级合成数据 2,600 条训练 / 420 条评测），耗时约 132 秒。
-- 运行时版本常量：`ARGUS_MODEL_VERSION="argus-mini-0.5"`；`sw.js` 预缓存 `./argus-model.js?v=0.5.0`，缓存名 `rige-pwa-v4-0-0`。
+- 运行时版本常量：`ARGUS_MODEL_VERSION="argus-mini-1090k"`；`sw.js` 预缓存 `./argus-model.js?v=1090k`，缓存名 `rige-pwa-v4-0-2`。
 
 ### 4.2 指标（量化后）
 
@@ -104,15 +104,15 @@ V4 文档级合成数据由 `tools/gen_v4_doc_data.py` 生成（自写模板，�
 ## 6. 改动文件清单（相对 V3.6.3）
 
 - `index.html`：V4 S0.5 时态/区间/时长/重复/角色/责任人/标题辅助块；`parseDate` / `parseTime` / `parseActionDate` / `cleanTitleFallback` / `isTaskishLegacy` / `stripTimeText` / `openLayerExclude` / `parseMulti` / `parseNotice` / `addPrepCompanions` / `recordLeftover` / `argusModelAssist` / `sanitizeImportedTask` / 版本常量与日志更新。
-- `sw.js`：缓存名 `rige-pwa-v4-0-0`、预缓存模型 `?v=0.5.0`。
-- `argus-model.js`：argus-mini-0.5 导出文件（1,516,896 字节）。
+- `sw.js`：缓存名 `rige-pwa-v4-0-0`、预缓存模型 `?v=1090k`。
+- `argus-model.js`：mini 1090K 导出文件（1,516,896 字节）。
 - `tools/train_model.py`：新增 `ultra5` profile、V4 文档数据并入训练/评测、新增 `v4_doc_eval` 指标输出。
 - `tools/gen_v4_doc_data.py`：新增，V4 文档级合成数据生成器（自写模板）。
 - `tools/data/v4_train.jsonl` / `v4_eval.jsonl`：新增，V4 文档级训练与评测数据。
-- `tools/model_metrics.json` / `model_raw.npz` / `model_fixtures.json`：0.5 训练产物覆盖。
+- `tools/model_metrics.json` / `model_raw.npz` / `model_fixtures.json`：1090K 模型训练产物覆盖。
 - `tests/run_v4_tests.js`、`tests/gold_docs_v4.json`：新增 V4 专项测试与金标。
 - `tests/run_tests.js`、`tests/run_model_tests.js`、`tests/e2e_browser.py`：版本与断言更新。
-- `argus-4.0.diff` / `argus-4.0.1.diff`：V4.0.0 与 V4.0.1 相对 V3.6.3 的完整补丁。
+- `argus-4.0.diff` / `argus-4.0.1.diff` / `argus-4.0.2.diff`：V4.0.0 / V4.0.1 / V4.0.2 相对 V3.6.3 的完整补丁。
 
 ---
 
@@ -128,6 +128,6 @@ V4 文档级合成数据由 `tools/gen_v4_doc_data.py` 生成（自写模板，�
 
 ## 8. 升级与验证说明
 
-- 版本号：`APP_VERSION="V4.0.0"`、`ARGUS_VERSION="4.0.0"`、`ARGUS_MODEL_VERSION="argus-mini-0.5"`。
+- 版本号：`APP_VERSION="V4.0.0"`、`ARGUS_VERSION="4.0.0"`、`ARGUS_MODEL_VERSION="mini 1090K"`。
 - 升级后首次打开会更新 Service Worker 缓存至 `rige-pwa-v4-0-0`；设置页版本日志新增「V4.0.0 / Argus 4.0.0」条目。
-- 线上验证项：设置页显示 V4.0.0 与 4.0.0；控制台/状态显示「已加载 argus-mini-0.5」；旧任务备份导入后新字段不报错。
+- 线上验证项：设置页显示 V4.0.0 与 4.0.0；控制台/状态显示「已加载 mini 1090K」；旧任务备份导入后新字段不报错。

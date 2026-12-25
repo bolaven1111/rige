@@ -52,7 +52,7 @@ for i, (k, dil) in enumerate(arch.get("m2_convs", [[3, 1], [3, 2]])):
     m2_convs.append(conv_block("m2_c%d" % (i + 1), "m2_c%db" % (i + 1), k, dil=dil))
 
 model = {
-    "v": metrics.get("model", "argus-mini-0.4"),
+    "v": metrics.get("model", "argus-mini-1090k"),
     "built": time.strftime("%Y-%m-%d"),
     "params": int(metrics["params"]),
     "qbytes": int(metrics["quant_bytes"]),
@@ -74,7 +74,7 @@ model = {
         "fc": fc_block("m2_fc"),
     },
 }
-header = ("/* 日格 PWA · 阿耳戈斯端侧小模型权重（" + str(metrics.get("model", "argus-mini-0.4")) + "）\n"
+header = ("/* 日格 PWA · 阿耳戈斯端侧小模型权重（" + str(metrics.get("model", "argus-mini-1090k")) + "）\n"
           " * 由 tools/train_model.py + tools/export_model.py 自动生成，请勿手改。\n"
           " * M1：字符词表嵌入 + 多尺度卷积(max+mean) -> 分句意图 8 类（task/chat/past/question/discuss/hypothesis/negation/info）\n"
           " * M2：字符词表嵌入 + 多层空洞卷积(残差) -> 逐字 BIO 槽位（DATE/TIME/PLACE/CORE）\n"

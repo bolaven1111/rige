@@ -2910,14 +2910,14 @@ var ARGUS_RULES=[
   {id:"R076",stage:"S1",fn:"parseDate",what:"只写周次（上周/下周/上上周/下下周）落到该周周一",cases:"cases_open_v21.json",since:"2.1"},
   {id:"R077",stage:"S1/S2/S3",fn:"cleanTitleFallback/cleanPlace/decideAnchor/categoryOf",what:"2.1.1 语料修复：标题去时间/转述词、老师处地点裁剪、转出与回执锚点、材料/班务/进修类别边界",cases:"七套语料（corpus7）",since:"2.1.1"},
   {id:"R078",stage:"S3.5",fn:"openLayerExclude/OPEN_BOILER",what:"开放层套话/日程调整/停课/接龙/咨询排除；被动审核从句与待办状态边界",cases:"七套语料（corpus7）+ 种子集",since:"2.1.1"},
-  {id:"R079",stage:"S7",fn:"ArgusModel",what:"mini（端侧小模型 argus-mini-0.4，约 97 万参数、int8 约 945 KB）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
+  {id:"R079",stage:"S7",fn:"ArgusModel",what:"mini（端侧小模型 mini 969K，约 97 万参数、int8 约 945 KB）纯JS推理：M1 分句意图 8 类 + M2 字符级 BIO 槽位；权重缺失自动关闭",cases:"tests/run_model_tests.js",since:"2.2"},
   {id:"R080",stage:"S7",fn:"argusShadowRecord/argusShadowStats",what:"影子模式：只比较守卫 Guard 与 mini 的分歧并本机记录，不改变任何解析结果与界面候选",cases:"tests/run_model_tests.js + E2E",since:"2.2"},
   {id:"R081",stage:"S7",fn:"argusModelAssist/argusAssistFilter",what:"mini 补位：守卫 Guard 未成卡的片段，由 mini 高置信补为待确认候选（不默认勾选、可关闭、不覆盖守卫结果）",cases:"tests/run_model_tests.js + E2E",since:"2.3"},
-  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"mini 升级 argus-mini-0.2：通知/制度/接龙/称谓等硬负例重训 + 30-50 万参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"},
+  {id:"R082",stage:"S7",fn:"argusAssistTitle/argusModelAssist",what:"mini 早期升级（约 390K 参数）：通知/制度/接龙/称谓等硬负例重训 + 参数扩容 + 补位标题清洗与噪声守门扩展",cases:"tests/run_model_tests.js + E2E",since:"2.4"},
   {id:"R083",stage:"S2/S3",fn:"titleOf/isTaskishLegacy/recordLeftover",what:"3.1 守卫修正：完成+教研/培训标题补全为“完成网上教研”；描述性“有……环节”、客套安排“等你消息…就行”、纯时长度量不再成卡或进未识别区",cases:"tests/run_tests.js + tests/run_model_tests.js",since:"3.1"},
-  {id:"R084",stage:"S7",fn:"argusAssistFilter/ArgusModel",what:"mini 升级 argus-mini-0.3：补完成网上教研/社团评价表/外食计划正例，补时长/描述活动/客套安排硬负例，减少地点误标与标题分歧",cases:"tests/run_model_tests.js + 野生样例",since:"3.1"},
+  {id:"R084",stage:"S7",fn:"argusAssistFilter/ArgusModel",what:"mini 补正例与硬负例：补完成网上教研/社团评价表/外食计划正例，补时长/描述活动/客套安排硬负例，减少地点误标与标题分歧",cases:"tests/run_model_tests.js + 野生样例",since:"3.1"},
   {id:"R085",stage:"S1/S2/S4",fn:"parseDate/parseBaParts/titleOf/openShape/parseMulti/recordLeftover",what:"3.2 守卫：月末/第N个周几/最后工作日/元旦等日期；把字句标题与地点、并列宾语、顺序动作切分、地点调整回并；去不了/条件改期/时间不变等噪声排除",cases:"tests/run_tests.js + tests/run_corpus7.js",since:"3.2"},
-  {id:"R086",stage:"S7",fn:"ArgusModel/argusAssistFilter",what:"mini 升级 argus-mini-0.4：显式字符词表 + maxmean 池化 + 多层空洞卷积残差；1000 条真实任务句（含复合句/子任务/时间地点标注）深度训练，参数约 97 万、int8 约 945 KB；时间/地点/核心槽位与标题补位同步受益",cases:"tests/run_model_tests.js + tools/eval_user_dataset.js",since:"3.3"},
+  {id:"R086",stage:"S7",fn:"ArgusModel/argusAssistFilter",what:"mini 升级到 969K：显式字符词表 + maxmean 池化 + 多层空洞卷积残差；1000 条真实任务句（含复合句/子任务/时间地点标注）深度训练，参数约 97 万、int8 约 945 KB；时间/地点/核心槽位与标题补位同步受益",cases:"tests/run_model_tests.js + tools/eval_user_dataset.js",since:"3.3"},
   {id:"R087",stage:"S7/UI",fn:"feedbackRecord/feedbackExportJSONL/downloadFeedbackFile/feedback_to_training.py",what:"3.3 反馈闭环：确认/改标题/取消高置信误报自动记为本地训练反馈，影子分歧另存；可导出 JSONL（label+shadow），经 tools/feedback_to_training.py 转成训练语料自动并入下一轮重训",cases:"tests/run_model_tests.js + E2E + tools/feedback_to_training.py",since:"3.3"}
 ];
 /* ================= Argus Mini · 端侧小模型推理（补位 + 影子） =================
@@ -2988,7 +2988,7 @@ var ArgusModel=(function(){
   }
   function prepare(M){
     if(!M||!M.m1||!M.m2) throw new Error("模型结构不完整");
-    if(!/^argus-mini-0\.(1|2|3|4|5)$/.test(String(M.v||""))) throw new Error("不支持的模型版本："+M.v);
+    if(!/^argus-mini-\d+k$/i.test(String(M.v||""))) throw new Error("不支持的模型版本："+M.v);
     if(M.vocab){
       vmap={}; vlen=String(M.vocab).length; unkRows=+M.unk_rows||128;
       var vs=String(M.vocab);
@@ -3293,10 +3293,11 @@ function shadowDiffTags(x){
   if(x.diffTitle) a.push("标题");
   return a.length?a.join(" / "):"一致";
 }
+function miniLabel(params){ return "mini "+Math.round(Number(params||0)/1000)+"K"; }
 function argusShadowSummaryText(){
   var mi=ArgusModel.info(), st=argusShadowStats(), d=argusShadowData();
   var lines=[];
-  lines.push("日格 "+(typeof APP_VERSION!=="undefined"?APP_VERSION:"")+" · Argus "+(typeof ARGUS_VERSION!=="undefined"?ARGUS_VERSION:"")+" · mini "+(mi.ready?mi.version:"未加载")+" · mini 补位："+(argusAssistOn()?"已开启":"已关闭"));
+  lines.push("日格 "+(typeof APP_VERSION!=="undefined"?APP_VERSION:"")+" · 模型 Argus "+(typeof ARGUS_VERSION!=="undefined"?ARGUS_VERSION:"")+" · "+(mi.ready?miniLabel(mi.params):"mini 未加载")+" · mini 补位："+(argusAssistOn()?"已开启":"已关闭"));
   lines.push("观察分句 "+st.clauses+"；任务一致 "+st.taskAgreeRate+"%（守卫独判 "+st.taskRuleOnly+" / mini 独判 "+st.taskModelOnly+"）；差异：日期 "+st.dateDiff+" 时间 "+st.timeDiff+" 地点 "+st.placeDiff+" 标题 "+st.titleDiff+"；分歧记录 "+st.recordCount+" 条");
   var recs=(d.records||[]).slice().reverse().slice(0,12);
   if(recs.length){
@@ -3527,9 +3528,9 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V4.0.1";
-var ARGUS_VERSION = "4.0.1";
-var ARGUS_MODEL_VERSION = "argus-mini-0.5";
+var APP_VERSION = "V4.0.2";
+var ARGUS_VERSION = "4.0.0";
+var ARGUS_MODEL_VERSION = "argus-mini-1090k";
 var state = {
   view:"home",
   quickMenu:false,
@@ -3956,7 +3957,7 @@ function renderSettings(){
   var mi=ArgusModel.info();
   var st=argusShadowStats();
   var assist=argusAssistOn();
-  var miLine=mi.ready?("已加载 "+mi.version+" · "+Math.round(mi.params/1000)+"k 参数 · int8 "+Math.round(mi.qbytes/1024)+" KB"):"mini 权重未加载";
+  var miLine=mi.ready?("已加载 "+miniLabel(mi.params)+" · int8 "+Math.round(mi.qbytes/1024)+" KB · 本地推理"):"mini 权重未加载";
   var lastBackup=s.lastExport?new Date(s.lastExport).toLocaleDateString():"还没备份过";
   return '<div class="nav"><button class="icon-btn back" data-act="backHome" aria-label="返回主页" title="返回主页">'+icon("back",25)+'</button><span class="nt">设置</span></div>'
     +'<div class="scroll settings-scroll">'
@@ -3985,7 +3986,7 @@ function renderSettings(){
     +'<div class="sect"><span>关于</span></div>'
     +'<div class="group">'
       +'<button class="srow srow-btn" data-act="openVersion"><div class="srow-main"><div class="srow-label">版本与更新记录</div><div class="srow-sub">应用版本与更新日志</div></div><span class="srow-val">'+APP_VERSION+'</span><span class="schev">'+icon("chev",16)+'</span></button>'
-      +'<button class="srow srow-btn" data-act="openArgus"><div class="srow-main"><div class="srow-label">模型档案</div><div class="srow-sub">mini 端侧模型的版本与训练说明</div></div><span class="srow-val">mini '+String(ARGUS_MODEL_VERSION).replace("argus-mini-","")+'</span><span class="schev">'+icon("chev",16)+'</span></button>'
+      +'<button class="srow srow-btn" data-act="openArgus"><div class="srow-main"><div class="srow-label">模型档案</div><div class="srow-sub">守卫 Guard 与 mini 的版本说明</div></div><span class="srow-val">Argus '+ARGUS_VERSION+'</span><span class="schev">'+icon("chev",16)+'</span></button>'
     +'</div>'
     +'</div>';
 }
@@ -4057,8 +4058,9 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
-    ["V4.0.1 · 界面细节修正","右滑返回时垫在下面的主页改为完整铺满上下安全区，返回成功后不再闪出白边；底部输入弹层在键盘弹出与输入过程中保持锚定，不再随文字上移；主页去掉“写一件，或从收件箱排进来”和“本周余下”两处小灰字。本次只改应用界面与版本规则：应用版本升到 V4.0.1，mini 模型未改动，仍为 argus-mini-0.5。"],
-    ["V4.0.0 · 候选—裁决 四层解析","时态层重写：所有时间比较按本地日历日，当天截止的任务过了零点不再消失；24日-28日这类区间统一取结束端为截止并保留起始端；本周内/这月底等模糊周期落到明确日期；开一个小时解析为时长属性而不是第二张卡；每周一/每月1日解析为重复规则；第三节课只作节次备注、不再伪造 09:50。篇章层新增通知/纪要/聊天先验与句角色裁决：校方后续安排、金额证书条款、通知引子不再成卡；会议纪要按责任人拆出行动项，责任人写入 assignee、不混进标题。标题改用 span 级抽取：保留上报/提交/召开等动词与宾语修饰语，剥掉日期残片与逾期尾巴。mini 升级 0.5（约 109 万参数，文档级数据重训），并能对低置信规则卡行使否决——降级为待确认，不静默删除。"],
+    ["V4.0.2 · 模型号口径修正","明确模型号就是 Argus（包含守卫 Guard 与 mini 两部分）：任一升级都只提升 Argus 版本号；mini 不再用 0.x 编号，改以参数量命名为 mini 1090K。本次仅修正界面文案与命名，应用版本 V4.0.2，模型号 Argus 4.0.0 不变。"],
+    ["V4.0.1 · 界面细节修正","右滑返回时垫在下面的主页改为完整铺满上下安全区，返回成功后不再闪出白边；底部输入弹层在键盘弹出与输入过程中保持锚定，不再随文字上移；主页去掉“写一件，或从收件箱排进来”和“本周余下”两处小灰字。本次只改应用界面：应用版本升到 V4.0.1，模型号 Argus 4.0.0 不变。"],
+    ["V4.0.0 · 候选—裁决 四层解析","时态层重写：所有时间比较按本地日历日，当天截止的任务过了零点不再消失；24日-28日这类区间统一取结束端为截止并保留起始端；本周内/这月底等模糊周期落到明确日期；开一个小时解析为时长属性而不是第二张卡；每周一/每月1日解析为重复规则；第三节课只作节次备注、不再伪造 09:50。篇章层新增通知/纪要/聊天先验与句角色裁决：校方后续安排、金额证书条款、通知引子不再成卡；会议纪要按责任人拆出行动项，责任人写入 assignee、不混进标题。标题改用 span 级抽取：保留上报/提交/召开等动词与宾语修饰语，剥掉日期残片与逾期尾巴。mini 升级到 1090K（约 109 万参数，文档级数据重训），并能对低置信规则卡行使否决——降级为待确认，不静默删除。模型号随之升到 Argus 4.0.0。"],
     ["V3.6.3 · 通知降噪","一条通知只留真正要做的那件事：奖励对象、奖励办法、金额标准、证书、学校将公示/表彰等条款与“开始申请了”引子不再各自成卡；标题去掉“请班主任于…前”的称呼与期限前缀，只留动作与对象，例如“上报申请学生情况”。"],
     ["V3.6.2 · 顶部真正铺满","把状态栏改为沉浸式透明（black-translucent），主界面纸面与晨光直接铺到屏幕最顶，不再被 iOS 的白色状态栏挡住；状态栏文字与图标颜色随纸色自适应，其它页面状态栏也与页面底色一致。"],
     ["V3.6.1 · 上下铺满屏幕","修复主界面上下出现空白条的问题：暖纸背景、晨光与纸纹现在从状态栏下一直铺到屏幕底部，底部纸槽按安全区高度自动上移，不再露出白边和灰底；状态栏颜色也随纸面与主题同步。"],
@@ -4066,15 +4068,15 @@ function sheetVersion(){
     ["V3.5.1 · 主界面恢复原样","主界面回到 V3.4 的版式与观感：八日格、今日卡、以后卡、菜单按钮和底部“待办 / 输入”按钮都恢复原样；设置页与待办页保留 V3.5 的新版效果。"],
     ["V3.5 · 设置页与待办页视觉整理","设置页：改成卡片分组行，主题/单双周自绘下拉，日期点开选择器，导入收成整行入口，mini 补位改为开关，诊断收进独立面板，版本与模型档案变成“关于”行。待办页：所有事项合并为一张分组卡，已完成显示对勾和删除线、不再整条铺灰，左滑露出删除。"],
     ["V3.4 · 待办清单","主页输入左侧新增「待办」按钮：点开是一张轻量清单页，输入小事回车即记；每条前有空心圆点，点一下整条变灰并划掉；已划掉的事项会在下一个早上 8:00 自动消失（系统自动计时，无需手动清理）。待办只存本机，并随备份一起迁移。"],
-    ["V3.3.2 · 模型加载自愈","修复个别设备升级后出现「未加载 mini 权重」的问题：模型脚本加载失败或版本不匹配时，会自动带时间戳重试拉取最新权重；Service Worker 预缓存改为逐项容错，不再因单个资源失败导致新缓存装不上。mini 0.4 未改动。"],
-    ["V3.3.1 · 修复模型缓存错配","修复更新到 V3.3.0 后设置页仍显示「已加载 argus-mini-0.3」的问题：模型脚本改为带版本号的地址，Service Worker 安装时强制绕过 HTTP 缓存预取全套文件，避免新旧版本缓存错配。"],
-    ["V3.3 · mini 深度进化 + 反馈闭环","mini 升级 argus-mini-0.4：显式字符词表、maxmean 池化、三层空洞卷积残差，参数扩到约 97 万（int8 约 945 KB）。用 1000 条真实任务句（含复合句、子任务、时间/地点/核心标注）深度训练后，留出 200 条上任务判定 100%、槽位 F1 99.2%，全部 1000 条上时间/地点原文完整覆盖 99.8% / 99.9%。新增反馈闭环：手动建卡、改标题、取消高置信误报都会记一条本地训练反馈，可一键导出 JSONL，经工具转换后直接回灌下一轮 mini 重训。全部只在本机，不上传。"],
+    ["V3.3.2 · 模型加载自愈","修复个别设备升级后出现「未加载 mini 权重」的问题：模型脚本加载失败或版本不匹配时，会自动带时间戳重试拉取最新权重；Service Worker 预缓存改为逐项容错，不再因单个资源失败导致新缓存装不上。mini 969K 未改动。"],
+    ["V3.3.1 · 修复模型缓存错配","修复更新到 V3.3.0 后设置页仍显示「已加载旧版 mini」的问题：模型脚本改为带版本号的地址，Service Worker 安装时强制绕过 HTTP 缓存预取全套文件，避免新旧版本缓存错配。"],
+    ["V3.3 · mini 深度进化 + 反馈闭环","mini 升级到 969K：显式字符词表、maxmean 池化、三层空洞卷积残差，参数扩到约 97 万（int8 约 945 KB）。用 1000 条真实任务句（含复合句、子任务、时间/地点/核心标注）深度训练后，留出 200 条上任务判定 100%、槽位 F1 99.2%，全部 1000 条上时间/地点原文完整覆盖 99.8% / 99.9%。新增反馈闭环：手动建卡、改标题、取消高置信误报都会记一条本地训练反馈，可一键导出 JSONL，经工具转换后直接回灌下一轮 mini 重训。全部只在本机，不上传。"],
     ["V3.2 · 守卫更懂口语","时间说法补齐：“月底最后一个周五”“这个月最后一个工作日”“下个月第一个周一”“元旦前一天”都能落到正确日期。把字句和并列对象不再走样：“去教务处把材料交了”标题是“交材料”、“交教案和课件”不再丢课件；“先开会，再改作业，最后填表”会拆成三条；“地点改到二楼会议室”会并回“开家长会”这张卡。同时清理“明天去不了”“如果下雨就改期”“时间不变，地点改到…”等噪声，不再误成任务或未识别片段。"],
     ["V3.1 · 标题更准，噪声更少","修复“周四完成学习通网上教研”被缩写为“出教研”的问题，现在标题是“完成网上教研”；“数学组有主题式教研案例展示交流环节”这类活动介绍、纯时长“时长约10分钟”和“我等你消息给我打电话就行”这类客套安排不再误成任务或未识别片段。mini 升到 0.3：补入“下周四完成社团学习评价表”“明天吃一顿费大厨”等正例与时长/描述活动硬负例，减少地点误标与标题分歧。"],
     ["V3.0 · 守卫 Guard 与 mini 正式就位","给两位搭档定下名字：规则解析引擎叫「守卫 Guard」，端侧小模型叫「mini」。守卫负责识别、切分与全部后处理；mini 只在守卫漏掉的片段上高置信补位，并持续记录两者的分歧。阿耳戈斯模型号随之升到 3.0。"],
     ["更大的眼睛 · 39 万参数 mini","mini 从约 11 万参数扩到 39 万（int8 约 383 KB）。重训数据补上通知、制度、接龙、称谓、祝贺、菜单等硬负例与短祈使正例，并修正语料弱标签把守卫漏句误当任务的问题；补位标题也更干净：食堂通知、接龙、制度说明不再误补，“去洗车”“元旦去泡温泉”仍能补成待确认卡。"],
     ["mini 补位 · 让没见过的小事也有卡","mini 不再只旁路观察：守卫没认出的短片段，只要 mini 以高置信判为任务，就会生成一张“待确认”候选卡——不默认勾选、可编辑、可一键关闭，也不会改动守卫已确认的任务。通知、接龙、制度等噪声会被守门条件挡在外面；设置页新增“复制摘要”，可把分歧一键复制发给开发者。"],
-    ["影子观察 · 先观察再出手","初代端侧小模型 argus-mini-0.1（约 112k 参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。先以影子模式记录它与守卫的分歧；权重缺失自动退回纯守卫。"],
+    ["影子观察 · 先观察再出手","初代端侧小模型 mini 112K（约 11.2 万参数、int8 约 110 KB）：M1 判断分句意图，M2 逐字标出时间/地点/任务核心。先以影子模式记录它与守卫的分歧；权重缺失自动退回纯守卫。"],
     ["越用越懂你 · 本地学习","手动建卡或改一次标题后，阿耳戈斯会把这句说法、里面的新词和相似句式记在本机：下次同一句直接复用，含新词的句子（社团手册、小蓝本、水费）立即受益。设置里可查看、单条删除或一键清空，全部不上传。"],
     ["没认出来的，也不再悄悄消失","粘贴结果下方新增“没认出来的片段”，点一下即可手动建卡并顺手教会它；候选卡分高置信/待确认/可能三档，高置信默认勾选，待确认由你决定。口语里的“别忘了买奶粉”不再被当尾巴裁掉。"],
     ["长出词表之外的耳朵","无动词的“周五前教案检查”“明天下午社团活动”、无日期的“别忘了带笔”、把字句“把物业费交一下”“把绘本还给图书馆”都能进候选；“周三家长会已经开过了”“如果下雨就不去了”等叙述与假设继续守住不误报。"],
@@ -4096,24 +4098,34 @@ function sheetVersion(){
     +'<div class="version-foot">从八日格出发，把时间还给生活。<br>仍然无云同步。删除主屏图标或清除浏览器网站数据前，请先分享备份。</div>';
 }
 function sheetArgus(){
-  var modelVer=String(ARGUS_MODEL_VERSION).replace("argus-mini-","");
   var logs=[
-    ["argus-mini-0.5 · 文档级理解与裁决参与","约 109 万参数（int8 约 1.09 MB）：加入文档级硬负例、句角色与责任人行动项训练，新增 420 条文档级 OOD 评测（M2 span F1 95.36%，exec 判定 F1 100%）。运行时可对低置信规则卡行使否决——降级为待确认，不静默删除。随应用 V4.0.0 首次发布，应用 V4.0.1 未改动。"],
-    ["argus-mini-0.4 · 显式字符词表与残差卷积","约 97 万参数（int8 约 945 KB）：显式字符词表 + maxmean 池化 + 三层空洞卷积残差；用 1000 条真实任务句训练，槽位与任务判定明显提升。随应用 V3.3 发布。"],
-    ["argus-mini-0.3 · 减少误判","补入网上教研、社团评价表等正例与时长/描述活动/客套安排硬负例，减少地点误标与标题分歧。随应用 V3.1 发布。"],
-    ["argus-mini-0.2 · 硬负例重训","通知、制度、接龙、称谓等硬负例重训，参数扩到约 39 万，补位更克制。随应用 V3.0 发布。"],
-    ["argus-mini-0.1 · 影子观察","约 11 万参数（int8 约 110 KB）：先以影子模式判断分句意图并逐字标注时间/地点/核心，记录与守卫的分歧。"]
+    ["Argus 4.0.0 · 候选—裁决 四层","守卫 Guard：L0 文档/句角色 → L1 高召回候选 → L2 实体消解（区间/截止/重复/时长/节次/责任人）→ L3 裁决合并 → L4 标题抽取。修掉当天截止任务随时钟漂移的缺陷；区间取结束端、时长不增卡、节次不伪造钟点；校方后续与金额/证书条款不再成卡；会议纪要责任人进入 assignee；标题保留完整动宾短语且无数字残片。mini 同步升级为 mini 1090K（约 109 万参数、int8 约 1.09 MB），加入文档级硬负例与责任人行动项训练；对低置信规则卡可降级为待确认。"],
+    ["Argus 3.6.3 · 通知降噪","通知正文里的对象/办法/标准/表彰条款与“开始……了”引子不再被误判为待办；整段评优通知只留一条祈使主任务，标题剥离称呼与期限前缀。守卫与 mini 能力不变。"],
+    ["Argus 3.6.2 · 沉浸状态栏","主界面进入沉浸式状态栏（black-translucent），纸面直达屏幕顶；manifest 主题色与静态 theme-color 同步为纸色，避免冷启动时闪白。"],
+    ["Argus 3.6.1 · 安全区铺满","主页纸面延伸进顶部状态栏与底部安全区，状态栏颜色跟随主界面纸色与主题；解析与模型能力不变。"],
+    ["Argus 3.6 · 晨光日历","主界面焕新为纸感印刷与日光主题：清晨暖光、纸纹、衬线大日期、朱印与周尺计数。守卫、mini 与解析能力不变；设置页与待办页沿用 3.5 的视觉整理。"],
+    ["Argus 3.5.1 · 主界面回退","主界面恢复 V3.4 观感；设置页与待办页沿用 3.5 的视觉整理。解析与模型能力不变。"],
+    ["Argus 3.5 · 视觉整理","统一三页的圆角、间距、字阶与颜色 token；重排设置页的信息层级，把 mini 补位改为开关、诊断收纳到二级面板；待办支持左滑删除与对勾完成态。解析与模型能力不变。"],
+    ["Argus 3.4 · 待办清单","在日格的日常任务之外加了一张更轻的待办页：随手记、点一下划掉、每天早 8:00 自动清理已完成项。localStorage 单独存放并纳入备份载荷。"],
+    ["Argus 3.3.2 · 模型加载自愈","模型脚本加载失败或版本不匹配时自动绕过缓存重试，Service Worker 预缓存逐项容错，避免升级过渡期出现「未加载」。"],
+    ["Argus 3.3.1 · 缓存一致性修复","模型文件使用带版本号的地址，Service Worker 安装时强制刷新缓存，保证模型更新后不再出现「应用已是新版而模型仍是旧版」的错配。"],
+    ["Argus 3.3 · mini 969K 与反馈闭环","mini 升级为 mini 969K（约 97 万参数、int8 约 945 KB）：显式字符词表替代哈希嵌入，maxmean 池化保留强弱特征，M2 改为多层空洞卷积并加残差。同时打通反馈闭环：App 内确认、改标题、拒绝的记录可导出 JSONL，转成训练语料后自动进入下一轮训练。"],
+    ["Argus 3.0 · 守卫 Guard × mini","正式给两位搭档命名：守卫 Guard 是规则解析引擎，负责识别、切分、标题清洗与全部后处理；mini 是端侧小模型，只补守卫漏掉的短片段，并记录两者的分歧。"],
+    ["Argus 2.4 · mini 390K","mini 参数从约 112K 扩到 390K，用通知、制度、接龙、称谓、菜单等硬负例重训；误补明显收敛，补位标题更干净，仍坚持“只补守卫漏掉的、待确认不默认勾选、可随时关闭”。"],
+    ["Argus 2.3 · mini 补位（有限接管）","mini 开始真正出手：仅对守卫未成卡的片段，高置信判为任务时生成“待确认”候选，不抢守卫已确认的卡片；可编辑、可关闭，权重缺席时自动退回纯守卫。"],
+    ["Argus 2.1 · 开放候选 + 个人学习","不再只靠“见过才识别”的封闭词表：未命中的子句也有一次成为候选的机会，再用过去/疑问/假设/否定等线索排除；未识别片段可一键手动建卡，并在本机记住你的说法。"]
   ];
-  return sheetHead("模型档案 · "+ARGUS_MODEL_VERSION)
-    +'<div class="version-hero"><div class="version-big">mini</div><div class="version-sub">'+esc(ARGUS_MODEL_VERSION)+' · 模型号独立于应用版本</div></div>'
+  var mi=ArgusModel.info(), mn=mi.ready?miniLabel(mi.params):"mini 1090K";
+  return sheetHead("阿耳戈斯 Argus "+ARGUS_VERSION+" · 模型档案")
+    +'<div class="version-hero"><div class="version-big">Argus</div><div class="version-sub">阿耳戈斯 '+ARGUS_VERSION+' · 守卫 Guard + '+esc(mn)+'</div></div>'
     +logs.map(function(x){ return '<div class="version-log">'+icon("sparkle",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
-    +'<div class="version-foot">模型号只在权重变化时升级；界面与解析规则等更新只升级应用版本。<br>当前模型 '+esc(ARGUS_MODEL_VERSION)+'（mini '+esc(modelVer)+'），应用版本 '+APP_VERSION+'。</div>';
+    +'<div class="version-foot">模型号 Argus 包含守卫 Guard 与 '+esc(mn)+'：任一升级都会提升 Argus 版本号；mini 以参数量命名。<br>应用版本独立于模型号：界面等其他更新只修改应用版本 '+APP_VERSION+'。</div>';
 }
 function shadowStatusText(){
   var mi=ArgusModel.info();
   if(!mi.ready) return "未加载 mini 权重"+(mi.err?("："+mi.err):"（模型脚本未就绪或仍在校验缓存，守卫 Guard 照常工作）");
   var st=argusShadowStats();
-  var head="已加载 "+mi.version+" · "+Math.round(mi.params/1000)+"k 参数 · int8 "+Math.round(mi.qbytes/1024)+" KB";
+  var head="已加载 "+miniLabel(mi.params)+" · int8 "+Math.round(mi.qbytes/1024)+" KB";
   var assist=argusAssistOn()?"mini 补位已开启（守卫漏掉的片段会生成待确认卡片）":"mini 补位已关闭（只保留影子观察）";
   if(!st.clauses) return head+"；"+assist+"。解析一段文字后这里会出现比较结果。";
   return head+"；"+assist+"；影子已观察 "+st.clauses+" 个分句，守卫与 mini 任务判定一致 "+st.taskAgreeRate+"%，分歧记录 "+st.recordCount+" 条。";
@@ -4131,7 +4143,7 @@ function sheetShadow(){
       +'<div class="learn-sub">差异：'+esc(diff)+'</div></div></div>';
   }).join("");
   return sheetHead("mini · 记录与分歧")
-    +'<div class="trmeta" style="margin:8px 2px 10px">'+esc(mi.ready?("mini "+mi.version+" 会为守卫漏掉的片段做高置信补位（待确认、不默认勾选），并记录与守卫的分歧；全部只在本机，不上传。"+(argusAssistOn()?"当前补位已开启。":"当前补位已关闭，仅观察。")):"模型未加载：请确认 argus-model.js 与 index.html 在同一目录。")+'</div>'
+    +'<div class="trmeta" style="margin:8px 2px 10px">'+esc(mi.ready?(miniLabel(mi.params)+" 会为守卫漏掉的片段做高置信补位（待确认、不默认勾选），并记录与守卫的分歧；全部只在本机，不上传。"+(argusAssistOn()?"当前补位已开启。":"当前补位已关闭，仅观察。")):"模型未加载：请确认 argus-model.js 与 index.html 在同一目录。")+'</div>'
     +'<div class="trmeta" style="margin:0 2px 10px">已观察 '+st.clauses+' 个分句 · 任务判定一致 '+st.taskAgreeRate+'%（守卫独判 '+st.taskRuleOnly+' / mini 独判 '+st.taskModelOnly+'）· 日期差异 '+st.dateDiff+' · 时间差异 '+st.timeDiff+' · 地点差异 '+st.placeDiff+' · 标题差异 '+st.titleDiff+'</div>'
     +(recs?'<div class="sect"><span>最近分歧</span><span>'+Math.min(30,st.recordCount)+' / '+st.recordCount+'</span></div>'+recs:'<div class="empty">还没有分歧记录<br>解析几段文字后，这里会列出守卫与 mini 判断不同的分句</div>')
     +'<div class="trmeta" style="margin:10px 2px 0">训练反馈：已收集 '+fb.items+' 条（确认 '+fb.task+' / 拒绝 '+fb.reject+'）+ 手动学习 '+fb.personal+' 条 + 分歧 '+fb.shadow+' 条。导出的 JSONL 可直接交给训练脚本回灌 mini，全部只在本机。</div>'
@@ -5605,6 +5617,6 @@ if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/
 }
 /* ================= UI END ================= */
 </script>
-<script defer src="./argus-model.js?v=0.5.0"></script>
+<script defer src="./argus-model.js?v=1090k"></script>
 </body>
 </html>
