@@ -52,7 +52,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V4.0.0" in body and "4.0.0" in body and "mini" in body, "设置页显示 V4.0.0 / 阿耳戈斯 4.0.0 / mini", body[:160])
+        check("V4.0.1" in body and "4.0.1" in body and "mini 0.5" in body, "设置页分开展示应用版本 V4.0.1 与模型号 mini 0.5", body[:200])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 

@@ -236,7 +236,7 @@ var docEval=(function(){
 /* ============ 输出 ============ */
 if(docEval.misses.length) console.log("文档级金标差异（供参考）：\n  "+docEval.misses.join("\n  "));
 console.log("========================================");
-console.log("Argus 4.0.0 V4 测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 4.0.1 V4 测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); process.exit(1); }
 console.log("全部通过 ✓");
 console.log("DOC_EVAL "+JSON.stringify({docs:docEval.docs,f1:+docEval.f1.toFixed(4),precision:+docEval.precision.toFixed(4),recall:+docEval.recall.toFixed(4),falseRate:+docEval.falseRate.toFixed(4),frag:docEval.frag}));

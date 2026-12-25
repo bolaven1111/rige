@@ -41,7 +41,7 @@ var BASE=new Date(2026,11,14);
   ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
   ok(/<script defer src="\.\/argus-model\.js\?v=0\.5\.0"><\/script>/.test(html),"index.html 以带版本号地址 defer 引入权重文件");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("./argus-model.js?v=0.5.0")>=0 && sw.indexOf("rige-pwa-v4-0-0")>=0 && sw.indexOf('cache: "reload"')>=0 && sw.indexOf("precacheOne")>=0,"Service Worker 预缓存带版本权重、安装强制刷新并升版本");
+  ok(sw.indexOf("./argus-model.js?v=0.5.0")>=0 && sw.indexOf("rige-pwa-v4-0-1")>=0 && sw.indexOf('cache: "reload"')>=0 && sw.indexOf("precacheOne")>=0,"Service Worker 预缓存带版本权重、安装强制刷新并升版本");
   var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"||r.id==="R082"; });
   ok(rules.length===4,"ARGUS_RULES 登记 R079-R082");
   var rules3=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R086"||r.id==="R087"; });
@@ -247,7 +247,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.5","info 返回版本");
 })();
 
 console.log("========================================");
-console.log("Argus 4.0.0 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 4.0.1 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
 else console.log("全部通过 ✓");
 process.exit(failed?1:0);
