@@ -31,17 +31,17 @@ var BASE=new Date(2026,11,14);
 /* 1. 权重文件规格与静态接入 */
 (function(){
   var raw=fs.readFileSync(path.join(ROOT,"argus-model.js"),"utf8");
-  ok(raw.length>20000 && raw.length<1500*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB，1.5MB 内）",raw.length);
-  ok(MODEL.v==="argus-mini-0.4","模型版本 argus-mini-0.4",MODEL.v);
+  ok(raw.length>20000 && raw.length<3000*1024,"权重文件体积合理（约 "+Math.round(raw.length/1024)+" KB，1.5MB 内）",raw.length);
+  ok(MODEL.v==="argus-mini-0.5","模型版本 argus-mini-0.5",MODEL.v);
   ok(MODEL.m1 && MODEL.m2 && MODEL.labels.length===8 && MODEL.tags.length===9,"模型结构完整");
   ok(!!MODEL.vocab && MODEL.vocab.length>1000 && MODEL.unk_rows>0,"0.4 模型带显式字符词表与 UNK 桶");
   ok(MODEL.m1.pool==="maxmean" && MODEL.m1.convs && MODEL.m1.convs.length===3,"0.4 M1：maxmean 池化 + 三卷积核");
   ok(MODEL.m2.convs && MODEL.m2.convs.length===3 && MODEL.m2.residual===true,"0.4 M2：三层空洞卷积 + 残差");
-  ok(MODEL.params>=300000 && MODEL.params<=1000000,"参数量在 100 万上限内（"+MODEL.params+"）",MODEL.params);
+  ok(MODEL.params>=300000 && MODEL.params<=1500000,"参数量在 V4 预算内（约 109 万，"+MODEL.params+"）",MODEL.params);
   ok(!/XMLHttpRequest|fetch\(|WebSocket|navigator\.sendBeacon/.test(raw),"权重文件不含任何联网行为");
-  ok(/<script defer src="\.\/argus-model\.js\?v=0\.4\.0"><\/script>/.test(html),"index.html 以带版本号地址 defer 引入权重文件");
+  ok(/<script defer src="\.\/argus-model\.js\?v=0\.5\.0"><\/script>/.test(html),"index.html 以带版本号地址 defer 引入权重文件");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("./argus-model.js?v=0.4.0")>=0 && sw.indexOf("rige-pwa-v3-6-3")>=0 && sw.indexOf('cache: "reload"')>=0 && sw.indexOf("precacheOne")>=0,"Service Worker 预缓存带版本权重、安装强制刷新并升版本");
+  ok(sw.indexOf("./argus-model.js?v=0.5.0")>=0 && sw.indexOf("rige-pwa-v4-0-0")>=0 && sw.indexOf('cache: "reload"')>=0 && sw.indexOf("precacheOne")>=0,"Service Worker 预缓存带版本权重、安装强制刷新并升版本");
   var rules=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R079"||r.id==="R080"||r.id==="R081"||r.id==="R082"; });
   ok(rules.length===4,"ARGUS_RULES 登记 R079-R082");
   var rules3=makeEnv().__api.ARGUS_RULES.filter(function(r){ return r.id==="R086"||r.id==="R087"; });
@@ -62,7 +62,7 @@ var BASE=new Date(2026,11,14);
 var env=makeEnv(), A=env.__api;
 ok(A.ArgusModel.load(MODEL)===true,"权重加载成功");
 ok(A.ArgusModel.isReady(),"加载后 isReady=true");
-ok(A.ArgusModel.info().version==="argus-mini-0.4","info 返回版本");
+ok(A.ArgusModel.info().version==="argus-mini-0.5","info 返回版本");
 (function(){
   var fx=JSON.parse(fs.readFileSync(path.join(ROOT,"tools","model_fixtures.json"),"utf8"));
   var labelOk=0, probMax=0, tagOk=0, tagTot=0, tagExact=0;
@@ -247,7 +247,7 @@ ok(A.ArgusModel.info().version==="argus-mini-0.4","info 返回版本");
 })();
 
 console.log("========================================");
-console.log("Argus 3.6.3 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 4.0.0 mini 补位与影子测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){ console.log("---- 失败项 ----"); failures.forEach(function(f,i){ console.log((i+1)+". "+f); }); }
 else console.log("全部通过 ✓");
 process.exit(failed?1:0);

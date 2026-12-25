@@ -34,10 +34,14 @@ PROFILES = {
     "small": {"version": "argus-mini-0.4", "dim1": 24, "ch1": 48, "fc1": 64, "pool": "max",
               "dim2": 16, "ch2": 48, "dils": [1, 2], "residual": False,
               "drop": 0.15, "drop2": 0.0, "ls": 0.03, "wd": 3e-4, "epochs1": 8, "epochs2": 8},
-    # 约 97 万参数（<=100 万），最终候选
+    # 约 97 万参数（<=100 万），0.4 最终候选
     "ultra": {"version": "argus-mini-0.4", "dim1": 64, "ch1": 224, "fc1": 352, "pool": "maxmean",
               "dim2": 48, "ch2": 176, "dils": [1, 2, 4], "residual": True,
               "drop": 0.28, "drop2": 0.08, "ls": 0.03, "wd": 3e-4, "epochs1": 12, "epochs2": 12},
+    # V4 / mini 0.5：放宽到约 128 万参数，吸收文档级/篇章级数据（用户已允许 >100 万）
+    "ultra5": {"version": "argus-mini-0.5", "dim1": 72, "ch1": 240, "fc1": 384, "pool": "maxmean",
+               "dim2": 48, "ch2": 176, "dils": [1, 2, 4], "residual": True,
+               "drop": 0.28, "drop2": 0.08, "ls": 0.03, "wd": 3e-4, "epochs1": 12, "epochs2": 12},
 }
 
 CFG = dict(PROFILES["ultra"])
@@ -429,6 +433,11 @@ def build_datasets(args):
     va_syn = read_jsonl(os.path.join(DATA, "val.jsonl"))
     te_syn = read_jsonl(os.path.join(DATA, "test.jsonl"))
     corpus = read_jsonl(os.path.join(DATA, "corpus_clauses.jsonl"))
+    # V4 文档级数据（篇章角色/校方后续/金额条款/责任人行动项）：仅用于 0.5 训练与 OOD 评估
+    v4_train = read_jsonl(os.path.join(DATA, "v4_train.jsonl"))
+    v4_eval = read_jsonl(os.path.join(DATA, "v4_eval.jsonl"))
+    tr_syn = tr_syn + v4_train
+    te_syn = te_syn + v4_eval
     # 词表：所有训练/评估可见文本（无标签泄漏，纯字符集合）
     all_texts = [x["text"] for x in tr_syn + va_syn + te_syn + corpus]
     if args.user_data != "none":
@@ -528,6 +537,7 @@ def build_datasets(args):
         "user_tasks": len(user_train), "user_clauses": len(user_clauses), "user_negs": len(user_negs),
         "feedback": len(fb), "val": len(va_syn), "test": len(te_syn), "corpus5_eval": len(c5),
         "m1_train_total": len(tr_m1), "m2_train_total": len(tr_m2), "user_eval_holdout": len(u_ev),
+        "v4_doc_train": len(v4_train), "v4_doc_eval": len(v4_eval),
     }
     return tr_m1, va_m1, te_m1, tr_m2, va_m2, te_m2, u_ev, user_eval, c5, info
 
@@ -714,6 +724,39 @@ def main():
         }
         print("USER_HOLDOUT", json.dumps(user_eval_metrics, ensure_ascii=False), flush=True)
 
+    # V4 文档级 OOD 指标（量化后）：动作句/校方后续/金额条款/责任人行动项
+    v4_metrics = None
+    v4_eval = read_jsonl(os.path.join(DATA, "v4_eval.jsonl"))
+    if v4_eval:
+        v4_pred = []
+        v4_probs = []
+        for x in v4_eval:
+            p = m1_np(x["text"])
+            v4_probs.append(p)
+            v4_pred.append(int(p.argmax()))
+        v4_gold = [LABELS.index(x["label"]) for x in v4_eval]
+        v4_acc = sum(int(a == b) for a, b in zip(v4_pred, v4_gold)) / len(v4_eval)
+        v4_f1 = macro_f1(v4_pred, v4_gold)
+        # 可执行性：task vs 非 task 二分类
+        v4_bin = [int((p.argmax() == 0)) for p in v4_probs]
+        v4_gbin = [int(g == 0) for g in v4_gold]
+        tp = sum(1 for a, b in zip(v4_bin, v4_gbin) if a and b)
+        fp = sum(1 for a, b in zip(v4_bin, v4_gbin) if a and not b)
+        fn = sum(1 for a, b in zip(v4_bin, v4_gbin) if not a and b)
+        v4_pre = tp / (tp + fp) if tp + fp else 0
+        v4_rec = tp / (tp + fn) if tp + fn else 0
+        v4_bf1 = 2 * v4_pre * v4_rec / (v4_pre + v4_rec) if v4_pre + v4_rec else 0
+        v4_tags = []
+        for x in v4_eval:
+            lg = m2_np(x["text"]).tolist()
+            ids = viterbi(lg)
+            v4_tags.append([TAGS[j] for j in ids])
+        v4_sf1, v4_pre2, v4_rec2, v4_per = span_metrics(v4_eval, v4_tags)
+        v4_metrics = {"n": len(v4_eval), "m1_acc": round(v4_acc, 4), "m1_macro_f1": round(sum(v4_f1) / len(v4_f1), 4),
+                      "exec_bin_f1": round(v4_bf1, 4), "exec_precision": round(v4_pre, 4), "exec_recall": round(v4_rec, 4),
+                      "m2_span_f1": round(v4_sf1, 4), "per_slot_f1": v4_per}
+        print("V4_EVAL", json.dumps(v4_metrics, ensure_ascii=False), flush=True)
+
     # fixtures：合成测试 60 条 + 用户留出/训练中抽样 40 条（校验 JS/Python 完全一致）
     fixtures = []
     rng = random.Random(5)
@@ -777,6 +820,7 @@ def main():
         "m2": {"synthetic_test_span_f1": round(qsf1, 4), "span_precision": round(qpre, 4), "span_recall": round(qrec, 4),
                "per_slot_f1": qper, "token_acc": round(qtok, 4), "quantized": True},
         "user_eval": user_eval_metrics,
+        "v4_doc_eval": v4_metrics,
         "user_all_training": args.user_data == "all",
         "params": total_params,
         "weight_params": total_weights,

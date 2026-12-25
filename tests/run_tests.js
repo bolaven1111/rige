@@ -303,7 +303,7 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
   ok(b.tasks.length===1 && b.tasks[0].title==="完成网上教研" && b.tasks[0].date==="2026-12-17",
      "3.1 标题：周四完成学习通网上教研→完成网上教研",JSON.stringify(b.tasks.map(function(t){return [t.title,t.date];})));
   var c=parse("下周四完成社团学习评价表");
-  ok(c.tasks.length===1 && c.tasks[0].title==="社团学习评价表" && c.tasks[0].date==="2026-12-24" && c.tasks[0].place==="",
+  ok(c.tasks.length===1 && c.tasks[0].title==="完成社团学习评价表" && c.tasks[0].date==="2026-12-24" && c.tasks[0].place==="",
      "3.1 复合名词：社团学习评价表不把社团误作地点",JSON.stringify(c.tasks.map(function(t){return [t.title,t.date,t.place];})));
   var d=parse("数学组有主题式教研案例展示交流环节");
   ok(d.tasks.length===0 && d.leftovers.length===0,"3.1 排除：描述性“有……环节”不成卡也不进未识别",JSON.stringify(d));
@@ -326,7 +326,7 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
   var a4=tasks("这个月最后一个工作日交表");
   ok(a4.length===1 && a4[0].date==="2026-12-31","3.2 时间：这个月最后一个工作日=12-31",JSON.stringify(a4.map(function(t){return [t.title,t.date];})));
   var a5=tasks("元旦前完成年度总结");
-  ok(a5.length===1 && a5[0].date==="2026-12-31" && a5[0].title==="完成总结","3.2 时间+标题：元旦前完成年度总结",JSON.stringify(a5.map(function(t){return [t.title,t.date];})));
+  ok(a5.length===1 && a5[0].date==="2026-12-31" && a5[0].title==="完成年度总结","3.2 时间+标题：元旦前完成年度总结",JSON.stringify(a5.map(function(t){return [t.title,t.date];})));
   var hol=API.parseDate("2026年元旦",BASE).date;
   ok(hol && hol.getFullYear()===2026 && hol.getMonth()===0 && hol.getDate()===1,"3.2 时间：显式年份节日 2026年元旦");
 
@@ -400,10 +400,10 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V3.6.3"')>=0,"APP_VERSION=V3.6.3");
-  ok(html.indexOf('var ARGUS_VERSION = "3.6.3"')>=0,"ARGUS_VERSION=3.6.3");
+  ok(html.indexOf('var APP_VERSION = "V4.0.0"')>=0,"APP_VERSION=V4.0.0");
+  ok(html.indexOf('var ARGUS_VERSION = "4.0.0"')>=0,"ARGUS_VERSION=4.0.0");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v3-6-3")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v4-0-0")>=0,"sw.js 缓存版本升级");
   // V3.6 主界面「晨光日历」：结构、字体、周次字号与双主题 token
   ok(html.indexOf(".hm-num{font-family:var(--h-serif);font-size:108px")>=0,"V3.6：衬线 108px 大日期");
   ok(html.indexOf(".hm-wk{font-size:14px")>=0,"V3.6：周次字号放大到 14px");
@@ -428,7 +428,7 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 })();
 
 console.log("========================================");
-console.log("Argus 3.6.3 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 4.0.0 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){
   console.log("---- 失败项 ----");
   failures.forEach(function(f,i){ console.log((i+1)+". "+f); });

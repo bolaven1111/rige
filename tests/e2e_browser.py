@@ -52,7 +52,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V3.6.3" in body and "3.6.3" in body and "mini" in body, "设置页显示 V3.6.3 / 阿耳戈斯 3.6.3 / mini", body[:160])
+        check("V4.0.0" in body and "4.0.0" in body and "mini" in body, "设置页显示 V4.0.0 / 阿耳戈斯 4.0.0 / mini", body[:160])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -185,7 +185,7 @@ def main():
 
         # 5.5) mini 补位与影子：已加载、有观察、可复制摘要、可导出、可清空
         st_text = pg.locator("#app").inner_text()
-        check("已加载 argus-mini-0.4" in st_text and "mini 补位" in st_text, "设置页显示 mini 已加载与补位状态", st_text[-200:])
+        check("已加载 argus-mini-0.5" in st_text and "mini 补位" in st_text, "设置页显示 mini 已加载与补位状态", st_text[-200:])
         check("mini 补位：已关闭" in st_text, "步骤3关闭的 mini 补位状态保持")
         pg.locator('[data-act="toggleAssist"]').first.click()
         pg.wait_for_timeout(150)
