@@ -1,7 +1,7 @@
-# 日格 Argus 4.0.2 交付报告
+# 日格 Argus 4.0.3 交付报告
 
-> 应用版本：**V4.0.2** / 模型号 **Argus 4.0.0**（守卫 Guard + mini 1090K，1,089,874 参数；本次未改动）
-> 交付时间：2026-12-25（V4.0.2 界面细节修正与模型号口径修正；V4.0.0 的 P0/P1/P2 内容见下文）
+> 应用版本：**V4.0.3** / 模型号 **Argus 4.0.0**（守卫 Guard + mini 1090K，1,089,874 参数；本次未改动）
+> 交付时间：2026-12-25（V4.0.3 修复 iOS 键盘遮挡粘贴框；V4.0.2 模型号口径修正；V4.0.0 的 P0/P1/P2 内容见下文）
 > 约束遵守：纯本地、零联网、零第三方运行时依赖、ES5 风格、既有任务字段与备份格式兼容
 
 ---
@@ -14,12 +14,20 @@
 
 ---
 
+## 1.0.2 V4.0.3 键盘遮挡修复
+
+- **根因**：iOS 键盘弹出时可能不缩 `window.innerHeight`，而是把可视视口平移（`visualViewport.offsetTop` 增大）。原来的 `kb = innerHeight - vv.height - vv.offsetTop` 把平移量又减了回去，算出键盘高度为 0；同时 V4.0.1 加的 `scrollTo(0,0)` 还在和 Safari 的自动平移对抗，导致弹层停在布局视口底部、被键盘整块盖住。
+- **修法**：弹层改为按 visualViewport 的真实矩形定位——新增 `html.kb-open #sheet-root` 固定层，`height: var(--vvh)` + `translateY(var(--vvt))`，`.sheet` 在层内 `position:absolute; bottom:0`，底部始终贴住键盘上沿；编辑弹层在键盘态占满可视高度。删掉 `scrollTo(0,0)` 强制回顶，监听 `visualViewport` 的 `resize`/`scroll` 与 focusin/focusout/旋转实时同步。
+- 本次仅改界面，应用版本升至 **V4.0.3**（缓存 `rige-pwa-v4-0-3`）；模型号 Argus 4.0.0、mini 1090K 均未改动。
+
+---
+
 ## 1.0.1 V4.0.2 界面细节修正与模型号口径
 
 - **右滑返回白边与闪动**：侧滑返回时垫在下方的主页视差层改为完整铺满上下安全区（`#edge-underlay.edge-home` 去掉 `data-view=home` 之外的 #app 安全区 padding 与 `body::before` 顶条），底色同步纸色/浅粉；返回提交时先切回主页再移除垫层，不再出现“白边 → 无白边”的闪动。
 - **底部输入框上移**：新增 `syncKeyboardInset()`，用 `visualViewport` 计算键盘遮挡高度写入 `--kb`，底部 `.sheet`（含编辑弹层）只按键盘高度锚定，并锁住整页滚动；输入文字过程中弹层不再随 Safari 视口平移而上移。
 - **主页灰字**：删除“今天空着”右侧的“写一件，或从收件箱排进来”，以及“接下来”右侧的“本周余下”，只保留主标题。
-- **版本号与模型号**：应用版本升至 **V4.0.2**（`sw.js` 缓存 `rige-pwa-v4-0-2`）；模型号保持 **Argus 4.0.0** 不变——模型号就是 Argus，包含守卫 Guard 与 mini 两部分，任一升级才提升 Argus 版本号；mini 不再叫 0.4 / 0.5，统一以参数量命名为 **mini 1090K**（权重未变，内部标识 `argus-mini-1090k`，预缓存 `?v=1090k`）。设置页“关于”为「版本与更新记录 → V4.0.2」与「模型档案 → Argus 4.0.0」；模型档案页按 Argus 版本记录守卫与 mini 的共同演进。
+- **版本号与模型号**：应用版本升至 **V4.0.2**（`sw.js` 缓存 `rige-pwa-v4-0-3`）；模型号保持 **Argus 4.0.0** 不变——模型号就是 Argus，包含守卫 Guard 与 mini 两部分，任一升级才提升 Argus 版本号；mini 不再叫 0.4 / 0.5，统一以参数量命名为 **mini 1090K**（权重未变，内部标识 `argus-mini-1090k`，预缓存 `?v=1090k`）。设置页“关于”为「版本与更新记录 → V4.0.2」与「模型档案 → Argus 4.0.0」；模型档案页按 Argus 版本记录守卫与 mini 的共同演进。
 - 回归：`run_tests.js` 150/150、`run_model_tests.js` 73/73、`run_v4_tests.js` 118/118、`e2e_browser.py` 104/104 全部通过。
 
 ---
@@ -65,7 +73,7 @@
 - 新 profile `ultra5`：`dim1=72, ch1=240, fc1=384, pool=maxmean, dim2=48, ch2=176, dils=[1,2,4], residual`。
 - 参数量 **1,089,874**（权重参数 1,088,225），int8 约 1.09 MB；`argus-model.js` 1,516,896 字节（约 1.52 MB）。
 - 训练：`--profile ultra5 --user-data all`（含 V4 文档级合成数据 2,600 条训练 / 420 条评测），耗时约 132 秒。
-- 运行时版本常量：`ARGUS_MODEL_VERSION="argus-mini-1090k"`；`sw.js` 预缓存 `./argus-model.js?v=1090k`，缓存名 `rige-pwa-v4-0-2`。
+- 运行时版本常量：`ARGUS_MODEL_VERSION="argus-mini-1090k"`；`sw.js` 预缓存 `./argus-model.js?v=1090k`，缓存名 `rige-pwa-v4-0-3`。
 
 ### 4.2 指标（量化后）
 
@@ -112,7 +120,7 @@ V4 文档级合成数据由 `tools/gen_v4_doc_data.py` 生成（自写模板，�
 - `tools/model_metrics.json` / `model_raw.npz` / `model_fixtures.json`：1090K 模型训练产物覆盖。
 - `tests/run_v4_tests.js`、`tests/gold_docs_v4.json`：新增 V4 专项测试与金标。
 - `tests/run_tests.js`、`tests/run_model_tests.js`、`tests/e2e_browser.py`：版本与断言更新。
-- `argus-4.0.diff` / `argus-4.0.1.diff` / `argus-4.0.2.diff`：V4.0.0 / V4.0.1 / V4.0.2 相对 V3.6.3 的完整补丁。
+- `argus-4.0.diff` / `argus-4.0.1.diff` / `argus-4.0.2.diff` / `argus-4.0.3.diff`：V4.0.0 / V4.0.1 / V4.0.2 / V4.0.3 相对 V3.6.3 的完整补丁。
 
 ---
 

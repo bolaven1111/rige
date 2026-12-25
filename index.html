@@ -275,6 +275,11 @@ button:focus-visible,[data-act]:focus-visible{outline:2px solid rgba(49,87,213,.
 .sheet.editor-fixed>*{flex:0 0 auto}
 .sheet.editor-fixed .note-field{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .sheet.editor-fixed .note-field textarea{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+/* 键盘弹出（或 iOS 平移可视视口）时，把弹层坐标系钉在 visualViewport 上，底部始终贴住键盘上沿 */
+html.kb-open #sheet-root{position:fixed;left:0;right:0;top:0;height:var(--vvh,100dvh);transform:translateY(var(--vvt,0px));pointer-events:none;z-index:50}
+html.kb-open #sheet-root .backdrop{position:absolute;inset:0;pointer-events:auto}
+html.kb-open #sheet-root .sheet{position:absolute;left:0;right:0;bottom:0;max-height:100%;pointer-events:auto}
+html.kb-open #sheet-root .sheet.editor-fixed{height:100%;max-height:100%}
 /* 矮屏保险：空间不够时退回整页滚动，避免按钮被挤出屏幕 */
 @media (max-height:720px){
   .sheet.editor-fixed{height:auto;max-height:95dvh;overflow-y:auto}
@@ -3528,7 +3533,7 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V4.0.2";
+var APP_VERSION = "V4.0.3";
 var ARGUS_VERSION = "4.0.0";
 var ARGUS_MODEL_VERSION = "argus-mini-1090k";
 var state = {
@@ -4052,12 +4057,14 @@ function renderSheet(){
     ta.style.height=Math.min(h,360)+"px";
     ta.style.overflowY=h>360?"auto":"hidden";
   }
+  syncKeyboardInset();
 }
 function sheetHead(title){
   return '<div class="grabber"></div><div class="shead"><span class="stitle">'+esc(title)+'</span><button class="icon-btn sclose" data-act="closeSheet" aria-label="关闭" title="关闭">'+icon("close",20)+'</button></div>';
 }
 function sheetVersion(){
   var logs=[
+    ["V4.0.3 · 键盘遮挡修复","键盘弹出时弹层改为按 visualViewport 的真实矩形定位（顶部偏移 + 高度），不再只算 innerHeight 差值，也不再强制整页滚回顶部。修复 iOS 键盘只平移可视视口时把粘贴框整块盖住的问题：弹层底部现在始终贴住键盘上沿。应用版本 V4.0.3，模型号 Argus 4.0.0 不变。"],
     ["V4.0.2 · 模型号口径修正","明确模型号就是 Argus（包含守卫 Guard 与 mini 两部分）：任一升级都只提升 Argus 版本号；mini 不再用 0.x 编号，改以参数量命名为 mini 1090K。本次仅修正界面文案与命名，应用版本 V4.0.2，模型号 Argus 4.0.0 不变。"],
     ["V4.0.1 · 界面细节修正","右滑返回时垫在下面的主页改为完整铺满上下安全区，返回成功后不再闪出白边；底部输入弹层在键盘弹出与输入过程中保持锚定，不再随文字上移；主页去掉“写一件，或从收件箱排进来”和“本周余下”两处小灰字。本次只改应用界面：应用版本升到 V4.0.1，模型号 Argus 4.0.0 不变。"],
     ["V4.0.0 · 候选—裁决 四层解析","时态层重写：所有时间比较按本地日历日，当天截止的任务过了零点不再消失；24日-28日这类区间统一取结束端为截止并保留起始端；本周内/这月底等模糊周期落到明确日期；开一个小时解析为时长属性而不是第二张卡；每周一/每月1日解析为重复规则；第三节课只作节次备注、不再伪造 09:50。篇章层新增通知/纪要/聊天先验与句角色裁决：校方后续安排、金额证书条款、通知引子不再成卡；会议纪要按责任人拆出行动项，责任人写入 assignee、不混进标题。标题改用 span 级抽取：保留上报/提交/召开等动词与宾语修饰语，剥掉日期残片与逾期尾巴。mini 升级到 1090K（约 109 万参数，文档级数据重训），并能对低置信规则卡行使否决——降级为待确认，不静默删除。模型号随之升到 Argus 4.0.0。"],
@@ -4803,30 +4810,38 @@ function goBack(){
 }
 
 /* 全页左滑返回；底部弹层只从顶部抓手下滑关闭 */
-/* 键盘高度锚定：键盘弹出时只抬高底部弹层，不滚动整页，避免输入过程中弹层上移 */
+/* 键盘锚定：用 visualViewport 的真实矩形定位弹层（iOS 键盘可能只平移 vv.offsetTop 而不缩 innerHeight），
+   不再对整页做 scrollTo，避免和 Safari 的键盘平移互相打架，导致键盘整块盖住输入框 */
 function syncKeyboardInset(){
-  var kb=0, vv=window.visualViewport;
-  if(vv){
-    kb=Math.max(0, Math.round(window.innerHeight - vv.height - (vv.offsetTop||0)));
-    if(kb<50) kb=0;
-  }
-  document.documentElement.style.setProperty("--kb",kb+"px");
+  var vv=window.visualViewport;
+  var vh=window.innerHeight, vtop=0, h=vh;
+  if(vv){ h=vv.height||vh; vtop=vv.offsetTop||0; }
+  var kb=Math.max(0, Math.round(window.innerHeight - h - vtop));
+  if(kb<40) kb=0;
+  var root=document.documentElement;
+  root.style.setProperty("--vvh",Math.round(h)+"px");
+  root.style.setProperty("--vvt",Math.round(vtop)+"px");
+  root.style.setProperty("--kb",kb+"px");
+  var ae=document.activeElement;
+  var editing=!!(ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && state.sheet);
+  var vvShifted=((window.innerHeight - h - vtop) > 40) || (vtop > 2) || (h < window.innerHeight - 40);
+  root.classList.toggle("kb-open", !!(editing && vvShifted));
 }
 if(window.visualViewport){
   window.visualViewport.addEventListener("resize", syncKeyboardInset);
   window.visualViewport.addEventListener("scroll", syncKeyboardInset);
 }
 window.addEventListener("resize", syncKeyboardInset);
+window.addEventListener("orientationchange", function(){ setTimeout(syncKeyboardInset,180); });
 document.addEventListener("focusin", function(ev){
   if(!ev.target || !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
-  if(window.scrollY) window.scrollTo(0,0);
-  setTimeout(function(){ if(window.scrollY) window.scrollTo(0,0); syncKeyboardInset(); },60);
+  syncKeyboardInset();
+  setTimeout(syncKeyboardInset,60); setTimeout(syncKeyboardInset,240); setTimeout(syncKeyboardInset,480);
 });
 document.addEventListener("focusout", function(ev){
   if(!ev.target || !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
-  setTimeout(function(){ if(window.scrollY) window.scrollTo(0,0); syncKeyboardInset(); },80);
+  setTimeout(syncKeyboardInset,80); setTimeout(syncKeyboardInset,260);
 });
-window.addEventListener("scroll", function(){ if(window.scrollY && state.sheet) window.scrollTo(0,0); },{passive:true});
 syncKeyboardInset();
 
 /* 手势后短暂吞掉 click 的唯一守卫：边缘滑动与长按共用，新增手势只需写 GestureGuard.until */
