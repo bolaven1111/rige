@@ -78,7 +78,7 @@ html.edge-home body::before{display:none}
 .backdrop{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:50;animation:fade .18s ease}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#fff;border-radius:20px 20px 0 0;padding:8px 16px calc(14px + env(safe-area-inset-bottom));max-height:95dvh;overflow-y:auto;animation:up .28s cubic-bezier(.32,.72,0,1)}
 .grabber{width:36px;height:4px;border-radius:2px;background:#D1D1D6;margin:2px auto 10px}
-.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;touch-action:none}
 .stitle{font-size:17px;font-weight:600}
 .sclose{font-size:15px;color:#1F4FD8;padding:6px}
 textarea,input,select{font-family:inherit;font-size:16px;color:#1C1C1E;outline:none}
@@ -220,10 +220,10 @@ button:focus-visible,[data-act]:focus-visible{outline:2px solid rgba(49,87,213,.
 .todo-empty{text-align:center;padding:48px 10px;font-size:13px;line-height:1.8;background:transparent}
 
 .backdrop{background:rgba(0,0,0,.18)}
-.sheet{background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -10px 36px rgba(20,24,40,.10);padding:8px 16px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none;bottom:var(--kb,0px);max-height:min(95dvh,calc(100dvh - var(--kb,0px)))}
+.sheet{background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -10px 36px rgba(20,24,40,.10);padding:8px 16px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none;bottom:var(--kb,0px);max-height:min(95dvh,calc(100dvh - var(--kb,0px) - env(safe-area-inset-top) - 12px))}
 .sheet::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none}
 .grabber{width:36px;height:4px;background:#D4D4D9;margin:2px auto 8px;position:relative;touch-action:none;cursor:grab}
-.grabber::before{content:"";position:absolute;left:-22px;right:-22px;top:-12px;bottom:-12px}
+.grabber::before{content:"";position:absolute;left:-48px;right:-48px;top:-8px;bottom:-16px}
 .grabber:active{background:#AEAEB5}
 .shead{min-height:42px;margin-bottom:8px}
 .stitle{font-size:17px;font-weight:650}
@@ -250,7 +250,7 @@ button:focus-visible,[data-act]:focus-visible{outline:2px solid rgba(49,87,213,.
 .scroll{padding:0 16px 30px}
 .sect{margin:17px 4px 8px;font-weight:500}
 .tr{border-radius:15px;padding:13px 12px;box-shadow:0 2px 7px rgba(20,24,40,.035);border:1px solid rgba(233,233,238,.8)}
-.field{background:#fff;border:1px solid rgba(233,233,238,.9);border-radius:15px;padding:12px;margin-bottom:8px;box-shadow:0 1px 2px rgba(20,24,40,.02)}
+.field{background:#fff;border:1px solid rgba(233,233,238,.9);border-radius:15px;padding:11px;margin-bottom:7px;box-shadow:0 1px 2px rgba(20,24,40,.02)}
 .field label{color:#8E8E93;margin-bottom:6px}
 .field label .ic,.labrow>label .ic{margin-right:5px}
 .seg{background:rgba(120,120,128,.16);border-radius:12px;padding:3px}
@@ -265,13 +265,13 @@ button:focus-visible,[data-act]:focus-visible{outline:2px solid rgba(49,87,213,.
 .editor-head{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;width:100%}
 .editor-head .stitle{text-align:center}
 .editor-head .icon-btn{margin:-8px}
-.editor-title-field{padding:13px 14px 12px}
+.editor-title-field{padding:11px 13px 10px}
 .editor-title-input{font-size:21px!important;line-height:1.35;font-weight:650;letter-spacing:-.2px}
-.editor-tools{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;gap:8px}
+.editor-tools{display:flex;justify-content:space-between;align-items:center;margin:2px 0 8px;gap:8px}
 .editor-tools .act{background:transparent;border-color:transparent;padding-left:2px;padding-right:2px}
-.note-field textarea{min-height:108px}
+.note-field textarea{min-height:84px}
 /* 任务编辑页：整体固定不滚动，只有备注框内部可滚动 */
-.sheet.editor-fixed{display:flex;flex-direction:column;overflow:hidden;height:min(95dvh,calc(100dvh - var(--kb,0px)))}
+.sheet.editor-fixed{display:flex;flex-direction:column;overflow:hidden;height:min(95dvh,calc(100dvh - var(--kb,0px) - env(safe-area-inset-top) - 12px))}
 .sheet.editor-fixed>*{flex:0 0 auto}
 .sheet.editor-fixed .note-field{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .sheet.editor-fixed .note-field textarea{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -520,6 +520,7 @@ html[data-theme="pink"] .hm-badge{background:#4B3640}
 .hm-ftitle{flex:0 1 auto;min-width:0;font-size:13.5px;font-weight:550;color:var(--h-ink);letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hm-fmore{font-size:10px;font-weight:600;color:var(--h-ink3);letter-spacing:.03em}
 .hm-fmore-btn .hm-ftime{visibility:hidden}
+.hm-fcompact .hm-ftime{flex:0 0 auto;color:var(--h-ink3);font-weight:600}
 
 .hm-later{display:flex;align-items:center;gap:9px;width:100%;margin-top:8px;padding:10px 0;border:0;border-top:1px solid var(--h-line);background:transparent;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hm-later.solo{border-top:0;margin-top:2px}
@@ -3533,7 +3534,7 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V4.0.3";
+var APP_VERSION = "V4.0.4";
 var ARGUS_VERSION = "4.0.0";
 var ARGUS_MODEL_VERSION = "argus-mini-1090k";
 var state = {
@@ -3858,7 +3859,7 @@ function renderHome(){
     +'<div class="hm-sec"><b>今天</b><span>'+todayItems.length+' 件</span></div>'+tbody+'</div>';
 
   /* 接下来：一周刻度尺（有事的日期下方用短竖线计数）+ 有安排的日子列表 */
-  var ruler="", fdays="";
+  var ruler="", fdays="", budget=8;
   for(var i=0;i<7;i++){
     var d=dayAdd(TODAY,i), ds=fmtYMD(d);
     var di=tasksOn(ds).filter(function(t){return t.status!=="done";});
@@ -3872,15 +3873,20 @@ function renderHome(){
       +'<span class="hm-rw">'+HM_WD1[d.getDay()]+'</span><span class="hm-rd">'+d.getDate()+'</span><span class="hm-rt" aria-hidden="true">'+ticks+'</span></button>';
     if(i===0) continue;
     if(!di.length) continue;
-    var maxN=3, shown=di.slice(0,maxN), restN=di.length-shown.length;
-    var frows=shown.map(function(t){
-      return '<button type="button" class="hm-fitem" data-act="openTask" data-id="'+esc(t.id)+'">'
-        +'<span class="hm-ftime">'+esc(t.time||"全天")+'</span>'
-        +'<span class="hm-ftitle">'+esc(t.title)+'</span>'+hmMark(t)+'</button>';
-    }).join("");
-    if(restN>0){
-      frows+='<button type="button" class="hm-fitem hm-fmore-btn" data-act="openDay" data-date="'+ds+'">'
-        +'<span class="hm-ftime"></span><span class="hm-fmore">还有 '+restN+' 件 ›</span></button>';
+    var frows="";
+    if(budget>0){
+      /* 越早的日期优先完整展示，哪怕刚好用超预算也把它列全 */
+      frows=di.map(function(t){
+        return '<button type="button" class="hm-fitem" data-act="openTask" data-id="'+esc(t.id)+'">'
+          +'<span class="hm-ftime">'+esc(t.time||"全天")+'</span>'
+          +'<span class="hm-ftitle">'+esc(t.title)+'</span>'+hmMark(t)+'</button>';
+      }).join("");
+      budget=Math.max(0,budget-di.length);
+    }else{
+      /* 预算用尽后，把较晚日期压缩为一行摘要，保证较早日期完整展示 */
+      frows='<button type="button" class="hm-fitem hm-fcompact" data-act="openDay" data-date="'+ds+'">'
+        +'<span class="hm-ftime">'+di.length+' 件</span>'
+        +'<span class="hm-ftitle">'+esc(di.map(function(t){return t.title;}).join("、"))+'</span></button>';
     }
     fdays+='<div class="hm-fday">'
       +'<button type="button" class="hm-fdate" data-act="openDay" data-date="'+ds+'" aria-label="'+esc((d.getMonth()+1)+"月"+d.getDate()+"日 "+WD_CN[d.getDay()])+'">'
@@ -4064,6 +4070,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V4.0.4 · 编辑页下拉与主页排程","任务编辑弹层不再顶到屏幕状态栏：弹层高度让出顶部安全区，抓手落在可触摸区域，拖拽关闭恢复；同时扩了大抓手热区，标题栏空白处也能按住下拉，并压缩了编辑页各字段间距。主页「接下来」改为优先把较早日期的任务全部列出来（例如 28 日 4 件全部展示），超出总行数后再把较晚日期压成一行「N 件」摘要。应用版本 V4.0.4，模型号 Argus 4.0.0 不变。"],
     ["V4.0.3 · 键盘遮挡修复","键盘弹出时弹层改为按 visualViewport 的真实矩形定位（顶部偏移 + 高度），不再只算 innerHeight 差值，也不再强制整页滚回顶部。修复 iOS 键盘只平移可视视口时把粘贴框整块盖住的问题：弹层底部现在始终贴住键盘上沿。应用版本 V4.0.3，模型号 Argus 4.0.0 不变。"],
     ["V4.0.2 · 模型号口径修正","明确模型号就是 Argus（包含守卫 Guard 与 mini 两部分）：任一升级都只提升 Argus 版本号；mini 不再用 0.x 编号，改以参数量命名为 mini 1090K。本次仅修正界面文案与命名，应用版本 V4.0.2，模型号 Argus 4.0.0 不变。"],
     ["V4.0.1 · 界面细节修正","右滑返回时垫在下面的主页改为完整铺满上下安全区，返回成功后不再闪出白边；底部输入弹层在键盘弹出与输入过程中保持锚定，不再随文字上移；主页去掉“写一件，或从收件箱排进来”和“本周余下”两处小灰字。本次只改应用界面：应用版本升到 V4.0.1，模型号 Argus 4.0.0 不变。"],
@@ -4897,7 +4904,8 @@ document.addEventListener("touchstart",function(ev){
   if(ev.touches.length!==1 || state.quickMenu || Edge.settling || SheetDrag.settling) return;
   var t=ev.touches[0];
   if(state.sheet){
-    var grabber=ev.target.closest?ev.target.closest("#sheet-root .grabber"):null;
+    var grabber=ev.target.closest?ev.target.closest("#sheet-root .grabber,#sheet-root .shead"):null;
+    if(grabber && ev.target.closest && ev.target.closest("button,input,textarea,select,a")) grabber=null;
     var sheet=grabber?grabber.closest(".sheet"):null;
     if(!sheet) return;
     SheetDrag.tracking=true; SheetDrag.active=false; SheetDrag.target=sheet;

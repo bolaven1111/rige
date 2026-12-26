@@ -400,12 +400,15 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V4.0.3"')>=0,"APP_VERSION=V4.0.3");
+  ok(html.indexOf('var APP_VERSION = "V4.0.4"')>=0,"APP_VERSION=V4.0.4");
   ok(html.indexOf('var ARGUS_VERSION = "4.0.0"')>=0,"ARGUS_VERSION=4.0.0");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v4-0-3")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v4-0-4")>=0,"sw.js 缓存版本升级");
   ok(html.indexOf("html.kb-open #sheet-root{position:fixed")>=0 && html.indexOf("transform:translateY(var(--vvt,0px))")>=0,"V4.0.3：键盘弹出时弹层按 visualViewport 矩形定位");
   ok(html.indexOf("vv.offsetTop||0")>=0 && html.indexOf('window.scrollTo(0,0)')<0,"V4.0.3：不再用 scrollTo 与 iOS 键盘平移对抗");
+  ok(html.indexOf('height:min(95dvh,calc(100dvh - var(--kb,0px) - env(safe-area-inset-top) - 12px))')>=0,"V4.0.4：编辑页让出顶部状态栏安全区，抓手可触摸");
+  ok(html.indexOf('#sheet-root .grabber,#sheet-root .shead')>=0,"V4.0.4：抓手与标题栏都可下拉关闭");
+  ok(html.indexOf('var ruler="", fdays="", budget=8;')>=0 && html.indexOf('hm-fcompact')>=0,"V4.0.4：接下来较早日期完整展示、较晚日期压成一行摘要");
   // V3.6 主界面「晨光日历」：结构、字体、周次字号与双主题 token
   ok(html.indexOf(".hm-num{font-family:var(--h-serif);font-size:108px")>=0,"V3.6：衬线 108px 大日期");
   ok(html.indexOf(".hm-wk{font-size:14px")>=0,"V3.6：周次字号放大到 14px");

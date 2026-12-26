@@ -52,7 +52,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V4.0.2" in body and "Argus 4.0.0" in body and "mini 1090K" in body, "设置页分开展示应用版本 V4.0.2、模型号 Argus 4.0.0 与 mini 1090K", body[:220])
+        check("V4.0.4" in body and "Argus 4.0.0" in body and "mini 1090K" in body, "设置页分开展示应用版本 V4.0.4、模型号 Argus 4.0.0 与 mini 1090K", body[:220])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
@@ -401,8 +401,8 @@ def main():
         fdates = hp.locator(".hm-fdate b").all_text_contents()
         check(fdates == ["22", "24", "25"], "接下来只展开有安排的三天", fdates)
         f_counts = hp.locator(".hm-fday").evaluate_all("els => els.map(e => e.querySelectorAll('.hm-fitem').length)")
-        check(f_counts == [4, 1, 1], "未来日程：22 日显示 3 条 + 还有 1 件，24/25 各 1 条", f_counts)
-        check(hp.locator(".hm-fmore").count() == 1 and "还有 1 件" in hp.locator(".hm-fmore").inner_text(), "超出 3 条时折叠为「还有 N 件」")
+        check(f_counts == [4, 1, 1], "未来日程：22 日 4 件全部展示，24/25 各 1 条", f_counts)
+        check(hp.locator(".hm-fmore").count() == 0 and hp.locator(".hm-fcompact").count() == 0, "较早日期在预算内不再折叠，全部展示 4 条")
         f0 = hp.locator(".hm-fday").first
         check(f0.locator(".hm-ftime").first.inner_text() == "19:00" and f0.locator(".hm-mark").first.inner_text() == "重要",
               "未来日程显示时间与重要标记")
