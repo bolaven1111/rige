@@ -38,7 +38,7 @@ diffs.forEach(function(d){ bySuite[d.suite]=(bySuite[d.suite]||0)+1; });
 function pct(x){ return Math.round(x*1000)/10; }
 var out={
   model:A.ArgusModel.info(),
-  corpus:{cases:685,clauses:total,diffs:diffs.length,diffRate:pct(diffs.length/total)},
+  corpus:{cases:684,clauses:total,diffs:diffs.length,diffRate:pct(diffs.length/total)},
   stats:st,
   task:{agree:st.taskAgree,ruleOnly:st.taskRuleOnly,modelOnly:st.taskModelOnly,agreeRate:pct(st.taskAgree/Math.max(1,st.clauses))},
   slots:{dateDiff:st.dateDiff,timeDiff:st.timeDiff,placeDiff:st.placeDiff,titleDiff:st.titleDiff},

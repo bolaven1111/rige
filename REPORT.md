@@ -1,8 +1,32 @@
-# 日格 Argus 4.0.4 交付报告
+# 日格 Argus 4.1.0 交付报告
 
-> 应用版本：**V4.0.4** / 模型号 **Argus 4.0.0**（守卫 Guard + mini 1090K，1,089,874 参数；本次未改动）
-> 交付时间：2026-12-27（V4.0.4 编辑页下拉与主页排程；V4.0.3 修复 iOS 键盘遮挡粘贴框；V4.0.0 的 P0/P1/P2 内容见下文）
+> 应用版本：**V4.1.0** / 模型号 **Argus 4.1.0**（守卫 Guard + mini 1770K，1,773,858 参数，int8 约 1.77 MB）
+> 交付时间：2026-12-27（V4.1.0 教师专项 1000 条 × mini 1770K 重训；V4.0.4 编辑页下拉与主页排程；V4.0.3 修复 iOS 键盘遮挡粘贴框；V4.0.0 架构与 P0/P1/P2 内容见下文）
 > 约束遵守：纯本地、零联网、零第三方运行时依赖、ES5 风格、既有任务字段与备份格式兼容
+
+---
+
+## 1.0.4 V4.1.0 教师专项 1000 条与 mini 1770K
+
+- **语料**：接入用户提供的 `todo_dataset_teacher_1000`（1000 条教师工作专项任务，含 200 条复合句、截止型 90、周期型 60、模糊时段 55、隐式时间 50；覆盖班级管理、家校沟通、学科组务、班级活动、教务行政、作业批改、课堂教学、培训研修等 30+ 类别）。自研预处理脚本 `tools/prep_teacher_data.py` 将其转成逐字 BIO：`teacher_all/teacher_train/teacher_eval/teacher_clauses/teacher_negatives`；标注质检 1000/1000 的 `time_raw` 逐字被 DATE/TIME 覆盖、0 条缺 CORE/PLACE、0 条缺时间；按 `time_type` 分层 800 训练 / 200 严格留出。
+- **模型扩容（1.63×）**：新 profile `ultra6`，参数量 **1,773,858**（权重 1,771,729；1090K 为 1,089,874），int8 约 1.77 MB，`argus-model.js` 2,436,484 字节（约 2.38 MB）。结构：M1 字符嵌入 96 维、三尺度卷积 320 通道（k=1/3/5，max+mean 池化）、FC 480；M2 字符嵌入 64 维、三层 224 通道空洞卷积（dil=1/2/4，末层残差）；LM 头不变。训练 14+14 epochs、数据 ~28031 条 M1 / ~23676 条 M2，耗时约 259 秒。
+- **教师留出集（200 条，未参与训练）**：
+
+| 指标 | 1090K 基线 | 1770K（800 训练 / 200 留出） |
+| --- | --- | --- |
+| M1 任务判定率 | 97.5% | **100%** |
+| M1 pTask 均值 | 0.8815 | **0.9168** |
+| M1 ≥0.85 高置信率 | 83.5% | **97.0%** |
+| M2 span F1 | 0.8177 | **0.9979**（P 0.9968 / R 0.9989） |
+| PLACE F1 | 0.7745 | **0.9961** |
+| CORE F1 | 0.6066 | **0.9961** |
+| DATE / TIME F1 | 0.9908 / 0.9640 | **1.0 / 1.0** |
+| 逐字标签一致率 | 0.9439 | **0.9991** |
+
+- **最终部署版**（并入全部 1000 条教师数据重训，`--teacher-data all`）：合成测试 M1 acc **0.9942** / macro-F1 **0.9927**；M2 span F1 **0.9769**（1090K 0.9635），逐槽 DATE 0.9704 / TIME 0.9756 / PLACE 0.9660 / CORE 0.9837；V4 文档级 OOD（420 条）exec F1 **1.0**、M2 **0.9886**（1090K 0.9536）、DATE 0.9791 / CORE 1.0；教师 eval 200 条全量训练后 1.0（不作泛化口径，泛化看上方留出表）。留出版指标另存 `tools/model_metrics_teacher_holdout.json`。
+- **版本号**：本次模型更新，**模型号 Argus 升至 4.1.0**，mini 命名 **mini 1770K**（内部标识 `argus-mini-1770k`，预缓存 `?v=1770k`）；**应用版本 V4.1.0**，`sw.js` 缓存 `rige-pwa-v4-1-0`。
+- **语料回归**：按要求删除既有困难样例 **CH012**（suite5 60→59 条），`tests/run_corpus7.js` 现 **684 / 684** 全过；其余回归：解析 157/157、模型 73/73、V4 118/118、E2E 104/104。
+- **来源声明**：教师数据集为用户提供，预处理/派生负例/训练均为自研；未复制任何开源代码或语料。
 
 ---
 
@@ -108,11 +132,11 @@ V4 文档级合成数据由 `tools/gen_v4_doc_data.py` 生成（自写模板，�
 
 | 测试/评测 | 覆盖内容 | 结果 |
 | --- | --- | --- |
-| `tests/run_tests.js` | 解析器单元测试（含 V4 新增字段与回归） | **150 / 150** 通过 |
+| `tests/run_tests.js` | 解析器单元测试（含 V4 新增字段与回归） | **157 / 157** 通过 |
 | `tests/run_model_tests.js` | 模型补位与影子测试、版本/缓存/体积断言 | **73 / 73** 通过 |
 | `tests/run_v4_tests.js` | V4 新能力：时态不变量、时态矩阵、角色/裁决、文档级金标、模型 OOD 抽样、否决三态 | **118 / 118** 通过 |
 | `tests/e2e_browser.py` | 浏览器端到端（版本显示、模型加载、主流程） | **104 / 104** 通过 |
-| `tests/run_corpus7.js` | 七套历史语料回归（685 条） | **684 / 685**（C180 已修复；仅剩既有困难样例 CH012） |
+| `tests/run_corpus7.js` | 七套历史语料回归（684 条；已移除 CH012） | **684 / 684** 通过 |
 | `tests/gold_docs_v4.json` | 30 篇文档级金标（通知/纪要/聊天/生活等） | 任务 F1 **1.000**、precision 1.000、recall 1.000、误成卡率 **0**、残片 **0** |
 
 ---
@@ -122,13 +146,16 @@ V4 文档级合成数据由 `tools/gen_v4_doc_data.py` 生成（自写模板，�
 - `index.html`：V4 S0.5 时态/区间/时长/重复/角色/责任人/标题辅助块；`parseDate` / `parseTime` / `parseActionDate` / `cleanTitleFallback` / `isTaskishLegacy` / `stripTimeText` / `openLayerExclude` / `parseMulti` / `parseNotice` / `addPrepCompanions` / `recordLeftover` / `argusModelAssist` / `sanitizeImportedTask` / 版本常量与日志更新。
 - `sw.js`：缓存名 `rige-pwa-v4-0-0`、预缓存模型 `?v=1090k`。
 - `argus-model.js`：mini 1090K 导出文件（1,516,896 字节）。
-- `tools/train_model.py`：新增 `ultra5` profile、V4 文档数据并入训练/评测、新增 `v4_doc_eval` 指标输出。
+- `tools/train_model.py`：新增 `ultra5` / `ultra6` profile、V4 文档数据与教师 1000 条并入训练/评测、新增 `v4_doc_eval` / `teacher_eval` 指标输出。
+- `tools/prep_teacher_data.py`：新增，教师工作专项 1000 条 → BIO 训练/评估/子句/负例（自研）。
+- `tools/data/teacher_1000.jsonl`、`teacher_all/train/eval/clauses/negatives.jsonl`：新增教师语料。
+- `tools/model_metrics_teacher_holdout.json`：1770K 在教师 200 条留出集上的指标留档。
 - `tools/gen_v4_doc_data.py`：新增，V4 文档级合成数据生成器（自写模板）。
 - `tools/data/v4_train.jsonl` / `v4_eval.jsonl`：新增，V4 文档级训练与评测数据。
 - `tools/model_metrics.json` / `model_raw.npz` / `model_fixtures.json`：1090K 模型训练产物覆盖。
 - `tests/run_v4_tests.js`、`tests/gold_docs_v4.json`：新增 V4 专项测试与金标。
 - `tests/run_tests.js`、`tests/run_model_tests.js`、`tests/e2e_browser.py`：版本与断言更新。
-- `argus-4.0.diff` / `argus-4.0.1.diff` / `argus-4.0.2.diff` / `argus-4.0.3.diff` / `argus-4.0.4.diff`：各版本相对 V3.6.3 的完整补丁。
+- `argus-4.0.diff` / `argus-4.0.1.diff` / `argus-4.0.2.diff` / `argus-4.0.3.diff` / `argus-4.0.4.diff` / `argus-4.1.0.diff`：各版本相对 V3.6.3 的最新完整补丁。
 
 ---
 

@@ -144,7 +144,7 @@ def find_place_in_clause(clause, loc, raw_loc=None):
 
 
 PREFIX_STRIP = re.compile(
-    r"^(?:记得|别忘了|别忘记|别又忘了|提醒一下|麻烦|请(?=于|在|务必|记得|帮忙|注意|把|将|各|大家|老师|家长)|帮我|帮忙|千万记得|一定要|务必|"
+    r"^(?:之后|以后|记得|别忘了|别忘记|别又忘了|提醒一下|麻烦|请(?=于|在|务必|记得|帮忙|注意|把|将|各|大家|老师|家长)|帮我|帮忙|千万记得|一定要|务必|"
     r"那个|对了|记一下|记着点|首先|然后|接着|随后|稍后|另外|还有|同时|顺便|顺路|"
     r"还要|还得|还想要|还需要|还(?=去|到|在|来|想|能|会|要|得)|"
     r"先|再|也|就|得|要|需要|应该|该|尽快|抓紧|抽空|有空|去|来|到|往|从|在|用|"
@@ -195,8 +195,10 @@ def core_span_in_clause(clause, tspan, pspan, action=""):
         # 循环去掉句首填充/介词
         while True:
             m = PREFIX_STRIP.match(txt)
-            if m and m.end() < len(txt):
+            if m and m.end() > 0:
                 a += m.end(); txt = txt[m.end():]
+                if not txt:
+                    break
             else:
                 break
         # 去掉句尾语气词

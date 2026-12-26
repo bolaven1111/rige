@@ -282,30 +282,6 @@
   ]
  },
  {
-  "id": "CH012",
-  "group": "材料",
-  "style": "正式",
-  "source_type": "public_notice",
-  "difficulty": "困难",
-  "source_url": "https://www.shanghang.gov.cn/bm/jyj/xxgk/ml/202607/t20260702_2300541.htm",
-  "source_title": "上杭县中小学生田径运动会通知",
-  "text": "报名表下载后，按表格要求填写，必须于赛前10日把报名Excel表格以附件形式发电子邮件到jyjtwyg@163.com。",
-  "base": "2026-09-15",
-  "expected": [
-   {
-    "date": "2026-09-17",
-    "time": null,
-    "anchor": "due",
-    "cat": "材料",
-    "place": "",
-    "title_any": [
-     "报名",
-     "报名表"
-    ]
-   }
-  ]
- },
- {
   "id": "CH013",
   "group": "材料",
   "style": "正式",

@@ -3299,7 +3299,7 @@ function shadowDiffTags(x){
   if(x.diffTitle) a.push("标题");
   return a.length?a.join(" / "):"一致";
 }
-function miniLabel(params){ return "mini "+Math.round(Number(params||0)/1000)+"K"; }
+function miniLabel(params){ return "mini "+Math.round(Number(params||0)/10000)*10+"K"; }
 function argusShadowSummaryText(){
   var mi=ArgusModel.info(), st=argusShadowStats(), d=argusShadowData();
   var lines=[];
@@ -3534,9 +3534,9 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V4.0.4";
-var ARGUS_VERSION = "4.0.0";
-var ARGUS_MODEL_VERSION = "argus-mini-1090k";
+var APP_VERSION = "V4.1.0";
+var ARGUS_VERSION = "4.1.0";
+var ARGUS_MODEL_VERSION = "argus-mini-1770k";
 var state = {
   view:"home",
   quickMenu:false,
@@ -4070,6 +4070,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V4.1.0 · 教师专项 1000 条 × mini 1770K","接入 1000 条教师工作专项任务（作业批改、班级管理、家校沟通、教研、教务、考试评价、培训研修等；含 200 条复合句与截止/周期/模糊时间）：800 条训练、200 条严格留出。mini 从 1090K 扩到 1770K（1,773,858 参数，约 1.63 倍；int8 约 1.77 MB），M1 扩到 96 维嵌入 + 三尺度 320 通道 + 480 全连接，M2 扩到 64 维嵌入 + 三层 224 通道空洞卷积残差。留出 200 条教师任务上任务判定 100%、槽位 F1 99.79%（原 1090K 为 81.77%，CORE 60.66% → 99.61%、PLACE 77.45% → 99.61%）；域内合成测试 M2 96.35% → 97.69%，V4 文档级 95.36% → 98.86%。本次模型有更新：模型号 Argus 升到 4.1.0，应用版本 V4.1.0；语料回归移除既有困难样例 CH012（现 684 条全过）。"],
     ["V4.0.4 · 编辑页下拉与主页排程","任务编辑弹层不再顶到屏幕状态栏：弹层高度让出顶部安全区，抓手落在可触摸区域，拖拽关闭恢复；同时扩了大抓手热区，标题栏空白处也能按住下拉，并压缩了编辑页各字段间距。主页「接下来」改为优先把较早日期的任务全部列出来（例如 28 日 4 件全部展示），超出总行数后再把较晚日期压成一行「N 件」摘要。应用版本 V4.0.4，模型号 Argus 4.0.0 不变。"],
     ["V4.0.3 · 键盘遮挡修复","键盘弹出时弹层改为按 visualViewport 的真实矩形定位（顶部偏移 + 高度），不再只算 innerHeight 差值，也不再强制整页滚回顶部。修复 iOS 键盘只平移可视视口时把粘贴框整块盖住的问题：弹层底部现在始终贴住键盘上沿。应用版本 V4.0.3，模型号 Argus 4.0.0 不变。"],
     ["V4.0.2 · 模型号口径修正","明确模型号就是 Argus（包含守卫 Guard 与 mini 两部分）：任一升级都只提升 Argus 版本号；mini 不再用 0.x 编号，改以参数量命名为 mini 1090K。本次仅修正界面文案与命名，应用版本 V4.0.2，模型号 Argus 4.0.0 不变。"],
@@ -4113,6 +4114,7 @@ function sheetVersion(){
 }
 function sheetArgus(){
   var logs=[
+    ["Argus 4.1.0 · 教师专项与 mini 1770K","mini 升级为 mini 1770K（1,773,858 参数、int8 约 1.77 MB，约为 1090K 的 1.63 倍），接入教师工作专项 1000 条数据：800 训练 / 200 留出，覆盖班级管理、家校沟通、教学教研、教务考试、培训研修、后勤卫生、心理健康等场景，含复合句、截止、周期与模糊时间。结构加宽为 M1 96 维嵌入 + 3×320 通道多尺度卷积 + 480 全连接，M2 64 维嵌入 + 3 层 224 通道空洞卷积残差。留出集任务判定 100%、M2 槽位 F1 99.79%；合成测试 M2 97.69%，V4 文档级 98.86%，可执行性 F1 100%。守卫 Guard 规则与文档级/时态裁决逻辑同步保持，最终部署版并入全部 1000 条教师数据重训。"],
     ["Argus 4.0.0 · 候选—裁决 四层","守卫 Guard：L0 文档/句角色 → L1 高召回候选 → L2 实体消解（区间/截止/重复/时长/节次/责任人）→ L3 裁决合并 → L4 标题抽取。修掉当天截止任务随时钟漂移的缺陷；区间取结束端、时长不增卡、节次不伪造钟点；校方后续与金额/证书条款不再成卡；会议纪要责任人进入 assignee；标题保留完整动宾短语且无数字残片。mini 同步升级为 mini 1090K（约 109 万参数、int8 约 1.09 MB），加入文档级硬负例与责任人行动项训练；对低置信规则卡可降级为待确认。"],
     ["Argus 3.6.3 · 通知降噪","通知正文里的对象/办法/标准/表彰条款与“开始……了”引子不再被误判为待办；整段评优通知只留一条祈使主任务，标题剥离称呼与期限前缀。守卫与 mini 能力不变。"],
     ["Argus 3.6.2 · 沉浸状态栏","主界面进入沉浸式状态栏（black-translucent），纸面直达屏幕顶；manifest 主题色与静态 theme-color 同步为纸色，避免冷启动时闪白。"],
@@ -4129,7 +4131,7 @@ function sheetArgus(){
     ["Argus 2.3 · mini 补位（有限接管）","mini 开始真正出手：仅对守卫未成卡的片段，高置信判为任务时生成“待确认”候选，不抢守卫已确认的卡片；可编辑、可关闭，权重缺席时自动退回纯守卫。"],
     ["Argus 2.1 · 开放候选 + 个人学习","不再只靠“见过才识别”的封闭词表：未命中的子句也有一次成为候选的机会，再用过去/疑问/假设/否定等线索排除；未识别片段可一键手动建卡，并在本机记住你的说法。"]
   ];
-  var mi=ArgusModel.info(), mn=mi.ready?miniLabel(mi.params):"mini 1090K";
+  var mi=ArgusModel.info(), mn=mi.ready?miniLabel(mi.params):"mini 1770K";
   return sheetHead("阿耳戈斯 Argus "+ARGUS_VERSION+" · 模型档案")
     +'<div class="version-hero"><div class="version-big">Argus</div><div class="version-sub">阿耳戈斯 '+ARGUS_VERSION+' · 守卫 Guard + '+esc(mn)+'</div></div>'
     +logs.map(function(x){ return '<div class="version-log">'+icon("sparkle",17)+'<div><div class="version-log-title">'+x[0]+'</div><div class="version-log-text">'+x[1]+'</div></div></div>'; }).join("")
@@ -5640,6 +5642,6 @@ if(typeof navigator!=="undefined" && "serviceWorker" in navigator && /^https?:$/
 }
 /* ================= UI END ================= */
 </script>
-<script defer src="./argus-model.js?v=1090k"></script>
+<script defer src="./argus-model.js?v=1770k"></script>
 </body>
 </html>

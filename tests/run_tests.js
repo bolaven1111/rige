@@ -400,10 +400,12 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 
 /* ============ 6. 静态与版本一致性检查 ============ */
 (function(){
-  ok(html.indexOf('var APP_VERSION = "V4.0.4"')>=0,"APP_VERSION=V4.0.4");
-  ok(html.indexOf('var ARGUS_VERSION = "4.0.0"')>=0,"ARGUS_VERSION=4.0.0");
+  ok(html.indexOf('var APP_VERSION = "V4.1.0"')>=0,"APP_VERSION=V4.1.0");
+  ok(html.indexOf('var ARGUS_VERSION = "4.1.0"')>=0,"ARGUS_VERSION=4.1.0");
+  ok(html.indexOf('var ARGUS_MODEL_VERSION = "argus-mini-1770k"')>=0 && html.indexOf('./argus-model.js?v=1770k')>=0,"V4.1.0：模型号 argus-mini-1770k 与带版本权重地址");
+  ok(/function miniLabel\(params\)\{[^}]*10000/.test(html),"V4.1.0：mini 按参数量以 10K 粒度命名（1770K）");
   var sw=fs.readFileSync(path.join(ROOT,"sw.js"),"utf8");
-  ok(sw.indexOf("rige-pwa-v4-0-4")>=0,"sw.js 缓存版本升级");
+  ok(sw.indexOf("rige-pwa-v4-1-0")>=0,"sw.js 缓存版本升级");
   ok(html.indexOf("html.kb-open #sheet-root{position:fixed")>=0 && html.indexOf("transform:translateY(var(--vvt,0px))")>=0,"V4.0.3：键盘弹出时弹层按 visualViewport 矩形定位");
   ok(html.indexOf("vv.offsetTop||0")>=0 && html.indexOf('window.scrollTo(0,0)')<0,"V4.0.3：不再用 scrollTo 与 iOS 键盘平移对抗");
   ok(html.indexOf('height:min(95dvh,calc(100dvh - var(--kb,0px) - env(safe-area-inset-top) - 12px))')>=0,"V4.0.4：编辑页让出顶部状态栏安全区，抓手可触摸");
@@ -433,7 +435,7 @@ function has(arr, part){ return arr.some(function(x){ return String(x).indexOf(p
 })();
 
 console.log("========================================");
-console.log("Argus 4.0.0 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
+console.log("Argus 4.1.0 解析器测试结果： "+passed+" 通过 / "+failed+" 失败");
 if(failed){
   console.log("---- 失败项 ----");
   failures.forEach(function(f,i){ console.log((i+1)+". "+f); });

@@ -42,6 +42,10 @@ PROFILES = {
     "ultra5": {"version": "argus-mini-1090k", "dim1": 72, "ch1": 240, "fc1": 384, "pool": "maxmean",
                "dim2": 48, "ch2": 176, "dils": [1, 2, 4], "residual": True,
                "drop": 0.28, "drop2": 0.08, "ls": 0.03, "wd": 3e-4, "epochs1": 12, "epochs2": 12},
+    # V4.1 / mini 1770K：教师专项 1000 条接入，参数量扩到约 177 万（约为 1090K 的 1.63 倍）
+    "ultra6": {"version": "argus-mini-1770k", "dim1": 96, "ch1": 320, "fc1": 480, "pool": "maxmean",
+               "dim2": 64, "ch2": 224, "dils": [1, 2, 4], "residual": True,
+               "drop": 0.30, "drop2": 0.10, "ls": 0.03, "wd": 3e-4, "epochs1": 14, "epochs2": 14},
 }
 
 CFG = dict(PROFILES["ultra"])
@@ -438,6 +442,12 @@ def build_datasets(args):
     v4_eval = read_jsonl(os.path.join(DATA, "v4_eval.jsonl"))
     tr_syn = tr_syn + v4_train
     te_syn = te_syn + v4_eval
+    # 教师工作专项 1000 条（800 训练 / 200 严格留出；--teacher-data all 时并入训练）
+    teacher_all = read_jsonl(os.path.join(DATA, "teacher_all.jsonl"))
+    t_tr_rows = read_jsonl(os.path.join(DATA, "teacher_train.jsonl"))
+    t_ev_rows = read_jsonl(os.path.join(DATA, "teacher_eval.jsonl"))
+    t_cl_rows = read_jsonl(os.path.join(DATA, "teacher_clauses.jsonl"))
+    t_ng_rows = read_jsonl(os.path.join(DATA, "teacher_negatives.jsonl"))
     # 词表：所有训练/评估可见文本（无标签泄漏，纯字符集合）
     all_texts = [x["text"] for x in tr_syn + va_syn + te_syn + corpus]
     if args.user_data != "none":
@@ -445,6 +455,10 @@ def build_datasets(args):
             all_texts += [x["text"] for x in read_jsonl(os.path.join(DATA, fn))]
         if args.user_data == "all":
             all_texts += [x["text"] for x in read_jsonl(os.path.join(DATA, "user_eval.jsonl"))]
+    if args.teacher_data != "none":
+        all_texts += [x["text"] for x in teacher_all if x.get("text")]
+        all_texts += [x["text"] for x in t_cl_rows if x.get("text")]
+        all_texts += [x["text"] for x in t_ng_rows if x.get("text")]
     attach_extra = read_jsonl(os.path.join(DATA, "feedback_clauses.jsonl")) if args.feedback else []
     all_texts += [x["text"] for x in attach_extra]
     V = build_vocab(all_texts)
@@ -509,14 +523,25 @@ def build_datasets(args):
     fb_pos = [x for x in fb if x.get("label") == "task"]
     fb_neg = [x for x in fb if x.get("label") != "task"]
 
-    tr_m1 = tr_syn + c_pick + u_tr + u_cl + u_ng + fb
+    teacher_eval = []
+    t_tr = t_cl = t_ng = []
+    if args.teacher_data != "none":
+        t_use = list(t_tr_rows)
+        if args.teacher_data == "all":
+            t_use += t_ev_rows
+        t_tr = repeat_rows(t_use, args.teacher_repeat, "teacher")
+        t_cl = repeat_rows(t_cl_rows, 1, "teacher_clause")
+        t_ng = repeat_rows(t_ng_rows, 1, "teacher_neg")
+        teacher_eval = read_jsonl(os.path.join(DATA, "teacher_eval.jsonl"))
+
+    tr_m1 = tr_syn + c_pick + u_tr + u_cl + u_ng + fb + t_tr + t_cl + t_ng
     va_m1 = va_syn
     te_m1 = te_syn
 
     def has_tags(x):
         return x.get("tags") and len(x["tags"]) == len(x["text"])
 
-    m2_pool = tr_syn + u_tr + u_cl + fb_pos
+    m2_pool = tr_syn + u_tr + u_cl + fb_pos + t_tr + t_cl
     tr_m2 = [x for x in m2_pool if has_tags(x)]
     va_m2 = [x for x in va_syn if has_tags(x)]
     te_m2 = [x for x in te_syn if has_tags(x)]
@@ -525,6 +550,9 @@ def build_datasets(args):
         if "ids" not in x:
             x["ids"] = text_ids(x["text"])
     for x in user_eval:
+        if "ids" not in x:
+            x["ids"] = text_ids(x["text"])
+    for x in teacher_eval:
         if "ids" not in x:
             x["ids"] = text_ids(x["text"])
     # c5 仅评估
@@ -538,8 +566,11 @@ def build_datasets(args):
         "feedback": len(fb), "val": len(va_syn), "test": len(te_syn), "corpus5_eval": len(c5),
         "m1_train_total": len(tr_m1), "m2_train_total": len(tr_m2), "user_eval_holdout": len(u_ev),
         "v4_doc_train": len(v4_train), "v4_doc_eval": len(v4_eval),
+        "teacher_train_rows": len(t_tr_rows) + (len(t_ev_rows) if args.teacher_data == "all" else 0),
+        "teacher_clauses": len(t_cl_rows), "teacher_negatives": len(t_ng_rows),
+        "teacher_eval_holdout": len(teacher_eval), "teacher_all_training": args.teacher_data == "all",
     }
-    return tr_m1, va_m1, te_m1, tr_m2, va_m2, te_m2, u_ev, user_eval, c5, info
+    return tr_m1, va_m1, te_m1, tr_m2, va_m2, te_m2, u_ev, user_eval, c5, info, teacher_eval
 
 
 def main():
@@ -554,6 +585,8 @@ def main():
     ap.add_argument("--epochs2", type=int, default=None)
     ap.add_argument("--user-data", choices=["train", "all", "none"], default="train")
     ap.add_argument("--user-repeat", type=int, default=2)
+    ap.add_argument("--teacher-data", choices=["train", "all", "none"], default="train")
+    ap.add_argument("--teacher-repeat", type=int, default=2)
     ap.add_argument("--feedback", action="store_true", default=True)
     ap.add_argument("--no-feedback", dest="feedback", action="store_false")
     ap.add_argument("--tag", default="")
@@ -567,7 +600,7 @@ def main():
     random.seed(BASE_SEED)
     print("PROFILE", args.profile, CFG, "tag", args.tag, flush=True)
     t0 = time.time()
-    tr_m1, va_m1, te_m1, tr_m2, va_m2, te_m2, u_ev, user_eval, c5, info = build_datasets(args)
+    tr_m1, va_m1, te_m1, tr_m2, va_m2, te_m2, u_ev, user_eval, c5, info, teacher_eval = build_datasets(args)
     print("data", info, flush=True)
 
     m1 = train_m1(tr_m1, va_m1, epochs=CFG.get("epochs1", 12))
@@ -724,6 +757,34 @@ def main():
         }
         print("USER_HOLDOUT", json.dumps(user_eval_metrics, ensure_ascii=False), flush=True)
 
+    # 教师工作专项留出集（200 条）：量化后指标
+    teacher_eval_metrics = None
+    if teacher_eval:
+        t_pred, t_probs = [], []
+        for x in teacher_eval:
+            p = m1_np(x["text"])
+            t_probs.append(p)
+            t_pred.append(int(p.argmax()))
+        t_pTask = [float(p[LABELS.index("task")]) for p in t_probs]
+        t_task = sum(1 for p in t_pred if p == LABELS.index("task")) / len(teacher_eval)
+        t_high = sum(1 for p in t_pTask if p >= 0.85) / len(teacher_eval)
+        t_mid = sum(1 for p in t_pTask if p >= 0.5) / len(teacher_eval)
+        t_tags = []
+        for x in teacher_eval:
+            lg = m2_np(x["text"]).tolist()
+            ids = viterbi(lg)
+            t_tags.append([TAGS[j] for j in ids])
+        t_f1, t_pre, t_rec, t_per = span_metrics(teacher_eval, t_tags)
+        t_tok = sum(sum(int(a == b) for a, b in zip(x["tags"], pt)) for x, pt in zip(teacher_eval, t_tags)) / sum(len(x["tags"]) for x in teacher_eval)
+        teacher_eval_metrics = {
+            "n": len(teacher_eval), "holdout": args.teacher_data == "train",
+            "m1_task_rate": round(t_task, 4), "m1_ptask_mean": round(sum(t_pTask) / len(t_pTask), 4),
+            "m1_high_conf_rate": round(t_high, 4), "m1_mid_conf_rate": round(t_mid, 4),
+            "m2_span_f1": round(t_f1, 4), "m2_precision": round(t_pre, 4), "m2_recall": round(t_rec, 4),
+            "m2_token_acc": round(t_tok, 4), "per_slot_f1": t_per,
+        }
+        print("TEACHER_EVAL", json.dumps(teacher_eval_metrics, ensure_ascii=False), flush=True)
+
     # V4 文档级 OOD 指标（量化后）：动作句/校方后续/金额条款/责任人行动项
     v4_metrics = None
     v4_eval = read_jsonl(os.path.join(DATA, "v4_eval.jsonl"))
@@ -777,6 +838,14 @@ def main():
             fixtures.append({"text": x["text"], "label": "task", "expLabel": LABELS[int(p.argmax())],
                              "probs": [round(float(v), 6) for v in p],
                              "expTags": [TAGS[j] for j in ids], "goldTags": x["tags"]})
+    if teacher_eval:
+        for x in rng.sample(teacher_eval, min(30, len(teacher_eval))):
+            p = m1_np(x["text"])
+            lg = m2_np(x["text"]).tolist()
+            ids = viterbi(lg)
+            fixtures.append({"text": x["text"], "label": "task", "expLabel": LABELS[int(p.argmax())],
+                             "probs": [round(float(v), 6) for v in p],
+                             "expTags": [TAGS[j] for j in ids], "goldTags": x["tags"]})
     json.dump(fixtures, open(os.path.join(HERE, "model_fixtures.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # npz 保存（按行量化）
@@ -820,8 +889,10 @@ def main():
         "m2": {"synthetic_test_span_f1": round(qsf1, 4), "span_precision": round(qpre, 4), "span_recall": round(qrec, 4),
                "per_slot_f1": qper, "token_acc": round(qtok, 4), "quantized": True},
         "user_eval": user_eval_metrics,
+        "teacher_eval": teacher_eval_metrics,
         "v4_doc_eval": v4_metrics,
         "user_all_training": args.user_data == "all",
+        "teacher_all_training": args.teacher_data == "all",
         "params": total_params,
         "weight_params": total_weights,
         "quant_bytes": int(sum(a.tobytes().__len__() for k, a in arr.items() if k.endswith("_q"))),
