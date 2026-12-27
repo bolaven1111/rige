@@ -39,6 +39,10 @@ def main():
         pg.wait_for_timeout(400)
 
         check("日格" in pg.title(), "页面加载成功")
+        chunks = pg.evaluate("segment('提醒各位班主任周五前交班级榜样学生材料')")
+        check(chunks == ["提醒", "班主任", "交", "班级", "榜样", "学生", "材料"], "大爆炸词块：虚词与日期剔除、榜样/材料不被拆", chunks)
+        chunks2 = pg.evaluate("segment('明天下午三点在教室开家长会')")
+        check(chunks2 == ["教室", "开", "家长会"], "大爆炸词块：mini 就绪时日期时间剔除、保留地点与动作", chunks2)
         check(pg.locator('[data-act="openPaste"]').count() >= 1, "主页出现粘贴入口")
         check(pg.locator(".home").count() == 1 and pg.locator(".hm-num").count() == 1 and pg.locator(".hm-wk").count() == 1,
               "主页采用 V3.6「晨光日历」报头结构")
@@ -52,7 +56,7 @@ def main():
         pg.locator('[data-act="openSettings"]').first.click()
         pg.wait_for_timeout(200)
         body = pg.locator("#app").inner_text()
-        check("V4.1.0" in body and "Argus 4.1.0" in body and "mini 1770K" in body, "设置页分开展示应用版本 V4.1.0、模型号 Argus 4.1.0 与 mini 1770K", body[:220])
+        check("V4.1.1" in body and "Argus 4.1.0" in body and "mini 1770K" in body, "设置页分开展示应用版本 V4.1.1、模型号 Argus 4.1.0 与 mini 1770K", body[:220])
         pg.locator('[data-act="backHome"]').first.click()
         pg.wait_for_timeout(150)
 
