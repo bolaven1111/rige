@@ -3534,7 +3534,7 @@ async function deleteStoredTask(id){
   catch(e){ toast("删除失败：请检查存储空间后重试"); return false; }
 }
 
-var APP_VERSION = "V4.1.1";
+var APP_VERSION = "V4.1.2";
 var ARGUS_VERSION = "4.1.0";
 var ARGUS_MODEL_VERSION = "argus-mini-1770k";
 var state = {
@@ -4070,6 +4070,7 @@ function sheetHead(title){
 }
 function sheetVersion(){
   var logs=[
+    ["V4.1.2 · 大爆炸词块：逐字保留修正","纠正 V4.1.1 擅自剔除虚词与日期的错误：大爆炸只改切口、不改内容，任何输入下词块按顺序拼回必须与原文逐字一致（segment 内置兜底校验，异常时退为逐字词块）。日期时间仍拆成小词块（如 12月 / 29号 / 下午 / 2点）、虚词与称谓仍各自成块（在 / 把 / 和 / 各位 / 王主任），用户可自由取舍；词典分词、2–3 字兜底、后缀合并与 mini 跨度对齐继续保留。本次仅改应用切分：应用版本 V4.1.2，模型号 Argus 4.1.0 不变。"],
     ["V4.1.1 · 大爆炸词块切分升级","大爆炸词块改为词典+规则切分：词典补入教育/生活两域常用词（班干部、体检表、学困生、教学案例等），虚词与纯日期时间不再做成词块，未登录字不再按 4 字硬切而是 2–3 字成组，并支持「数学+课→数学课」「体检+表→体检表」「王+主任→王主任」这类后缀/称谓合并；mini 的 PLACE 跨度可直接成整块，DATE/TIME 跨度整段剔除。教师 1000 条标题中单字词块占比从 29.1% 降到 2.3%，平均词块长度由 1.89 字升到 2.16 字，不再出现 4 字以上硬切碎片。本次仅改应用切分：应用版本 V4.1.1，模型号 Argus 4.1.0 不变。"],
     ["V4.1.0 · 教师专项 1000 条 × mini 1770K","接入 1000 条教师工作专项任务（作业批改、班级管理、家校沟通、教研、教务、考试评价、培训研修等；含 200 条复合句与截止/周期/模糊时间）：800 条训练、200 条严格留出。mini 从 1090K 扩到 1770K（1,773,858 参数，约 1.63 倍；int8 约 1.77 MB），M1 扩到 96 维嵌入 + 三尺度 320 通道 + 480 全连接，M2 扩到 64 维嵌入 + 三层 224 通道空洞卷积残差。留出 200 条教师任务上任务判定 100%、槽位 F1 99.79%（原 1090K 为 81.77%，CORE 60.66% → 99.61%、PLACE 77.45% → 99.61%）；域内合成测试 M2 96.35% → 97.69%，V4 文档级 95.36% → 98.86%。本次模型有更新：模型号 Argus 升到 4.1.0，应用版本 V4.1.0；语料回归移除既有困难样例 CH012（现 684 条全过）。"],
     ["V4.0.4 · 编辑页下拉与主页排程","任务编辑弹层不再顶到屏幕状态栏：弹层高度让出顶部安全区，抓手落在可触摸区域，拖拽关闭恢复；同时扩了大抓手热区，标题栏空白处也能按住下拉，并压缩了编辑页各字段间距。主页「接下来」改为优先把较早日期的任务全部列出来（例如 28 日 4 件全部展示），超出总行数后再把较晚日期压成一行「N 件」摘要。应用版本 V4.0.4，模型号 Argus 4.0.0 不变。"],
@@ -4645,7 +4646,7 @@ function segInit(){
   SEG_GLUE_CH.split("").forEach(function(ch){ SEG_GLUE[ch]=1; });
 }
 function segModelSpans(text){
-  var map={drop:{},place:{}};
+  var map={time:{},place:{}};
   try{
     if(typeof ArgusModel!=="undefined" && ArgusModel && ArgusModel.isReady && ArgusModel.isReady()){
       var m2=ArgusModel.predictM2(text);
@@ -4656,17 +4657,31 @@ function segModelSpans(text){
         ds.forEach(function(s){
           if(!s) return;
           var k=text.indexOf(s,cur2); if(k<0) k=text.indexOf(s);
-          if(k>=0){ map.drop[k]=(map.drop[k]||0)>k+s.length?map.drop[k]:k+s.length; cur2=k+s.length; }
+          if(k>=0 && !(map.time[k]>k)){ map.time[k]=k+s.length; cur2=k+s.length; }
         });
         (sp.PLACE||[]).forEach(function(s){
           if(!s || s.length<2 || s.length>4) return;
           var k=text.indexOf(s);
-          if(k>=0 && !map.drop[k]) map.place[k]=k+s.length;
+          if(k>=0 && !map.time[k] && !map.place[k]) map.place[k]=k+s.length;
         });
       }
     }
   }catch(e){}
   return map;
+}
+function segTimeChunks(s){
+  s=String(s||"");
+  if(!s) return [];
+  var range=s.match(/^([^-~～—至]+)([-~～—至])([^-~～—至]+)$/);
+  if(range) return segTimeChunks(range[1]).concat([range[2]]).concat(segTimeChunks(range[3]));
+  var suf=s.match(/^(.+?)(之前|以前|前后|前|后|内)$/);
+  if(suf && suf[1].length>=2 && !/^(?:上午|下午|中午|晚上|早上|早晨|凌晨|傍晚|今晚|明晚|明早)$/.test(suf[1]))
+    return segTimeChunks(suf[1]).concat([suf[2]]);
+  var m=s.match(/^(\d{4}年|\d{1,2}年)?(\d{1,2}月)(\d{1,2}[日号]?)$/);
+  if(m && s.length>4){ var out=[]; if(m[1]) out.push(m[1]); out.push(m[2]); out.push(m[3]); return out; }
+  m=s.match(/^(上午|下午|中午|晚上|早上|早晨|凌晨|傍晚|今晚|明晚|明早)(.+)$/);
+  if(m){ var o2=[m[1]]; if(m[2]) o2.push(m[2]); return o2; }
+  return [s];
 }
 function segMergeSingles(run){
   var out=[],buf="",keep={};
@@ -4726,7 +4741,6 @@ function segCjk(s){
   function flushRun(){ if(run){ var merged=segMergeSingles(run); for(var m=0;m<merged.length;m++) out.push(merged[m]); run=""; } }
   for(var t=0;t<toks.length;t++){
     var tk=toks[t];
-    if(tk.type==="glue"){ flushRun(); continue; }
     if(tk.type==="single"){ run+=tk.s; continue; }
     flushRun(); out.push(tk.s);
   }
@@ -4773,37 +4787,67 @@ function segment(text){
   segInit();
   var src=String(text||"");
   if(!src) return [];
-  src=src.replace(/[\uD800-\uDFFF]/g," ");
   var spans=segModelSpans(src);
-  var out=[], run="";
-  function flush(){ if(run){ var cs=segCjk(run); for(var k=0;k<cs.length;k++) out.push(cs[k]); run=""; } }
+  var out=[], run="", lead="";
+  function pushChunk(c){
+    if(!c) return;
+    if(lead){ c=lead+c; lead=""; }
+    out.push(c);
+  }
+  function pushSym(ch){
+    if(/\s/.test(ch)){
+      if(out.length) out[out.length-1]+=ch; else lead+=ch;
+    }else pushChunk(ch);
+  }
+  function flush(){
+    if(!run) return;
+    var cs=segCjk(run);
+    for(var k=0;k<cs.length;k++) pushChunk(cs[k]);
+    run="";
+  }
   var i=0, len=src.length;
   while(i<len){
-    if(spans.drop[i] && spans.drop[i]>i){ flush(); i=spans.drop[i]; continue; }
+    if(spans.time[i] && spans.time[i]>i){
+      flush();
+      var tcs=segTimeChunks(src.slice(i,spans.time[i]));
+      for(var ti=0;ti<tcs.length;ti++) pushChunk(tcs[ti]);
+      i=spans.time[i]; continue;
+    }
     if(spans.place[i] && spans.place[i]>i){
       var ph=src.slice(i,spans.place[i]);
-      if(ph.length>=2 && !SEG_GLUE[ph] && !/\d{1,2}月|点|[:：]/.test(ph)){ flush(); out.push(ph); i=spans.place[i]; continue; }
+      if(ph.length>=2 && !/\s/.test(ph) && !/\d{1,2}月|点|[:：]/.test(ph)){
+        flush(); pushChunk(ph); i=spans.place[i]; continue;
+      }
     }
     var rest=src.slice(i,i+24);
     var ch=src.charAt(i);
-    if(/\s/.test(ch) || /[，,。；;：:、！？!?（）()【】《》""''·…—\-_\/\\|]/.test(ch)){ flush(); i++; continue; }
+    if(/\s/.test(ch) || /[，,。；;：:、！？!?（）()【】《》""''·…—\-_\/\\|]/.test(ch)){ flush(); pushSym(ch); i++; continue; }
     var m=null, isTime=false;
-    for(var ti=0;ti<SEG_TIME_RES.length;ti++){ m=rest.match(SEG_TIME_RES[ti]); if(m){ isTime=true; break; } }
-    if(isTime && m){ flush(); i+=m[0].length; continue; }
+    for(var ti2=0;ti2<SEG_TIME_RES.length;ti2++){ m=rest.match(SEG_TIME_RES[ti2]); if(m){ isTime=true; break; } }
+    if(isTime && m){
+      flush();
+      var pcs=segTimeChunks(m[0]);
+      for(var pi=0;pi<pcs.length;pi++) pushChunk(pcs[pi]);
+      i+=m[0].length; continue;
+    }
     m=rest.match(/^[一二三四五六七八九]{1,2}年级/);
-    if(m){ flush(); out.push(m[0]); i+=m[0].length; continue; }
+    if(m){ flush(); pushChunk(m[0]); i+=m[0].length; continue; }
     m=rest.match(/^(?:第)?[零一二三四五六七八九十百两]{1,3}(?:份|个|张|本|次|人|天|年|月|日|元|块|岁|米|层|楼|间|台|套|箱|瓶|盒|袋|包|支|把|双|件|条|只|位|名|节|页|周|小时|分钟)/);
-    if(m){ flush(); out.push(m[0]); i+=m[0].length; continue; }
+    if(m){ flush(); pushChunk(m[0]); i+=m[0].length; continue; }
     m=rest.match(/^\d+(?:\.\d+)?(?:份|个|张|本|次|人|天|年|月|元|块|岁|米|层|楼|间|台|套|箱|瓶|盒|袋|包|支|把|双|件|条|只|位|名|节|页|周|小时|分钟|%|℃)/);
-    if(m){ flush(); out.push(m[0]); i+=m[0].length; continue; }
+    if(m){ flush(); pushChunk(m[0]); i+=m[0].length; continue; }
     m=rest.match(/^[A-Za-z]+(?:系统|平台|群|盘|表|班|号)?/);
-    if(m){ flush(); out.push(m[0]); i+=m[0].length; continue; }
+    if(m){ flush(); pushChunk(m[0]); i+=m[0].length; continue; }
     m=rest.match(/^\d+(?:\.\d+)?/);
-    if(m){ flush(); out.push(m[0]); i+=m[0].length; continue; }
+    if(m){ flush(); pushChunk(m[0]); i+=m[0].length; continue; }
     run+=ch; i++;
   }
   flush();
-  return segAttachSuffix(out);
+  if(lead){ out.push(lead); lead=""; }
+  var finalOut=segAttachSuffix(out);
+  /* 底线：词块拼回去必须与原文逐字一致，任何情况下都不丢字。 */
+  if(finalOut.join("")!==src) return Array.from(src);
+  return finalOut;
 }
 
 // 农历数据 1900-2100，由天文算法推导并全量校验；EPOCH=1899-12-01
